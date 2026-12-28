@@ -1,0 +1,185 @@
+import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { useRouter } from "expo-router";
+import { useEffect, useState } from "react";
+import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { ART } from "@/components/game/art";
+import { PixelButton } from "@/components/game/PixelButton";
+import { PixelText } from "@/components/game/PixelText";
+import { LEVELS } from "@/lib/game/levels";
+import { bestKey, useProgress } from "@/lib/game/progress";
+import { DIFFICULTIES, RULES } from "@/lib/game/sim";
+import { tick } from "@/lib/haptics";
+import { useReduceMotion } from "@/lib/motion";
+import { useThemeColors } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+
+export default function DiveScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const colors = useThemeColors();
+  const { width: W, height: H } = useWindowDimensions();
+  const landscape = W > H;
+  const [progress, update] = useProgress();
+  const [picked, setPicked] = useState<number | null>(null);
+  const selected = Math.min(picked ?? progress.lastLevel, progress.unlocked - 1);
+  const level = LEVELS[selected];
+  const difficulty = progress.difficulty;
+
+  // The fish idles in the current while you choose.
+  const reduce = useReduceMotion();
+  const bob = useSharedValue(0);
+  useEffect(() => {
+    if (reduce) return;
+    bob.value = withRepeat(
+      withSequence(withTiming(1, { duration: 1300, easing: Easing.inOut(Easing.quad) }), withTiming(0, { duration: 1300, easing: Easing.inOut(Easing.quad) })),
+      -1,
+    );
+  }, [bob, reduce]);
+  const fishStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -6 + bob.value * 12 }, { rotate: `${-4 + bob.value * 8}deg` }] }));
+
+  const dive = () => {
+    update({ lastLevel: selected });
+    router.push({ pathname: "/play", params: { level: String(selected), difficulty } });
+  };
+
+  const title = (
+    <View className={landscape ? "gap-stack" : "items-center gap-stack"}>
+      <PixelText size={landscape ? 26 : 28} className="text-gold" accessibilityRole="header">
+        REEFBOUND
+      </PixelText>
+      <PixelText size={8} className="text-muted-foreground">
+        {level.worldName.toUpperCase()} · {level.code} {level.name.toUpperCase()}
+      </PixelText>
+    </View>
+  );
+  const fish = (
+    <Animated.View style={fishStyle}>
+      <Image source={ART.fish} style={{ width: landscape ? 120 : 150, height: landscape ? 96 : 120 }} contentFit="contain" accessibilityLabel="Your clownfish" />
+    </Animated.View>
+  );
+  const levels = (
+    <View className="gap-stack">
+      <PixelText size={8} className={cn("text-muted-foreground", landscape ? "" : "px-margin")}>
+        CHOOSE YOUR DIVE
+      </PixelText>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: landscape ? 0 : 20, paddingRight: 20 }}>
+        {LEVELS.map((l) => {
+          const open = l.id < progress.unlocked;
+          const on = l.id === selected;
+          const best = progress.best[bestKey(l.id, difficulty)] ?? 0;
+          return (
+            <Pressable
+              key={l.id}
+              disabled={!open}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on, disabled: !open }}
+              accessibilityLabel={`Level ${l.code}, ${l.name}${open ? "" : ", locked"}`}
+              onPress={() => {
+                tick();
+                setPicked(l.id);
+              }}
+              style={{ width: 136 }}
+              className={cn("overflow-hidden rounded-card border-2 bg-card active:opacity-80", on ? "border-gold" : "border-ink", !open && "opacity-50")}
+            >
+              <View style={{ height: 62 }}>
+                <Image source={ART.scene[l.world]} style={{ width: "100%", height: "100%" }} contentFit="cover" />
+                {l.boss ? <Image source={ART.boss[l.world]} style={{ position: "absolute", right: 4, bottom: 2, width: 58, height: 46 }} contentFit="contain" /> : undefined}
+                <View className="absolute left-[6px] top-[6px] rounded-control bg-ink/80 px-[5px] py-[3px]">
+                  <PixelText size={8} outline={false} className={on ? "text-gold" : "text-foreground"}>
+                    {l.code}
+                  </PixelText>
+                </View>
+              </View>
+              <View className="gap-inline p-stack">
+                <PixelText size={7} outline={false} numberOfLines={1}>
+                  {l.name.toUpperCase()}
+                </PixelText>
+                <PixelText size={7} outline={false} className="text-muted-foreground" numberOfLines={1}>
+                  {!open ? "LOCKED" : best ? `BEST ${best}` : l.boss ? "BOSS" : "NEW"}
+                </PixelText>
+              </View>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+    </View>
+  );
+  const difficulties = (
+    <View className={cn("gap-stack", landscape ? "" : "px-margin")}>
+      <PixelText size={8} className="text-muted-foreground">
+        DIFFICULTY
+      </PixelText>
+      <View className="flex-row gap-stack">
+        {DIFFICULTIES.map((d) => {
+          const on = d === difficulty;
+          return (
+            <Pressable
+              key={d}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              accessibilityLabel={`${RULES[d].label}, ${RULES[d].hearts} hearts`}
+              onPress={() => {
+                tick();
+                update({ difficulty: d });
+              }}
+              className={cn("min-h-[52px] flex-1 items-center justify-center gap-inline rounded-control border-2 px-inline py-stack active:opacity-80", on ? "border-ink bg-gold" : "border-ink bg-card")}
+            >
+              <PixelText size={9} outline={false} className={on ? "text-primary-foreground" : "text-foreground"}>
+                {RULES[d].label.toUpperCase()}
+              </PixelText>
+              <View className="flex-row gap-[2px]">
+                {Array.from({ length: RULES[d].hearts }, (_, i) => (
+                  <Image key={i} source={ART.heart} style={{ width: 11, height: 10 }} contentFit="contain" />
+                ))}
+              </View>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
+  );
+  const diveButton = <PixelButton label={`DIVE ${level.code}`} size={14} onPress={dive} className={landscape ? "min-h-[56px]" : "mx-margin min-h-[56px]"} />;
+
+  return (
+    <View className="flex-1 bg-background">
+      <Image source={ART.scene[level.world]} style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} contentFit="cover" transition={200} />
+      <LinearGradient
+        colors={[`${colors.background}00`, `${colors.background}b3`, `${colors.background}f2`]}
+        locations={[0, 0.45, 1]}
+        style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }}
+      />
+      {landscape ? (
+        <View
+          className="flex-1 flex-row gap-group"
+          style={{ paddingLeft: Math.max(insets.left, 20), paddingRight: Math.max(insets.right, 0), paddingTop: Math.max(insets.top, 16), paddingBottom: Math.max(insets.bottom, 16) }}
+        >
+          <View style={{ width: Math.min(300, W * 0.36) }} className="justify-between">
+            {title}
+            <View className="items-center">{fish}</View>
+            {diveButton}
+          </View>
+          <ScrollView className="flex-1" contentContainerStyle={{ gap: 20, flexGrow: 1, justifyContent: "center", paddingRight: 0 }} showsVerticalScrollIndicator={false}>
+            {levels}
+            <View className="pr-margin">{difficulties}</View>
+          </ScrollView>
+        </View>
+      ) : (
+        <ScrollView contentContainerStyle={{ paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32, gap: 32, flexGrow: 1, justifyContent: "space-between" }} showsVerticalScrollIndicator={false}>
+          <View className="items-center gap-group px-margin">
+            {title}
+            {fish}
+          </View>
+          <View className="gap-margin">
+            {levels}
+            {difficulties}
+            {diveButton}
+          </View>
+        </ScrollView>
+      )}
+    </View>
+  );
+}

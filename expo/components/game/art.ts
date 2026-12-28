@@ -1,0 +1,22 @@
+// Every picture the game draws, by world.
+export const ART = {
+  atlas: require("../../assets/game/atlas.png"),
+  bg: [require("../../assets/game/bg0.png"), require("../../assets/game/bg1.png"), require("../../assets/game/bg2.png"), require("../../assets/game/bg3.png")],
+  floor: [
+    require("../../assets/game/floor0.png"),
+    require("../../assets/game/floor1.png"),
+    require("../../assets/game/floor2.png"),
+    require("../../assets/game/floor3.png"),
+  ],
+  scene: [
+    require("../../assets/game/bg0_menu.png"),
+    require("../../assets/game/bg1_menu.png"),
+    require("../../assets/game/bg2_menu.png"),
+    require("../../assets/game/bg3_menu.png"),
+  ],
+  boss: [require("../../assets/game/boss0.png"), require("../../assets/game/boss1.png"), require("../../assets/game/boss2.png"), require("../../assets/game/boss3.png")],
+  city: require("../../assets/game/city.png"),
+  fish: require("../../assets/game/fish.png"),
+  coin: require("../../assets/game/coin.png"),
+  heart: require("../../assets/game/heart.png"),
+} as const;

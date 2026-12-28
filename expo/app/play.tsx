@@ -1,0 +1,423 @@
+import { Image } from "expo-image";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { AppState, Pressable, View, useWindowDimensions, type GestureResponderEvent, type ViewInstance } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { ART } from "@/components/game/art";
+import { GameView } from "@/components/game/GameView";
+import { PixelButton } from "@/components/game/PixelButton";
+import { PixelText } from "@/components/game/PixelText";
+import { LEVELS } from "@/lib/game/levels";
+import { bestKey, loadProgress, recordWin } from "@/lib/game/progress";
+import { DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
+import { attachWebInput } from "@/lib/game/webInput";
+import { impact, success, tick } from "@/lib/haptics";
+
+const STICK = 54;
+const FIRE = 44;
+
+export default function PlayScreen() {
+  const params = useLocalSearchParams<{ level?: string; difficulty?: string }>();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { width: W, height: H } = useWindowDimensions();
+
+  const [levelId, setLevelId] = useState(() => Math.max(0, Math.min(LEVELS.length - 1, Number(params.level) || 0)));
+  const difficulty: Difficulty = DIFFICULTIES.includes(params.difficulty as Difficulty) ? (params.difficulty as Difficulty) : "normal";
+  const level = LEVELS[levelId];
+
+  const [run, setRun] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hud, setHud] = useState<Hud | null>(null);
+  const [best, setBest] = useState(0);
+  const [record, setRecord] = useState(false);
+
+  // A sideways phone gets the whole screen; an upright one gets a screen above its controls, like a handheld.
+  const landscape = W > H;
+  const stageW = W;
+  const stageH = landscape ? H : Math.round(Math.min(W * 0.75, H * 0.5));
+  const stageY = landscape ? 0 : insets.top;
+  const panelMid = stageY + stageH + (H - stageY - stageH - insets.bottom) / 2;
+  const stickHome = landscape
+    ? { x: Math.max(insets.left, 12) + 22 + STICK, y: H - Math.max(insets.bottom, 12) - 18 - STICK }
+    : { x: 30 + STICK, y: panelMid };
+  const fireHome = landscape
+    ? { x: W - Math.max(insets.right, 12) - 26 - FIRE, y: H - Math.max(insets.bottom, 12) - 26 - FIRE }
+    : { x: W - 34 - FIRE, y: panelMid };
+
+  const input = useRef<Input>({ mx: 0, my: 0, fire: false });
+  const touch = useRef({ stick: -1, ox: 0, oy: 0, sx: 0, sy: 0, fires: new Set<number>(), kx: 0, ky: 0, kf: false });
+  const origin = useRef({ x: 0, y: 0 });
+  const baseX = useSharedValue(stickHome.x);
+  const baseY = useSharedValue(stickHome.y);
+  const knobX = useSharedValue(0);
+  const knobY = useSharedValue(0);
+  const firing = useSharedValue(0);
+  const homes = useRef({ stickHome, W });
+  homes.current = { stickHome, W };
+
+  useEffect(() => {
+    if (touch.current.stick === -1) {
+      baseX.value = stickHome.x;
+      baseY.value = stickHome.y;
+    }
+  }, [stickHome.x, stickHome.y, baseX, baseY]);
+
+  const merge = useCallback(() => {
+    const t = touch.current;
+    const held = t.stick !== -1;
+    input.current.mx = held ? t.sx : t.kx;
+    input.current.my = held ? t.sy : t.ky;
+    input.current.fire = t.fires.size > 0 || t.kf;
+    firing.value = input.current.fire ? 1 : 0;
+  }, [firing]);
+
+  const press = useCallback(
+    (id: number, x: number, y: number) => {
+      const t = touch.current;
+      const h = homes.current;
+      if (x < h.W / 2) {
+        if (t.stick !== -1) return;
+        t.stick = id;
+        const near = Math.hypot(x - h.stickHome.x, y - h.stickHome.y) < STICK * 1.5;
+        t.ox = near ? h.stickHome.x : x;
+        t.oy = near ? h.stickHome.y : y;
+        baseX.value = t.ox;
+        baseY.value = t.oy;
+        drag(id, x, y);
+      } else {
+        t.fires.add(id);
+        merge();
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [merge],
+  );
+  const drag = useCallback(
+    (id: number, x: number, y: number) => {
+      const t = touch.current;
+      if (id !== t.stick) return;
+      let dx = x - t.ox;
+      let dy = y - t.oy;
+      const d = Math.hypot(dx, dy);
+      if (d > STICK) {
+        dx = (dx / d) * STICK;
+        dy = (dy / d) * STICK;
+      }
+      knobX.value = dx;
+      knobY.value = dy;
+      t.sx = Math.abs(dx) < STICK * 0.12 ? 0 : dx / STICK;
+      t.sy = Math.abs(dy) < STICK * 0.12 ? 0 : dy / STICK;
+      merge();
+    },
+    [knobX, knobY, merge],
+  );
+  const release = useCallback(
+    (id: number) => {
+      const t = touch.current;
+      if (id === t.stick) {
+        t.stick = -1;
+        t.sx = 0;
+        t.sy = 0;
+        knobX.value = 0;
+        knobY.value = 0;
+        baseX.value = homes.current.stickHome.x;
+        baseY.value = homes.current.stickHome.y;
+      }
+      t.fires.delete(id);
+      merge();
+    },
+    [baseX, baseY, knobX, knobY, merge],
+  );
+
+  const onTouch = (kind: "down" | "move" | "up") => (e: GestureResponderEvent) => {
+    for (const p of e.nativeEvent.changedTouches) {
+      const id = Number(p.identifier);
+      const x = p.pageX - origin.current.x;
+      const y = p.pageY - origin.current.y;
+      if (kind === "down") press(id, x, y);
+      else if (kind === "move") drag(id, x, y);
+      else release(id);
+    }
+  };
+  const layer = useRef<ViewInstance>(null);
+  const onLayerLayout = () => {
+    layer.current?.measureInWindow((x: number, y: number) => {
+      origin.current = { x: x || 0, y: y || 0 };
+    });
+  };
+
+  const ended = hud?.phase === "won" || hud?.phase === "lost";
+  const blocked = paused || ended;
+  const blockedRef = useRef(blocked);
+  blockedRef.current = blocked;
+
+  useEffect(() => {
+    return attachWebInput({
+      keys(mx, my, fire) {
+        const t = touch.current;
+        const n = Math.hypot(mx, my) || 1;
+        t.kx = mx / n;
+        t.ky = my / n;
+        t.kf = fire;
+        merge();
+      },
+      pointer(type, x, y) {
+        if (blockedRef.current) return;
+        if (type === "down") press(-7, x - origin.current.x, y - origin.current.y);
+        else if (type === "move") drag(-7, x - origin.current.x, y - origin.current.y);
+        else release(-7);
+      },
+      pause() {
+        setPaused((p) => !p);
+      },
+    });
+  }, [drag, merge, press, release]);
+
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state !== "active") setPaused(true);
+    });
+    return () => sub.remove();
+  }, []);
+
+  useEffect(() => {
+    loadProgress().then((p) => setBest(p.best[bestKey(levelId, difficulty)] ?? 0));
+    setRecord(false);
+  }, [levelId, difficulty, run]);
+
+  const lastCoin = useRef(0);
+  const onFx = useCallback((fx: Fx) => {
+    if (fx === "coin") {
+      const now = Date.now();
+      if (now - lastCoin.current > 90) {
+        lastCoin.current = now;
+        tick();
+      }
+    } else if (fx === "hit" || fx === "lost" || fx === "warn") impact();
+    else if (fx === "power" || fx === "won" || fx === "heart") success();
+  }, []);
+
+  const won = hud?.phase === "won";
+  const finalScore = hud?.score ?? 0;
+  useEffect(() => {
+    if (!won) return;
+    recordWin(levelId, difficulty, finalScore).then((before) => {
+      setRecord(finalScore > before);
+      setBest(Math.max(before, finalScore));
+    });
+  }, [won, levelId, difficulty, finalScore]);
+
+  const restart = () => {
+    touch.current.fires.clear();
+    touch.current.stick = -1;
+    touch.current.sx = 0;
+    touch.current.sy = 0;
+    merge();
+    setHud(null);
+    setPaused(false);
+    setRun((r) => r + 1);
+  };
+  const leave = () => (router.canGoBack() ? router.back() : router.replace("/"));
+  const next = levelId + 1 < LEVELS.length ? LEVELS[levelId + 1] : null;
+
+  const baseStyle = useAnimatedStyle(() => ({ transform: [{ translateX: baseX.value - STICK - 14 }, { translateY: baseY.value - STICK - 14 }] }));
+  const knobStyle = useAnimatedStyle(() => ({ transform: [{ translateX: knobX.value }, { translateY: knobY.value }] }));
+  const fireStyle = useAnimatedStyle(() => ({ transform: [{ scale: firing.value ? 0.92 : 1 }] }));
+
+  const padL = Math.max(insets.left, 12);
+  const padR = Math.max(insets.right, 12);
+  const padT = landscape ? Math.max(insets.top, 10) : 10;
+
+  return (
+    <View className="flex-1 bg-background">
+      <View style={{ position: "absolute", left: 0, top: stageY, width: stageW, height: stageH }} className="overflow-hidden bg-ink">
+        <GameView
+          key={`${levelId}-${run}`}
+          level={levelId}
+          difficulty={difficulty}
+          width={stageW}
+          height={stageH}
+          paused={paused && !ended}
+          input={input}
+          onHud={setHud}
+          onFx={onFx}
+        />
+      </View>
+
+      {!landscape ? (
+        <View style={{ position: "absolute", left: 0, right: 0, top: stageY + stageH, height: 4 }} className="bg-ink" />
+      ) : undefined}
+
+      {/* One layer takes every finger: the left half swims, the right half fires. */}
+      <View
+        ref={layer}
+        onLayout={onLayerLayout}
+        onTouchStart={onTouch("down")}
+        onTouchMove={onTouch("move")}
+        onTouchEnd={onTouch("up")}
+        onTouchCancel={onTouch("up")}
+        style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }}
+      >
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: (STICK + 14) * 2, height: (STICK + 14) * 2 }, baseStyle]}>
+          <View className="flex-1 items-center justify-center rounded-full border-2 border-foreground/50 bg-secondary/50">
+            <Animated.View style={[{ width: 56, height: 56 }, knobStyle]}>
+              <View className="flex-1 rounded-full border-2 border-foreground bg-sky-400 dark:bg-sky-400">
+                <View style={{ width: 14, height: 10, left: 9, top: 8 }} className="absolute rounded-full bg-foreground/80" />
+              </View>
+            </Animated.View>
+          </View>
+        </Animated.View>
+        <Animated.View
+          pointerEvents="none"
+          style={[{ position: "absolute", left: fireHome.x - FIRE - 6, top: fireHome.y - FIRE - 6, width: (FIRE + 6) * 2, height: (FIRE + 6) * 2 }, fireStyle]}
+        >
+          <View className="flex-1 items-center justify-center rounded-full border-2 border-gold/80">
+            <View style={{ width: FIRE * 2, height: FIRE * 2 }} className="items-center justify-center rounded-full border-2 border-ink bg-primary">
+              <PixelText size={22} outline={false} className="text-primary-foreground">
+                A
+              </PixelText>
+            </View>
+          </View>
+        </Animated.View>
+        {!landscape ? (
+          <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: panelMid + STICK + 30 }} className="flex-row justify-between px-margin">
+            <PixelText size={8} className="text-muted-foreground">
+              DRAG TO SWIM
+            </PixelText>
+            <PixelText size={8} className="text-muted-foreground">
+              HOLD TO FIRE
+            </PixelText>
+          </View>
+        ) : undefined}
+      </View>
+
+      {/* What the dive has cost and earned so far. */}
+      <View pointerEvents="box-none" style={{ position: "absolute", left: 0, top: stageY, width: stageW, height: stageH, paddingLeft: padL, paddingRight: padR, paddingTop: padT }}>
+        <View pointerEvents="box-none" className="flex-row items-start justify-between">
+          <View pointerEvents="none" className="gap-stack">
+            <View className="flex-row gap-inline" accessible accessibilityLabel={`${hud?.hearts ?? 0} of ${hud?.maxHearts ?? 0} hearts`}>
+              {Array.from({ length: hud?.maxHearts ?? RULES[difficulty].hearts }, (_, i) => (
+                <Image key={i} source={ART.heart} style={{ width: 26, height: 24, opacity: i < (hud?.hearts ?? 99) ? 1 : 0.22 }} contentFit="contain" />
+              ))}
+            </View>
+            <View className="flex-row items-center gap-inline" accessible accessibilityLabel={`Pearls per volley: ${hud?.power ?? 1}`}>
+              {[1, 2, 3].map((n) => (
+                <View key={n} style={{ width: 10, height: 10 }} className={n <= (hud?.power ?? 1) ? "rounded-full border-2 border-ink bg-sky-300 dark:bg-sky-300" : "rounded-full border-2 border-ink bg-ink/60"} />
+              ))}
+            </View>
+          </View>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Pause"
+            onPress={() => setPaused(true)}
+            style={{ width: 44, height: 44 }}
+            className="flex-row items-center justify-center gap-inline rounded-control border-2 border-ink bg-secondary/80 active:opacity-70"
+          >
+            <View style={{ width: 5, height: 16 }} className="bg-foreground" />
+            <View style={{ width: 5, height: 16 }} className="bg-foreground" />
+          </Pressable>
+
+          <View pointerEvents="none" className="items-end gap-inline">
+            <View className="flex-row items-center gap-stack">
+              <Image source={ART.coin} style={{ width: 22, height: 22 }} contentFit="contain" />
+              <PixelText size={18} className="text-foreground">
+                {String(hud?.coins ?? 0).padStart(3, "0")}
+              </PixelText>
+            </View>
+            <PixelText size={8} className="text-gold">
+              {String(hud?.score ?? 0).padStart(6, "0")}
+            </PixelText>
+          </View>
+        </View>
+
+        {hud && hud.boss >= 0 && hud.phase !== "won" ? (
+          <View pointerEvents="none" className="mt-stack items-center gap-inline">
+            <PixelText size={8} className="text-destructive">
+              {(level.bossName ?? "BOSS").toUpperCase()}
+            </PixelText>
+            <View style={{ width: Math.min(260, stageW * 0.5), height: 10 }} className="rounded-control border-2 border-ink bg-ink/70">
+              <View style={{ width: `${(hud.boss / 40) * 100}%`, height: "100%" }} className="bg-destructive" />
+            </View>
+          </View>
+        ) : undefined}
+
+        {hud?.banner && !ended ? (
+          <View pointerEvents="none" className="flex-1 items-center justify-center gap-stack pb-group">
+            <PixelText size={10} className="text-gold">
+              {level.worldName.toUpperCase()} {level.code}
+            </PixelText>
+            <PixelText size={16}>{level.name.toUpperCase()}</PixelText>
+          </View>
+        ) : undefined}
+        {hud?.phase === "warn" ? (
+          <View pointerEvents="none" className="flex-1 items-center justify-center gap-stack pb-group">
+            <PixelText size={18} className="text-destructive">
+              WARNING
+            </PixelText>
+            <PixelText size={9}>{(level.bossName ?? "").toUpperCase()} APPROACHES</PixelText>
+          </View>
+        ) : undefined}
+      </View>
+
+      {paused && !ended ? (
+        <View style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0, paddingTop: insets.top, paddingBottom: insets.bottom }} className="items-center justify-center bg-background/80">
+          <View style={{ width: Math.min(300, W - 40) }} className="gap-item">
+            <PixelText size={20} className="mb-stack text-center text-gold">
+              PAUSED
+            </PixelText>
+            <PixelButton label="RESUME" onPress={() => setPaused(false)} />
+            <PixelButton label="RESTART" tone="quiet" onPress={restart} />
+            <PixelButton label="LEVELS" tone="quiet" onPress={leave} />
+          </View>
+        </View>
+      ) : undefined}
+
+      {ended && hud ? (
+        <View style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }} className="items-center justify-center bg-background/80">
+          <View style={{ width: Math.min(landscape ? 520 : 320, W - 40) }} className={landscape ? "flex-row items-center gap-group" : "gap-margin"}>
+            <View className={landscape ? "flex-1 gap-stack" : "items-center gap-stack"}>
+              <PixelText size={9} className="text-muted-foreground">
+                {level.worldName.toUpperCase()} {level.code}
+              </PixelText>
+              <PixelText size={landscape ? 20 : 18} className={won ? "text-gold" : "text-destructive"}>
+                {won ? (next ? "CLEARED!" : "REEF SAVED!") : "SWALLOWED"}
+              </PixelText>
+              <View className="mt-stack flex-row items-center gap-stack">
+                <Image source={won ? ART.fish : ART.boss[level.world]} style={{ width: won ? 60 : 84, height: won ? 48 : 64 }} contentFit="contain" />
+                <View className="gap-inline">
+                  <PixelText size={16}>{String(hud.score).padStart(6, "0")}</PixelText>
+                  <PixelText size={8} className="text-muted-foreground">
+                    {record ? "NEW BEST!" : `BEST ${String(best).padStart(6, "0")}`}
+                  </PixelText>
+                </View>
+              </View>
+              <View className="mt-inline flex-row items-center gap-stack">
+                <Image source={ART.coin} style={{ width: 16, height: 16 }} contentFit="contain" />
+                <PixelText size={9}>
+                  {hud.coins} COINS · {RULES[difficulty].label.toUpperCase()}
+                </PixelText>
+              </View>
+            </View>
+            <View className={landscape ? "w-[200px] gap-item" : "gap-item"}>
+              {won && next ? (
+                <PixelButton
+                  label={`NEXT ${next.code}`}
+                  onPress={() => {
+                    setLevelId(next.id);
+                    restart();
+                  }}
+                />
+              ) : undefined}
+              <PixelButton label={won ? "DIVE AGAIN" : "TRY AGAIN"} tone={won && next ? "quiet" : "primary"} onPress={restart} />
+              <PixelButton label="LEVELS" tone="quiet" onPress={leave} />
+            </View>
+          </View>
+        </View>
+      ) : undefined}
+    </View>
+  );
+}

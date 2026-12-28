@@ -1,0 +1,75 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
+
+import { LEVELS, unlockedFrom } from "./levels";
+import type { Difficulty } from "./sim";
+
+export type Progress = {
+  /** How many levels are open, counted from the first. */
+  unlocked: number;
+  /** Best score per level and difficulty, keyed "level:difficulty". */
+  best: Record<string, number>;
+  difficulty: Difficulty;
+  lastLevel: number;
+};
+
+const KEY = "reefbound.progress.v1";
+const START: Progress = { unlocked: 1, best: {}, difficulty: "normal", lastLevel: 0 };
+
+export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;
+
+export async function loadProgress(): Promise<Progress> {
+  try {
+    const raw = await AsyncStorage.getItem(KEY);
+    if (!raw) return START;
+    const p = { ...START, ...(JSON.parse(raw) as Partial<Progress>) };
+    p.unlocked = unlockedFrom(p.unlocked, p.best);
+    return p;
+  } catch {
+    return START;
+  }
+}
+
+export async function saveProgress(p: Progress): Promise<void> {
+  try {
+    await AsyncStorage.setItem(KEY, JSON.stringify(p));
+  } catch {
+    // Progress that cannot be stored is still kept for this session.
+  }
+}
+
+/** Records a cleared level: the next one opens, and the score is kept when it beats the best. Returns the old best. */
+export async function recordWin(level: number, difficulty: Difficulty, score: number): Promise<number> {
+  const p = await loadProgress();
+  const key = bestKey(level, difficulty);
+  const before = p.best[key] ?? 0;
+  await saveProgress({
+    ...p,
+    unlocked: Math.max(p.unlocked, Math.min(LEVELS.length, level + 2)),
+    best: { ...p.best, [key]: Math.max(before, score) },
+  });
+  return before;
+}
+
+/** The saved progress, read again each time the screen comes back into view. Starts from the defaults. */
+export function useProgress(): [Progress, (change: Partial<Progress>) => void] {
+  const [progress, setProgress] = useState<Progress>(START);
+  useFocusEffect(
+    useCallback(() => {
+      let live = true;
+      loadProgress().then((p) => live && setProgress(p));
+      return () => {
+        live = false;
+      };
+    }, []),
+  );
+  const update = useCallback((change: Partial<Progress>) => {
+    setProgress((p) => {
+      const next = { ...p, ...change };
+      saveProgress(next);
+      return next;
+    });
+  }, []);
+  return [progress, update];
+}
