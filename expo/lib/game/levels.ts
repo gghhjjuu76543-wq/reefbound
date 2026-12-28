@@ -1,5 +1,5 @@
 // Level scripts: what swims in, and when. Pure data, no React Native imports.
-export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa";
+export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "worm" | "orca" | "sword" | "lion" | "octopus" | "drone";
 export type CoinShape = "line" | "arc" | "dip" | "wave" | "diamond";
 
 export type LevelEvent = {
@@ -222,25 +222,29 @@ export const LEVELS: Level[] = [
     boss: false,
     ...script((s) => {
       s.coins("line", 0.5, 6);
-      s.wave("eel", [0.3, 0.65], 1.1);
+      s.wave("eel", [0.3, 0.65], 1.6);
       s.coins("wave", 0.4, 8);
-      s.wave("medusa", [0.3, 0.6], 1.2);
+      s.wave("lion", [0.3, 0.65], 1.4);
       s.wave("crab", [1], 1);
-      s.wave("piranha", [0.2, 0.4, 0.6, 0.8], 0.35);
+      s.wave("mantis", [1], 1);
+      s.wave("medusa", [0.3, 0.6], 1.2);
       s.coins("arc", 0.45, 7);
-      s.wave("eel", [0.5, 0.25, 0.75], 0.8);
-      s.also("mine", 0.45, 1);
-      s.wave("crab", [1, 1], 2);
+      s.wave("sword", [0.3, 0.7, 0.5], 1.3);
+      s.also("worm", 1, 1);
+      s.wave("cuttle", [0.35, 0.65], 1.8);
       s.also("heart", 0.35, 1);
       s.coins("diamond", 0.5, 8);
-      s.wave("medusa", [0.2, 0.5, 0.8], 0.7);
+      s.wave("octopus", [0.4], 1);
       s.wave("piranha", [0.3, 0.7, 0.5, 0.3, 0.7], 0.3, 1);
-      s.wave("puffer", [0.35, 0.65], 1);
+      s.wave("worm", [1, 1], 2.2);
       s.coins("dip", 0.3, 9);
-      s.wave("eel", [0.2, 0.5, 0.8, 0.35, 0.65], 0.6);
-      s.also("crab", 1, 1);
-      s.wave("medusa", [0.4, 0.6], 0.8);
-      s.also("heart", 0.6, 1);
+      s.wave("drone", [0.25, 0.7], 1.8);
+      s.also("heart", 0.55, 2);
+      s.wave("orca", [0.5]);
+      s.rest(3);
+      s.wave("eel", [0.2, 0.55, 0.8], 1.2);
+      s.also("mantis", 1, 1);
+      s.also("heart", 0.6, 2);
       s.coins("wave", 0.5, 9);
       s.rest(1.5);
     }),
@@ -256,16 +260,23 @@ export const LEVELS: Level[] = [
     bossName: "Iron Jaw",
     ...script((s) => {
       s.coins("arc", 0.5, 7);
-      s.wave("eel", [0.25, 0.5, 0.75], 0.6);
-      s.wave("crab", [1, 1], 1.5);
+      s.wave("eel", [0.25, 0.7], 1.2);
+      s.wave("mantis", [1, 1], 2);
       s.coins("wave", 0.45, 8);
-      s.wave("medusa", [0.3, 0.55, 0.8], 0.6);
-      s.also("angler", 0.35, 1);
-      s.wave("piranha", [0.5, 0.3, 0.7, 0.5, 0.3, 0.7], 0.3, 1);
-      s.also("heart", 0.25, 0.6);
+      s.wave("cuttle", [0.3, 0.7], 1.4);
+      s.wave("crab", [1], 1);
+      s.also("worm", 1, 1);
+      s.wave("lion", [0.25, 0.55, 0.8], 1);
+      s.also("heart", 0.25, 1.5);
       s.coins("diamond", 0.5, 8);
-      s.wave("eel", [0.7, 0.3, 0.5], 0.5);
-      s.wave("mine", [0.25, 0.75], 0.8);
+      s.wave("sword", [0.2, 0.8, 0.4, 0.6], 1);
+      s.wave("octopus", [0.35, 0.65], 1.6);
+      s.also("heart", 0.5, 2);
+      s.wave("orca", [0.3, 0.7], 3);
+      s.rest(2);
+      s.wave("drone", [0.3, 0.7], 1.2);
+      s.also("worm", 1, 1);
+      s.wave("medusa", [0.3, 0.7], 0.8);
       s.coins("line", 0.45, 8);
       s.also("heart", 0.6, 1);
       s.rest(1);
@@ -273,8 +284,3 @@ export const LEVELS: Level[] = [
   },
 ];
 
-/** Levels open so far: what was saved, or more when a cleared level now has a level after it. */
-export function unlockedFrom(saved: number, best: Record<string, number>): number {
-  const reached = Object.keys(best).map((k) => Number(k.split(":")[0]) + 2);
-  return Math.max(1, Math.min(LEVELS.length, Math.max(saved, ...reached)));
-}

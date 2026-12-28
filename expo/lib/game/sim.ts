@@ -1,5 +1,6 @@
 // The game itself: one plain object advanced by `step`. No React Native imports, so it runs under `bun test`.
 import { RECTS, SPR } from "./atlas";
+import { FOES, type FoeName } from "./foes";
 import { LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
 
 export type Difficulty = "easy" | "normal" | "hard";
@@ -33,23 +34,39 @@ export function crabY(s: { floorY: number; scroll: number }, x: number) {
   const [bx, by] = SAND[i];
   return s.floorY - 28 + ay + ((by - ay) * (u - ax)) / (bx - ax);
 }
-/** A crab in a hollow can still be reached from the lowest the fish swims. */
-const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" ? Math.min(e.y, s.floorY - 4) : e.y);
+const foe = (kind: Kind) => (kind in FOES ? FOES[kind as FoeName] : undefined);
+/** Where a ground creature's centre sits so that its foot rests on the sand. */
+const standY = (s: Sim, kind: "mantis" | "worm", x: number) => crabY(s, x) + 10 - FOES[kind].foot;
+/** The height the pearls and the fish meet: low walkers stay reachable, and a risen worm is tall. */
+function hitY(s: Sim, e: Enemy) {
+  if (e.kind === "worm") return e.y - (e.mode === 2 ? 14 : 4);
+  return e.kind === "crab" || e.kind === "mantis" ? Math.min(e.y, s.floorY - 4) : e.y;
+}
+const hitH = (e: Enemy) => (e.kind === "worm" && e.mode === 2 ? 22 : e.hh);
 const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number }> = {
+  // Creatures with spr -1 are drawn from foes.png.
+  mantis: { spr: -1, flash: -1, hp: 8, score: 220 },
+  cuttle: { spr: -1, flash: -1, hp: 6, score: 190 },
+  worm: { spr: -1, flash: -1, hp: 6, score: 200 },
+  orca: { spr: -1, flash: -1, hp: 14, score: 400 },
+  sword: { spr: -1, flash: -1, hp: 5, score: 170 },
+  lion: { spr: -1, flash: -1, hp: 6, score: 180 },
+  octopus: { spr: -1, flash: -1, hp: 7, score: 210 },
+  drone: { spr: -1, flash: -1, hp: 6, score: 190 },
   piranha: { spr: SPR.piranha, flash: SPR.piranha_f, hp: 1, score: 50 },
   puffer: { spr: SPR.puffer, flash: SPR.puffer_f, hp: 3, score: 120 },
   jelly: { spr: SPR.jelly, flash: SPR.jelly_f, hp: 2, score: 80 },
   angler: { spr: SPR.angler, flash: SPR.angler_f, hp: 4, score: 200 },
   mine: { spr: SPR.mine, flash: SPR.mine_f, hp: 3, score: 60 },
-  eel: { spr: SPR.eel, alt: SPR.eel_b, flash: SPR.eel_f, hp: 2, score: 100 },
-  crab: { spr: SPR.crab, alt: SPR.crab_b, flash: SPR.crab_f, hp: 5, score: 150 },
-  medusa: { spr: SPR.medusa, alt: SPR.medusa_b, flash: SPR.medusa_f, hp: 3, score: 110 },
+  eel: { spr: -1, flash: -1, hp: 5, score: 160 },
+  crab: { spr: SPR.crab, alt: SPR.crab_b, flash: SPR.crab_f, hp: 7, score: 150 },
+  medusa: { spr: SPR.medusa, alt: SPR.medusa_b, flash: SPR.medusa_f, hp: 4, score: 110 },
 };
 const BOSS = [
   { spr: SPR.boss0, flash: SPR.boss0_f, hp: 70 },
   { spr: SPR.boss1, flash: SPR.boss1_f, hp: 95 },
   { spr: SPR.boss2, flash: SPR.boss2_f, hp: 120 },
-  { spr: SPR.boss3, flash: SPR.boss3_f, hp: 145 },
+  { spr: SPR.boss3, flash: SPR.boss3_f, hp: 190 },
 ];
 
 export type Enemy = {
@@ -73,8 +90,10 @@ export type Enemy = {
   mode: number;
   n: number;
   burst: number;
+  /** The picture to show, for creatures drawn from foes.png. */
+  frame: number;
 };
-export type Shot = { x: number; y: number; vx: number; vy: number };
+export type Shot = { x: number; y: number; vx: number; vy: number; bolt?: boolean };
 export type Pickup = { kind: "coin" | "heart"; x: number; y: number; vx: number; vy: number; t: number };
 export type Particle = { spr: number; x: number; y: number; vx: number; vy: number; life: number; max: number; back: boolean };
 export type Column = { x: number; spr: number };
@@ -206,7 +225,7 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
   const def = KINDS[kind];
   const hp = Math.max(1, Math.ceil(def.hp * RULES[s.difficulty].enemyHp));
   // Crabs walk the sand, whatever lane the script names.
-  const ly = kind === "crab" ? crabY(s, x) : laneY(s, y);
+  const ly = kind === "crab" ? crabY(s, x) : kind === "mantis" || kind === "worm" ? standY(s, kind, x) : laneY(s, y);
   const e: Enemy = {
     kind,
     spr: def.spr,
@@ -218,8 +237,9 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
     hp,
     maxHp: hp,
     score: def.score,
-    hw: sw(def.spr) * 0.36,
-    hh: sh(def.spr) * 0.34,
+    hw: foe(kind)?.hw ?? sw(def.spr) * 0.36,
+    hh: foe(kind)?.hh ?? sh(def.spr) * 0.34,
+    frame: 0,
     t: 0,
     flash: 0,
     seed: rnd(s),
@@ -254,6 +274,7 @@ function spawnBoss(s: Sim) {
     mode: 0,
     n: 0,
     burst: 0,
+    frame: 0,
   };
   s.boss = e;
   s.enemies.push(e);
@@ -438,6 +459,33 @@ function updateBoss(s: Sim, e: Enemy, dt: number) {
   }
 }
 
+/**
+ * The shared rhythm of a hunter: it roams (mode 0), winds up where the player can see it (mode 1),
+ * then strikes (mode 2). `burst` counts the time spent in the current mode.
+ */
+function hunt(e: Enemy, dt: number, rate: number, ready: boolean, windup: number, strike: number, rest: number, onStrike?: () => void) {
+  if (e.mode === 0) {
+    e.cd -= dt * rate;
+    if (e.cd <= 0 && ready) {
+      e.mode = 1;
+      e.burst = 0;
+    }
+    return;
+  }
+  e.burst += dt;
+  if (e.mode === 1 && e.burst >= windup) {
+    e.mode = 2;
+    e.burst = 0;
+    onStrike?.();
+  } else if (e.mode === 2 && e.burst >= strike) {
+    e.mode = 0;
+    e.cd = rest;
+  }
+}
+
+const clampY = (s: Sim, y: number) => Math.max(TOP, Math.min(s.floorY - 18, y));
+const toward = (from: number, to: number, by: number) => from + Math.max(-by, Math.min(by, to - from));
+
 function updateEnemy(s: Sim, e: Enemy, dt: number) {
   const rules = RULES[s.difficulty];
   const spd = rules.enemySpeed;
@@ -478,17 +526,96 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
       }
       break;
     }
-    case "eel":
-      e.x -= (54 + e.seed * 14) * spd * dt;
-      e.y = Math.max(TOP, Math.min(s.floorY - 16, e.baseY + Math.sin(e.t * 3.2 + e.seed * 6) * 22));
+    case "eel": {
+      // It swims in, charges up in plain sight, then throws a bolt.
+      e.x -= (38 + e.seed * 12) * (e.mode === 0 ? 1 : 0.3) * spd * dt;
+      if (e.mode === 0) e.y = clampY(s, toward(e.y, e.baseY + Math.sin(e.t * 3 + e.seed * 6) * 18, 60 * dt));
+      const ready = e.x < s.viewW - 20 && e.x > s.px + 50;
+      hunt(e, dt, rules.enemyFire, ready, 0.8, 0.4, 2, () => {
+        const x = e.x - 34;
+        const a = Math.max(-0.4, Math.min(0.4, Math.atan2(s.py - e.y, x - s.px)));
+        for (const d of s.difficulty === "hard" ? [-0.16, 0.16] : [0])
+          s.eshots.push({ x, y: e.y, vx: -Math.cos(a + d) * 165, vy: Math.sin(a + d) * 165, bolt: true });
+      });
+      e.frame = e.mode === 0 ? Math.floor(e.t * 7) % 4 : e.mode === 1 ? 4 + Math.min(2, Math.floor((e.burst / 0.8) * 3)) : 7;
+      return;
+    }
+    case "mantis": {
+      // It walks the sand and punches a fan of shock waves.
+      e.x -= (s.level.speed + (e.mode === 0 ? 10 : 0)) * dt;
+      e.y = standY(s, "mantis", e.x);
+      const ready = e.x < s.viewW - 20 && e.x > s.px + 30 && e.x - s.px < 190;
+      hunt(e, dt, rules.enemyFire, ready, 0.55, 0.35, 1.5, () => {
+        for (const d of [-0.25, 0, 0.25]) aim(s, e.x - 24, e.y - 6, 105, d);
+      });
       break;
+    }
+    case "cuttle": {
+      // Its colours ripple, then it darts at the fish with its tentacles out.
+      e.x -= (e.mode === 2 ? 150 : e.mode === 1 ? 6 : 28) * spd * dt;
+      if (e.mode === 2) e.y = clampY(s, toward(e.y, s.py, 90 * dt));
+      else e.y = clampY(s, toward(e.y, e.baseY + Math.sin(e.t * 1.5 + e.seed * 6) * 14, 40 * dt));
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 24 && e.x > s.px + 60, 0.8, 0.45, 2);
+      break;
+    }
+    case "worm": {
+      // Only its antennae show until the fish comes over.
+      e.x -= s.level.speed * dt;
+      e.y = standY(s, "worm", e.x);
+      const ready = e.x < s.viewW - 8 && e.x < s.px + 130 && e.x > s.px - 16;
+      hunt(e, dt, 1, ready, 0.55, 0.9, 1.3, () => {
+        for (const a of [-2.2, -1.65, -1.1]) s.eshots.push({ x: e.x - 6, y: e.y - 30, vx: Math.cos(a) * 80, vy: Math.sin(a) * 80 });
+      });
+      e.frame = e.mode === 0 ? 0 : e.mode === 1 ? 1 : 2 + (Math.floor(e.burst * 6) % 2);
+      return;
+    }
+    case "orca": {
+      // It stalks the fish from the right, stops to aim, then lunges straight through.
+      const hold = s.viewW - 56 - e.seed * 30;
+      if (e.mode === 0) {
+        if (e.x > hold) e.x -= 80 * dt;
+        e.y = clampY(s, toward(e.y, s.py, 38 * spd * dt));
+      } else if (e.mode === 2) e.x -= 240 * spd * dt;
+      hunt(e, dt, rules.enemyFire, e.x <= hold + 2, 0.75, 20, 0);
+      break;
+    }
+    case "sword": {
+      if (e.mode === 0) e.x -= 45 * spd * dt;
+      else if (e.mode === 1) {
+        if (e.burst < 0.4) e.y = clampY(s, toward(e.y, s.py, 80 * dt));
+      } else e.x -= 270 * spd * dt;
+      // One that never found its moment swims on rather than loitering.
+      if (e.mode === 0 && e.x <= s.px + 90) e.x -= 40 * dt;
+      hunt(e, dt, rules.enemyFire * 2, e.x < s.viewW - 30 && e.x > s.px + 90, 0.65, 20, 0);
+      break;
+    }
+    case "lion":
+      e.x -= 22 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.4 + e.seed * 6) * 14);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 20 && e.x > 40, 0.6, 0.4, 2.2, () => ring(s, e.x, e.y, rules.spikes, 60, e.seed * 6));
+      break;
+    case "octopus":
+      e.x -= (e.mode === 0 ? 24 : 8) * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.2 + e.seed * 6) * 30);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 30 && e.x > s.px + 50, 0.7, 0.55, 2.4, () => {
+        for (const d of [-0.5, -0.25, 0, 0.25, 0.5]) aim(s, e.x - 30, e.y, 68, d);
+      });
+      break;
+    case "drone": {
+      const hold = s.viewW - 50 - e.seed * 40;
+      if (e.t < 8 && e.x > hold) e.x -= 70 * dt;
+      else if (e.t >= 8) e.x -= 70 * spd * dt;
+      e.y = clampY(s, toward(e.y, e.t < 8 ? s.py : e.y, 26 * dt));
+      hunt(e, dt, rules.enemyFire, e.x <= hold + 4 && e.x > s.px + 30, 0.55, 0.3, 1.2, () => aim(s, e.x - 24, e.y + 2, 170));
+      break;
+    }
     case "crab": {
       // It scuttles with the seabed and lobs shot up at the fish.
       e.x -= (s.level.speed + 6 * Math.sin(e.t * 3)) * spd * dt;
       e.y = crabY(s, e.x);
       e.cd -= dt * rules.enemyFire;
       if (e.cd <= 0 && e.x < s.viewW - 16 && e.x > s.px + 30) {
-        e.cd = 2.4;
+        e.cd = 1.9;
         aim(s, e.x - 4, e.y - 10, 70);
         e.flash = 0.1;
       }
@@ -500,7 +627,7 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
       e.y = Math.max(TOP, Math.min(s.floorY - 18, e.baseY + Math.sin(e.t * 1.3 + e.seed * 6) * 24));
       e.cd -= dt * rules.enemyFire;
       if (e.cd <= 0 && e.x < s.viewW - 16 && e.x > 40) {
-        e.cd = 3.4;
+        e.cd = 2.7;
         ring(s, e.x, e.y, 4, 46, Math.PI / 4);
       }
       break;
@@ -509,6 +636,7 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
       e.y = e.baseY + Math.sin(e.t * 2 + e.seed * 6) * 3;
       break;
   }
+  if (foe(e.kind)) e.frame = e.mode === 0 ? Math.floor(e.t * 4) % 2 : e.mode === 1 ? 2 : 3;
 }
 
 export function step(s: Sim, dtRaw: number, input: Input) {
@@ -631,7 +759,9 @@ export function step(s: Sim, dtRaw: number, input: Input) {
     let gone = p.x > s.viewW + 8 || p.y < -8 || p.y > s.viewH + 8;
     if (!gone && s.phase !== "bossDown") {
       for (const e of s.enemies) {
-        if (e.hp <= 0 || Math.abs(p.x - e.x) > e.hw + 3 || Math.abs(p.y - hitY(s, e)) > e.hh + 3) continue;
+        // A buried worm is out of reach.
+        if (e.kind === "worm" && e.mode === 0) continue;
+        if (e.hp <= 0 || Math.abs(p.x - e.x) > e.hw + 3 || Math.abs(p.y - hitY(s, e)) > hitH(e) + 3) continue;
         gone = true;
         e.hp -= 1;
         e.flash = 0.08;
@@ -660,7 +790,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
       s.eshots.splice(i, 1);
       continue;
     }
-    if (alive && Math.abs(p.x - s.px) < 8 && Math.abs(p.y - s.py) < 6 && hurt(s)) s.eshots.splice(i, 1);
+    if (alive && Math.abs(p.x - s.px) < (p.bolt ? 20 : 8) && Math.abs(p.y - s.py) < (p.bolt ? 8 : 6) && hurt(s)) s.eshots.splice(i, 1);
   }
 
   // Touching an enemy.
@@ -674,7 +804,10 @@ export function step(s: Sim, dtRaw: number, input: Input) {
       s.enemies.splice(i, 1);
       continue;
     }
-    if (alive && e.hp > 0 && Math.abs(e.x - s.px) < e.hw + 5 && Math.abs(hitY(s, e) - s.py) < e.hh + 4 && hurt(s) && e.kind === "mine") {
+    if (e.kind === "worm" && e.mode !== 2) continue;
+    // The cuttlefish reaches further while its tentacles are out.
+    const ahead = e.kind === "cuttle" && e.mode === 2 && s.px < e.x ? 18 : 0;
+    if (alive && e.hp > 0 && Math.abs(e.x - s.px) < e.hw + 5 + ahead && Math.abs(hitY(s, e) - s.py) < hitH(e) + 4 && hurt(s) && e.kind === "mine") {
       puff(s, e.x, e.y, 14);
       s.enemies.splice(i, 1);
     }

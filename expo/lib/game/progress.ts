@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
-import { LEVELS, unlockedFrom } from "./levels";
+import { LEVELS } from "./levels";
 import type { Difficulty } from "./sim";
 
 export type Progress = {
@@ -15,7 +15,7 @@ export type Progress = {
 };
 
 const KEY = "reefbound.progress.v1";
-const START: Progress = { unlocked: 1, best: {}, difficulty: "normal", lastLevel: 0 };
+const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0 };
 
 export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;
 
@@ -24,7 +24,8 @@ export async function loadProgress(): Promise<Progress> {
     const raw = await AsyncStorage.getItem(KEY);
     if (!raw) return START;
     const p = { ...START, ...(JSON.parse(raw) as Partial<Progress>) };
-    p.unlocked = unlockedFrom(p.unlocked, p.best);
+    // Every level is open.
+    p.unlocked = LEVELS.length;
     return p;
   } catch {
     return START;

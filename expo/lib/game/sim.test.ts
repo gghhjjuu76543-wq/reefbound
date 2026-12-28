@@ -1,6 +1,5 @@
 import { expect, test } from "bun:test";
 
-import { unlockedFrom } from "./levels";
 import { WHALE_FIRST, whale } from "./scenery";
 import { COINS_PER_POWER, collectCoin, createSim, DIFFICULTIES, hurt, RULES, step } from "./sim";
 
@@ -58,18 +57,12 @@ test("a boss level brings its boss after the warning", () => {
   expect(s.phase).toBe("boss");
 });
 
-test("the Drowned City opens to players who had already saved the old reef", () => {
-  expect(unlockedFrom(6, { "5:normal": 100 })).toBe(7);
-  expect(unlockedFrom(1, {})).toBe(1);
-  expect(unlockedFrom(8, { "7:hard": 1 })).toBe(8);
-});
-
 test("both city levels can be finished on every difficulty, Iron Jaw included", () => {
   for (const difficulty of DIFFICULTIES) {
     for (const id of [6, 7]) {
       const s = createSim(id, difficulty, 390, 180);
       const seen = new Set<string>();
-      for (let i = 0; i < 60 * 300 && s.phase !== "won"; i++) {
+      for (let i = 0; i < 60 * 400 && s.phase !== "won"; i++) {
         s.inv = 1;
         // Follow whatever is nearest ahead, so the pearls find their mark.
         const goal = s.boss ?? s.enemies.find((e) => e.x > s.px + 20);
@@ -81,7 +74,7 @@ test("both city levels can be finished on every difficulty, Iron Jaw included", 
         }
       }
       expect(s.phase).toBe("won");
-      for (const kind of ["eel", "crab", "medusa"]) expect(seen.has(kind)).toBe(true);
+      for (const kind of ["eel", "crab", "medusa", "mantis", "cuttle", "worm", "orca", "sword", "lion", "octopus", "drone"]) expect(seen.has(kind)).toBe(true);
       if (id === 7) expect(seen.has("boss")).toBe(true);
     }
   }
@@ -94,4 +87,23 @@ test("the whale crosses once every thirty seconds, right to left", () => {
   expect(b.x).toBeLessThan(a.x);
   expect(whale(WHALE_FIRST + 25, 390)).toBeNull();
   expect(whale(WHALE_FIRST + 31, 390)!.x).toBeCloseTo(a.x, 5);
+});
+
+test("the eel charges before it throws a bolt, and a buried worm cannot be shot", () => {
+  const s = createSim(6, "normal", 390, 180);
+  const frames = new Set<number>();
+  let bolt = false;
+  let buried = 0;
+  for (let i = 0; i < 60 * 90; i++) {
+    s.inv = 1;
+    step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+    for (const e of s.enemies) {
+      if (e.kind === "eel") frames.add(e.frame);
+      if (e.kind === "worm" && e.mode === 0) buried = e.hp;
+    }
+    bolt ||= s.eshots.some((p) => p.bolt);
+  }
+  expect([...frames].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+  expect(bolt).toBe(true);
+  expect(buried).toBeGreaterThan(0);
 });

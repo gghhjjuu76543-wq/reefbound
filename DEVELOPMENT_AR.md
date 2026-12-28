@@ -24,3 +24,11 @@
 
 ## بناء APK
 على GitHub: Actions ثم Build APK ثم Run workflow.
+
+## الأعداء الجدد (الإصدار 1.2)
+
+- الصور في `expo/assets/game/foes.png`، ومقاساتها في `expo/lib/game/foes.ts`.
+- سلوك كل عدو في `updateEnemy` داخل `expo/lib/game/sim.ts`، والدالة `hunt` تحدد: تجوال ثم استعداد ثم هجوم.
+- قوة العدو (`hp`) في `KINDS` بالملف نفسه.
+- ظهور الأعداء في 4-1 و4-2 داخل `expo/lib/game/levels.ts`.
+- جميع المراحل مفتوحة من `expo/lib/game/progress.ts`.

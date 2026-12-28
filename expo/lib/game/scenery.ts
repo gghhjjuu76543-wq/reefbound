@@ -7,7 +7,10 @@ export type Piece = { name: keyof typeof CITY; x: number; y: number; flip?: bool
 export const WHALE_FIRST = 5;
 export const WHALE_PERIOD = 30;
 export const WHALE_CROSSING = 18;
-const WHALE_W = 156;
+const WHALE_W = 164;
+const WHALE_FRAMES = 12;
+/** Seconds for the tail to go down and come back up. */
+const WHALE_STROKE = 3.4;
 
 /** The whale: every half minute it swims right to left, behind the near buildings. */
 export function whale(t: number, viewW: number): Piece | null {
@@ -15,7 +18,9 @@ export function whale(t: number, viewW: number): Piece | null {
   const c = (t - WHALE_FIRST) % WHALE_PERIOD;
   if (c > WHALE_CROSSING) return null;
   const x = viewW + WHALE_W / 2 - (c / WHALE_CROSSING) * (viewW + WHALE_W);
-  return { name: `whale${Math.floor(t * 5) % 6}` as Piece["name"], x, y: 52 + Math.sin(t * 0.6) * 6 };
+  // The pictures run from tail low to tail high, so easing back and forth through them is one smooth stroke.
+  const k = Math.round(((1 - Math.cos((t / WHALE_STROKE) * Math.PI * 2)) / 2) * (WHALE_FRAMES - 1));
+  return { name: `whale${k}` as Piece["name"], x, y: 52 + Math.sin(t * 0.6) * 6 };
 }
 
 const STRIP: [Piece["name"], number][] = [

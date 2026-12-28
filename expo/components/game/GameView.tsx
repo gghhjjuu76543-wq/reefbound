@@ -16,6 +16,7 @@ import { useSharedValue } from "react-native-reanimated";
 
 import { RECTS, SPR } from "@/lib/game/atlas";
 import { CITY } from "@/lib/game/cityAtlas";
+import { FOES, type FoeName } from "@/lib/game/foes";
 import { LEVELS } from "@/lib/game/levels";
 import { buildings, fish, whale, wrecks, type Piece } from "@/lib/game/scenery";
 import { createSim, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
@@ -67,7 +68,7 @@ function piece(c: SkCanvas, t: Tools, city: SkImage, p: Piece, standing = false,
   c.restore();
 }
 
-function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, floor: SkImage, city: SkImage, scale: number) {
+function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, floor: SkImage, city: SkImage, foes: SkImage, scale: number) {
   c.save();
   c.scale(scale, scale);
   if (s.shake > 0) c.translate(Math.round(Math.sin(s.t * 90) * s.shake * 6), Math.round(Math.cos(s.t * 70) * s.shake * 5));
@@ -102,12 +103,30 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
 
   const creature = (e: Sim["enemies"][number]) => {
     const lit = e.flash > 0 || (e.kind === "boss" && e.mode === 2 && (s.t * 14) % 2 < 1);
+    if (e.kind in FOES) {
+      const art = FOES[e.kind as FoeName];
+      const [sx, sy, w, h] = (lit ? art.flash : art.frames)[e.frame];
+      blit(c, t, foes, sx, sy, w, h, Math.round(e.x - w / 2), Math.round(e.y - h / 2), w, h);
+      return;
+    }
     const squish = e.kind === "jelly" ? 1 + Math.sin(e.t * 3.4 + e.seed * 6) * 0.08 : 1;
     const frame = e.alt !== undefined && Math.floor(e.t * 5) % 2 === 1 ? e.alt : e.spr;
     sprite(c, t, atlas, lit ? e.flashSpr : frame, e.x, e.y, 2 - squish, squish);
   };
-  for (const e of s.enemies) if (e.kind !== "crab") creature(e);
-  for (const p of s.eshots) sprite(c, t, atlas, SPR.shot, p.x, p.y);
+  const grounded = (k: string) => k === "crab" || k === "mantis" || k === "worm";
+  for (const e of s.enemies) if (!grounded(e.kind)) creature(e);
+  for (const p of s.eshots) {
+    if (!p.bolt) {
+      sprite(c, t, atlas, SPR.shot, p.x, p.y);
+      continue;
+    }
+    const [sx, sy, w, h] = FOES.bolt.frames[Math.floor(s.t * 16) % 4];
+    c.save();
+    c.translate(Math.round(p.x), Math.round(p.y));
+    c.rotate((Math.atan2(p.vy, p.vx) * 180) / Math.PI - 180, 0, 0);
+    blit(c, t, foes, sx, sy, w, h, -w / 2, -h / 2, w, h);
+    c.restore();
+  }
   for (const p of s.shots) sprite(c, t, atlas, SPR.pearl, p.x, p.y);
 
   // The fish: it leans into its swim, blinks while safe, and floats belly-up when the dive is lost.
@@ -129,8 +148,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   // The seabed, in front of everything.
   const fw = floor.width();
   for (let x = -(s.scroll % fw); x < s.viewW + 8; x += fw) blit(c, t, floor, 0, 0, fw, FLOOR_H, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
-  // Crabs stand on the sand, so they are drawn over it.
-  for (const e of s.enemies) if (e.kind === "crab") creature(e);
+  // Creatures of the sand are drawn over it.
+  for (const e of s.enemies) if (grounded(e.kind)) creature(e);
 
   if (s.inv > 1.45) {
     t.dst.setXYWH(-10, -10, s.viewW + 20, s.viewH + 20);
@@ -144,6 +163,7 @@ export function GameView({ level, difficulty, width, height, paused, input, onHu
   const atlas = useImage(ART.atlas);
   const world = LEVELS[level].world;
   const city = useImage(ART.city);
+  const foes = useImage(ART.foes);
   const bg = useImage(ART.bg[world]);
   const floor = useImage(ART.floor[world]);
 
@@ -177,7 +197,7 @@ export function GameView({ level, difficulty, width, height, paused, input, onHu
   const lastHud = useRef<Hud | null>(null);
 
   useEffect(() => {
-    if (!atlas || !bg || !floor || !city) return;
+    if (!atlas || !bg || !floor || !city || !foes) return;
     const s = sim.current;
     if (!s) return;
     let raf = 0;
@@ -191,7 +211,7 @@ export function GameView({ level, difficulty, width, height, paused, input, onHu
       if (!v.paused) step(s, dt, input.current ?? { mx: 0, my: 0, fire: false });
       const rec = Skia.PictureRecorder();
       const c = rec.beginRecording(Skia.XYWHRect(0, 0, v.width, v.height));
-      paintScene(c, tools, s, atlas, bg, floor, city, v.scale);
+      paintScene(c, tools, s, atlas, bg, floor, city, foes, v.scale);
       picture.value = rec.finishRecordingAsPicture();
       if (s.fx.length) {
         for (const fx of s.fx) v.onFx(fx);
@@ -205,7 +225,7 @@ export function GameView({ level, difficulty, width, height, paused, input, onHu
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [atlas, bg, floor, city, input, picture, tools]);
+  }, [atlas, bg, floor, city, foes, input, picture, tools]);
 
   return (
     <Canvas style={{ width, height }} accessible accessibilityLabel="The fish swimming through the level">
