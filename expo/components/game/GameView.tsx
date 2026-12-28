@@ -100,12 +100,13 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     else sprite(c, t, atlas, SPR.heart, k.x, k.y + Math.sin(s.t * 4) * 2);
   }
 
-  for (const e of s.enemies) {
+  const creature = (e: Sim["enemies"][number]) => {
     const lit = e.flash > 0 || (e.kind === "boss" && e.mode === 2 && (s.t * 14) % 2 < 1);
     const squish = e.kind === "jelly" ? 1 + Math.sin(e.t * 3.4 + e.seed * 6) * 0.08 : 1;
     const frame = e.alt !== undefined && Math.floor(e.t * 5) % 2 === 1 ? e.alt : e.spr;
     sprite(c, t, atlas, lit ? e.flashSpr : frame, e.x, e.y, 2 - squish, squish);
-  }
+  };
+  for (const e of s.enemies) if (e.kind !== "crab") creature(e);
   for (const p of s.eshots) sprite(c, t, atlas, SPR.shot, p.x, p.y);
   for (const p of s.shots) sprite(c, t, atlas, SPR.pearl, p.x, p.y);
 
@@ -128,6 +129,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   // The seabed, in front of everything.
   const fw = floor.width();
   for (let x = -(s.scroll % fw); x < s.viewW + 8; x += fw) blit(c, t, floor, 0, 0, fw, FLOOR_H, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
+  // Crabs stand on the sand, so they are drawn over it.
+  for (const e of s.enemies) if (e.kind === "crab") creature(e);
 
   if (s.inv > 1.45) {
     t.dst.setXYWH(-10, -10, s.viewW + 20, s.viewH + 20);

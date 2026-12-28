@@ -20,6 +20,21 @@ export const MAX_POWER = 3;
 export const INVULNERABLE_SECONDS = 1.6;
 
 type Kind = EnemyKind | "boss";
+
+/** The sand line of the city seabed (floor3.png): [column, row] over one half; the other half mirrors it. */
+const SAND = [[0, 24], [25, 25], [50, 31], [75, 37], [105, 37], [125, 35], [150, 37], [162, 36], [180, 30], [200, 28], [231, 27]];
+/** Where a crab's centre sits so its feet rest on the sand under screen column `x`. */
+export function crabY(s: { floorY: number; scroll: number }, x: number) {
+  let u = (((x + s.scroll) % 464) + 464) % 464;
+  if (u > 231) u = Math.max(0, 463 - u);
+  let i = 1;
+  while (i < SAND.length - 1 && SAND[i][0] < u) i++;
+  const [ax, ay] = SAND[i - 1];
+  const [bx, by] = SAND[i];
+  return s.floorY - 28 + ay + ((by - ay) * (u - ax)) / (bx - ax);
+}
+/** A crab in a hollow can still be reached from the lowest the fish swims. */
+const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" ? Math.min(e.y, s.floorY - 4) : e.y);
 const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number }> = {
   piranha: { spr: SPR.piranha, flash: SPR.piranha_f, hp: 1, score: 50 },
   puffer: { spr: SPR.puffer, flash: SPR.puffer_f, hp: 3, score: 120 },
@@ -191,7 +206,7 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
   const def = KINDS[kind];
   const hp = Math.max(1, Math.ceil(def.hp * RULES[s.difficulty].enemyHp));
   // Crabs walk the sand, whatever lane the script names.
-  const ly = kind === "crab" ? s.floorY - 10 : laneY(s, y);
+  const ly = kind === "crab" ? crabY(s, x) : laneY(s, y);
   const e: Enemy = {
     kind,
     spr: def.spr,
@@ -470,7 +485,7 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
     case "crab": {
       // It scuttles with the seabed and lobs shot up at the fish.
       e.x -= (s.level.speed + 6 * Math.sin(e.t * 3)) * spd * dt;
-      e.y = s.floorY - 10;
+      e.y = crabY(s, e.x);
       e.cd -= dt * rules.enemyFire;
       if (e.cd <= 0 && e.x < s.viewW - 16 && e.x > s.px + 30) {
         e.cd = 2.4;
@@ -616,7 +631,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
     let gone = p.x > s.viewW + 8 || p.y < -8 || p.y > s.viewH + 8;
     if (!gone && s.phase !== "bossDown") {
       for (const e of s.enemies) {
-        if (e.hp <= 0 || Math.abs(p.x - e.x) > e.hw + 3 || Math.abs(p.y - e.y) > e.hh + 3) continue;
+        if (e.hp <= 0 || Math.abs(p.x - e.x) > e.hw + 3 || Math.abs(p.y - hitY(s, e)) > e.hh + 3) continue;
         gone = true;
         e.hp -= 1;
         e.flash = 0.08;
@@ -659,7 +674,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
       s.enemies.splice(i, 1);
       continue;
     }
-    if (alive && e.hp > 0 && Math.abs(e.x - s.px) < e.hw + 5 && Math.abs(e.y - s.py) < e.hh + 4 && hurt(s) && e.kind === "mine") {
+    if (alive && e.hp > 0 && Math.abs(e.x - s.px) < e.hw + 5 && Math.abs(hitY(s, e) - s.py) < e.hh + 4 && hurt(s) && e.kind === "mine") {
       puff(s, e.x, e.y, 14);
       s.enemies.splice(i, 1);
     }
