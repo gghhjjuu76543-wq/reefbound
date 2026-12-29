@@ -46,8 +46,14 @@ export const LAYERS = [
   { name: "near", w: 284, h: 88, gap: 250, speed: 0.6, lift: 24 },
 ] as const;
 
+/** The junk world's two layers in front of its foggy skyline. */
+export const JUNK_LAYERS = [
+  { name: "mid", w: 800, h: 123, gap: 0, speed: 0.16, lift: 8 },
+  { name: "near", w: 400, h: 125, gap: 50, speed: 0.42, lift: 22 },
+] as const;
+
 /** Left edges of the copies of a layer that reach into the view. */
-export function tiles(scroll: number, viewW: number, layer: (typeof LAYERS)[number]): number[] {
+export function tiles(scroll: number, viewW: number, layer: { w: number; gap: number; speed: number }): number[] {
   const period = layer.w + layer.gap;
   const out: number[] = [];
   for (let x = -((scroll * layer.speed) % period); x < viewW; x += period) if (x + layer.w > 0) out.push(Math.round(x));

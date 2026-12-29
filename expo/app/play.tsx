@@ -379,6 +379,13 @@ export default function PlayScreen() {
             <PixelText size={16}>{level.name.toUpperCase()}</PixelText>
           </View>
         ) : undefined}
+        {hud?.dizzy && !ended ? (
+          <View pointerEvents="none" className="mt-stack items-center">
+            <PixelText size={10} className="text-gold">
+              CONTROLS REVERSED!
+            </PixelText>
+          </View>
+        ) : undefined}
         {hud?.phase === "warn" ? (
           <View pointerEvents="none" className="flex-1 items-center justify-center gap-stack pb-group">
             <PixelText size={18} className="text-destructive">

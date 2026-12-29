@@ -1,5 +1,5 @@
 // Level scripts: what swims in, and when. Pure data, no React Native imports.
-export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "orca" | "sword" | "lion" | "octopus" | "drone" | "turtle" | "seahorse" | "shark" | "stonepuff";
+export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "orca" | "sword" | "lion" | "octopus" | "drone" | "turtle" | "seahorse" | "shark" | "stonepuff" | "archer" | "hagfish" | "scalefish" | "sponge" | "porcupine" | "stonefish" | "hermit";
 export type CoinShape = "line" | "arc" | "dip" | "wave" | "diamond";
 
 export type LevelEvent = {
@@ -16,7 +16,7 @@ export type LevelEvent = {
 
 export type Level = {
   id: number;
-  world: 0 | 1 | 2 | 3;
+  world: 0 | 1 | 2 | 3 | 4;
   code: string;
   name: string;
   worldName: string;
@@ -60,7 +60,7 @@ function script(run: (s: Script) => void): { events: LevelEvent[]; end: number }
   return { events, end: t };
 }
 
-export const WORLD_NAMES = ["Sunken Temple", "Coral Dusk", "The Abyss", "Drowned City"] as const;
+export const WORLD_NAMES = ["Sunken Temple", "Coral Dusk", "The Abyss", "Drowned City", "Junk Reef"] as const;
 
 export const LEVELS: Level[] = [
   {
@@ -284,6 +284,71 @@ export const LEVELS: Level[] = [
       s.coins("line", 0.45, 8);
       s.also("heart", 0.6, 1);
       s.rest(1);
+    }),
+  },
+  {
+    id: 8,
+    world: 4,
+    code: "5-1",
+    name: "Plastic Tide",
+    worldName: WORLD_NAMES[4],
+    speed: 50,
+    boss: false,
+    ...script((s) => {
+      s.coins("line", 0.5, 6);
+      s.wave("archer", [0.3, 0.65], 1.4);
+      s.wave("sponge", [0.45, 0.7], 1.2);
+      s.coins("wave", 0.4, 8);
+      s.wave("hagfish", [0.25, 0.6], 1.4);
+      s.wave("hermit", [1], 1);
+      s.wave("porcupine", [0.35, 0.7], 1.6);
+      s.coins("arc", 0.45, 7);
+      s.wave("stonefish", [0.75, 0.3], 1.6);
+      s.also("heart", 0.35, 1);
+      s.wave("scalefish", [0.5]);
+      s.wave("piranha", [0.3, 0.7, 0.5, 0.3, 0.7], 0.3, 1);
+      s.coins("diamond", 0.5, 8);
+      s.wave("sponge", [0.2, 0.5, 0.8], 0.8);
+      s.wave("archer", [0.2, 0.5, 0.8], 1);
+      s.wave("hermit", [1, 1], 2);
+      s.also("heart", 0.55, 2);
+      s.wave("scalefish", [0.3, 0.7], 2);
+      s.wave("hagfish", [0.3, 0.5, 0.7], 1);
+      s.coins("dip", 0.3, 9);
+      s.wave("porcupine", [0.25, 0.75], 1);
+      s.wave("stonefish", [0.5], 1);
+      s.also("heart", 0.6, 2);
+      s.coins("wave", 0.5, 9);
+      s.rest(1.5);
+    }),
+  },
+  {
+    id: 9,
+    world: 4,
+    code: "5-2",
+    name: "The Junk King",
+    worldName: WORLD_NAMES[4],
+    speed: 52,
+    boss: true,
+    bossName: "Junk King",
+    ...script((s) => {
+      s.coins("arc", 0.5, 7);
+      s.wave("archer", [0.25, 0.7], 1.2);
+      s.wave("sponge", [0.4, 0.6], 1);
+      s.wave("hagfish", [0.3, 0.7], 1.2);
+      s.coins("wave", 0.45, 8);
+      s.wave("hermit", [1, 1], 2);
+      s.wave("porcupine", [0.3, 0.65], 1.4);
+      s.also("heart", 0.25, 1.5);
+      s.wave("scalefish", [0.35, 0.7], 2);
+      s.coins("diamond", 0.5, 8);
+      s.wave("stonefish", [0.2, 0.55, 0.8], 1);
+      s.wave("archer", [0.3, 0.7], 1);
+      s.also("heart", 0.5, 2);
+      s.wave("sponge", [0.25, 0.75], 1);
+      s.coins("line", 0.45, 8);
+      s.also("heart", 0.6, 1);
+      s.rest(1.5);
     }),
   },
 ];

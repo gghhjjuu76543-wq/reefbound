@@ -133,3 +133,75 @@ test("the octopus inks the water, and spines and stones fly out every way they a
   expect(inked).toBe(true);
   expect([...arts].sort()).toEqual(["bullet", "pebble", "spine"]);
 });
+
+test("both junk levels can be finished on every difficulty, the Junk King included", () => {
+  for (const difficulty of DIFFICULTIES) {
+    for (const id of [8, 9]) {
+      const s = createSim(id, difficulty, 390, 180);
+      const seen = new Set<string>();
+      const arts = new Set<string>();
+      let bare = false;
+      for (let i = 0; i < 60 * 500 && s.phase !== "won"; i++) {
+        s.inv = 1;
+        s.dizzy = 0;
+        const goal = s.boss ?? s.enemies.find((e) => e.x > s.px + 20);
+        const my = goal ? Math.max(-1, Math.min(1, (Math.min(goal.y, s.floorY - 10) - s.py) / 12)) : Math.sin(i / 40);
+        step(s, 1 / 60, { mx: 0, my, fire: true });
+        for (const e of s.enemies) {
+          seen.add(e.kind);
+          expect(Number.isFinite(e.x + e.y)).toBe(true);
+        }
+        for (const p of s.eshots) if (p.art) arts.add(p.art);
+        bare ||= !!s.boss?.bare;
+      }
+      expect(s.phase).toBe("won");
+      for (const kind of ["archer", "hagfish", "scalefish", "sponge", "porcupine", "stonefish", "hermit"]) expect(seen.has(kind)).toBe(true);
+      if (id === 9) expect(seen.has("boss") && bare).toBe(true);
+    }
+  }
+});
+
+test("a bag that catches the fish turns the controls around for two seconds", () => {
+  const s = createSim(8, "normal", 390, 180);
+  const move = (my: number, seconds: number) => {
+    for (let i = 0; i < seconds * 60; i++) {
+      s.inv = 1;
+      step(s, 1 / 60, { mx: 0, my, fire: false });
+    }
+  };
+  s.bags.push({ x: s.px + 4, y: s.py, kind: 0, phase: 0 });
+  move(0, 0.05);
+  expect(s.dizzy).toBeGreaterThan(1.9);
+  const y = s.py;
+  move(1, 0.5);
+  expect(s.py).toBeLessThan(y);
+  s.bags.length = 0;
+  s.bagCd = 100;
+  move(0, 2);
+  const after = s.py;
+  move(1, 0.5);
+  expect(s.py).toBeGreaterThan(after);
+});
+
+test("every junk creature attacks in its own way when left alone", () => {
+  const arts = new Set<string>();
+  for (const id of [8, 9]) {
+    const s = createSim(id, "normal", 390, 180);
+    for (let i = 0; i < 60 * 140; i++) {
+      s.inv = 1;
+      step(s, 1 / 60, { mx: 0, my: Math.sin(i / 70), fire: false });
+      for (const p of s.eshots) if (p.art) arts.add(p.art);
+    }
+    // A sponge only bursts when it dies.
+    s.enemies.length = 0;
+    s.bombs.push({ x: 200, y: 80, vx: 0, vy: 0, t: 2 });
+  }
+  const s = createSim(8, "normal", 390, 180);
+  for (let i = 0; i < 60 * 60; i++) {
+    s.inv = 1;
+    const sponge = s.enemies.find((e) => e.kind === "sponge");
+    step(s, 1 / 60, { mx: 0, my: sponge ? Math.max(-1, Math.min(1, (sponge.y - s.py) / 10)) : 0, fire: true });
+    for (const p of s.eshots) if (p.art) arts.add(p.art);
+  }
+  expect([...arts].sort()).toEqual(["bigglob", "crumb", "glob", "rock", "scale", "sting", "tyre", "urchinball"]);
+});

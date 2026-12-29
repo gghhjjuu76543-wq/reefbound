@@ -1,23 +1,31 @@
 // Every picture the game draws, by world.
 export const ART = {
   atlas: require("../../assets/game/atlas.png"),
-  bg: [require("../../assets/game/bg0.png"), require("../../assets/game/bg1.png"), require("../../assets/game/bg2.png"), require("../../assets/game/bg3.png")],
+  bg: [require("../../assets/game/bg0.png"), require("../../assets/game/bg1.png"), require("../../assets/game/bg2.png"), require("../../assets/game/bg3.png"), require("../../assets/game/bg4.png")],
   floor: [
     require("../../assets/game/floor0.png"),
     require("../../assets/game/floor1.png"),
     require("../../assets/game/floor2.png"),
     require("../../assets/game/floor3.png"),
+    require("../../assets/game/floor4.png"),
   ],
   scene: [
     require("../../assets/game/bg0_menu.png"),
     require("../../assets/game/bg1_menu.png"),
     require("../../assets/game/bg2_menu.png"),
     require("../../assets/game/bg3_menu.png"),
+    require("../../assets/game/bg4_menu.png"),
   ],
-  boss: [require("../../assets/game/boss0.png"), require("../../assets/game/boss1.png"), require("../../assets/game/boss2.png"), require("../../assets/game/boss3.png")],
+  boss: [require("../../assets/game/boss0.png"), require("../../assets/game/boss1.png"), require("../../assets/game/boss2.png"), require("../../assets/game/boss3.png"), require("../../assets/game/boss4.png")],
   city: require("../../assets/game/city.png"),
   foes: require("../../assets/game/foes.png"),
   gear: require("../../assets/game/gear.png"),
+  junk: require("../../assets/game/junk.png"),
+  junkLayers: {
+    col: require("../../assets/game/junk_col.png"),
+    mid: require("../../assets/game/junk_mid.png"),
+    near: require("../../assets/game/junk_near.png"),
+  },
   layers: {
     far: require("../../assets/game/city_far.png"),
     mid: require("../../assets/game/city_mid.png"),

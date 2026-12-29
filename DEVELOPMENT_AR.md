@@ -39,3 +39,10 @@
 - أربع طبقات للمدينة: السماء المائية، البعيدة، الوسطى، القريبة (القيم في `LAYERS` داخل `lib/game/scenery.ts`).
 - المتجر `app/shop.tsx`: الأسماك والأسلحة والقنابل والرفقاء، وقيمها في `lib/game/gear.ts`. كل شيء مفتوح للتجربة.
 - القنبلة: زر ثانٍ في اللعب، أو المفتاح B في المتصفح.
+
+## الإصدار 1.4.0 — العالم الخامس (Junk Reef)
+- المرحلتان 5-1 و5-2، والزعيم «ملك الخردة».
+- الصور تُجهَّز من ملفاتك إلى `junk.png` و`bg4.png` و`junk_mid.png` و`junk_near.png` و`junk_col.png` و`floor4.png`.
+- الأعداء: archer وhagfish وscalefish وsponge وporcupine وstonefish وhermit (السلوك في `lib/game/sim.ts`).
+- الأكياس تعكس السباحة لمدة `DIZZY_SECONDS` (ثانيتان).
+- إصلاح الهواتف العربية: `plugins/no-rtl.js` يمنع عكس الواجهة.

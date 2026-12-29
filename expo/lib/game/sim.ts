@@ -1,6 +1,7 @@
 // The game itself: one plain object advanced by `step`. No React Native imports, so it runs under `bun test`.
 import { RECTS, SPR } from "./atlas";
 import { FOES, SPINES, STONES, type FoeName } from "./foes";
+import { JUNK, type JunkName } from "./junk";
 import { BOMB_COOLDOWN, BOMBS, DEFAULT_LOADOUT, WEAPONS, type BombId, type Loadout, type WeaponId } from "./gear";
 import { LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
 
@@ -26,7 +27,9 @@ type Kind = EnemyKind | "boss";
 /** The sand line of the city seabed (floor3.png): [column, row] over one half; the other half mirrors it. */
 const SAND = [[0, 24], [25, 25], [50, 31], [75, 37], [105, 37], [125, 35], [150, 37], [162, 36], [180, 30], [200, 28], [231, 27]];
 /** Where a crab's centre sits so its feet rest on the sand under screen column `x`. */
-export function crabY(s: { floorY: number; scroll: number }, x: number) {
+export function crabY(s: { floorY: number; scroll: number; level?: { world: number } }, x: number) {
+  // The litter of the fifth world lies flat.
+  if (s.level?.world === 4) return s.floorY - 2;
   let u = (((x + s.scroll) % 464) + 464) % 464;
   if (u > 231) u = Math.max(0, 463 - u);
   let i = 1;
@@ -35,13 +38,22 @@ export function crabY(s: { floorY: number; scroll: number }, x: number) {
   const [bx, by] = SAND[i];
   return s.floorY - 28 + ay + ((by - ay) * (u - ax)) / (bx - ax);
 }
-const foe = (kind: Kind) => (kind in FOES ? FOES[kind as FoeName] : undefined);
+const foe = (kind: Kind) => (kind in FOES ? FOES[kind as FoeName] : kind in JUNK ? JUNK[kind as JunkName] : undefined);
+/** The line the junk world's walkers stand on. */
+const junkGround = (s: Sim) => s.floorY + 12;
 /** Where a ground creature's centre sits so that its foot rests on the sand. */
 const standY = (s: Sim, x: number) => crabY(s, x) + 10 - FOES.mantis.foot;
 /** The height the pearls and the fish meet: low walkers stay reachable. */
-const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" || e.kind === "mantis" ? Math.min(e.y, s.floorY - 4) : e.y);
+const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" || e.kind === "mantis" || e.kind === "hermit" ? Math.min(e.y, s.floorY - 4) : e.y);
 const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number }> = {
   // Creatures with spr -1 are drawn from foes.png.
+  archer: { spr: -1, flash: -1, hp: 5, score: 170 },
+  hagfish: { spr: -1, flash: -1, hp: 7, score: 200 },
+  scalefish: { spr: -1, flash: -1, hp: 9, score: 260 },
+  sponge: { spr: -1, flash: -1, hp: 6, score: 160 },
+  porcupine: { spr: -1, flash: -1, hp: 8, score: 220 },
+  stonefish: { spr: -1, flash: -1, hp: 10, score: 240 },
+  hermit: { spr: -1, flash: -1, hp: 9, score: 220 },
   mantis: { spr: -1, flash: -1, hp: 8, score: 220 },
   cuttle: { spr: -1, flash: -1, hp: 6, score: 190 },
   turtle: { spr: -1, flash: -1, hp: 16, score: 320 },
@@ -67,6 +79,8 @@ const BOSS = [
   { spr: SPR.boss1, flash: SPR.boss1_f, hp: 95 },
   { spr: SPR.boss2, flash: SPR.boss2_f, hp: 120 },
   { spr: SPR.boss3, flash: SPR.boss3_f, hp: 190 },
+  // The Junk King is drawn from junk.png.
+  { spr: SPR.boss3, flash: SPR.boss3_f, hp: 230 },
 ];
 
 export type Enemy = {
@@ -94,6 +108,8 @@ export type Enemy = {
   frame: number;
   /** Seconds an ink bomb still keeps it from attacking. */
   stun: number;
+  /** The Junk King once its junk has fallen off. */
+  bare?: boolean;
 };
 export type Shot = {
   x: number;
@@ -102,7 +118,7 @@ export type Shot = {
   vy: number;
   bolt?: boolean;
   /** Enemy shot: which picture it wears, and which of that picture's variants. */
-  art?: "spine" | "pebble" | "bullet";
+  art?: "spine" | "pebble" | "bullet" | "glob" | "bigglob" | "urchinball" | "rock" | "scale" | "sting" | "crumb" | "tyre";
   i?: number;
   /** The fish's shot: its weapon, and whom it has already passed through. */
   weapon?: WeaponId;
@@ -113,6 +129,9 @@ export type Boom = { kind: BombId; x: number; y: number; t: number };
 /** A cloud of the octopus's ink, travelling from its mouth to where the fish was. */
 export type Ink = { x0: number; y0: number; x1: number; y1: number; t: number };
 export const INK_SECONDS = 4.5;
+/** A drifting plastic bag; one that catches the fish turns its controls around. */
+export type Bag = { x: number; y: number; kind: 0 | 1 | 2; phase: number };
+export const DIZZY_SECONDS = 2;
 export type Pickup = { kind: "coin" | "heart"; x: number; y: number; vx: number; vy: number; t: number };
 export type Particle = { spr: number; x: number; y: number; vx: number; vy: number; life: number; max: number; back: boolean };
 export type Column = { x: number; spr: number };
@@ -162,6 +181,11 @@ export type Sim = {
   bombs: Bomb[];
   booms: Boom[];
   inks: Ink[];
+  bags: Bag[];
+  bagCd: number;
+  /** Seconds the controls stay reversed, and which bag is wrapped round the fish. */
+  dizzy: number;
+  stuck: 0 | 1 | 2;
   /** The companion: where it swims and how long until it next does its part. */
   hx: number;
   hy: number;
@@ -171,7 +195,7 @@ export type Sim = {
 
 const TOP = 20;
 /** The drifting pillar of each world. */
-const PILLARS = [SPR.col0, SPR.col1, SPR.col2, SPR.col3];
+const PILLARS = [SPR.col0, SPR.col1, SPR.col2, SPR.col3, SPR.col3];
 const sw = (i: number) => RECTS[i * 4 + 2];
 const sh = (i: number) => RECTS[i * 4 + 3];
 
@@ -226,12 +250,16 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     bombs: [],
     booms: [],
     inks: [],
+    bags: [],
+    bagCd: 2,
+    dizzy: 0,
+    stuck: 0,
     hx: viewW * 0.22 - 22,
     hy: viewH * 0.45 - 14,
     helperCd: loadout.helper === "wrasse" ? 25 : 1,
     shield: loadout.helper === "remora",
   };
-  for (let x = viewW * 0.55; x < viewW + 200; x += 170 + rnd(s) * 120) s.cols.push({ x, spr: PILLARS[level.world] });
+  for (let x = viewW * 0.55; x < viewW + 200; x += (level.world === 4 ? 330 : 170) + rnd(s) * 120) s.cols.push({ x, spr: PILLARS[level.world] });
   for (let i = 0; i < 12; i++) ambient(s, rnd(s) * viewW, rnd(s) * viewH);
   return s;
 }
@@ -263,7 +291,7 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
   const def = KINDS[kind];
   const hp = Math.max(1, Math.ceil(def.hp * RULES[s.difficulty].enemyHp));
   // Crabs walk the sand, whatever lane the script names.
-  const ly = kind === "crab" ? crabY(s, x) : kind === "mantis" ? standY(s, x) : laneY(s, y);
+  const ly = kind === "crab" ? crabY(s, x) : kind === "mantis" ? standY(s, x) : kind === "hermit" ? junkGround(s) - JUNK.hermit.foot : laneY(s, y);
   const e: Enemy = {
     kind,
     spr: def.spr,
@@ -316,6 +344,12 @@ function spawnBoss(s: Sim) {
     frame: 0,
     stun: 0,
   };
+  if (s.level.world === 4) {
+    e.hw = JUNK.king.hw;
+    e.hh = JUNK.king.hh;
+    e.x = s.viewW + 74;
+    e.y = e.baseY = junkGround(s) - JUNK.king.foot;
+  }
   s.boss = e;
   s.enemies.push(e);
 }
@@ -401,6 +435,8 @@ function kill(s: Sim, e: Enemy) {
   puff(s, e.x, e.y, 10);
   puff(s, e.x, e.y, 5, SPR.bub_m, 30);
   if (e.kind === "boss") return;
+  // A sponge bursts, and its crumbs fly every way.
+  if (e.kind === "sponge") burst(s, e, "crumb", 10, 72);
   const drops = e.kind === "piranha" ? 1 : 2;
   for (let i = 0; i < drops; i++)
     s.pickups.push({ kind: "coin", x: e.x, y: e.y, vx: 20 + rnd(s) * 30, vy: -30 + rnd(s) * 60, t: 0 });
@@ -414,6 +450,7 @@ function damage(s: Sim, e: Enemy, n: number) {
   if (e.hp > 0) return;
   kill(s, e);
   if (e.kind === "boss") {
+    if (s.level.world === 4) e.frame = 11;
     s.phase = "bossDown";
     s.phaseT = 0;
     s.eshots.length = 0;
@@ -492,6 +529,7 @@ function updateBoss(s: Sim, e: Enemy, dt: number) {
   const rules = RULES[s.difficulty];
   const home = s.viewW - sw(e.spr) * 0.5 - 8;
   const world = s.level.world;
+  if (world === 4) return junkKing(s, e, dt);
   if (e.mode === 0) {
     e.x -= 50 * dt;
     if (e.x <= home) {
@@ -620,6 +658,141 @@ function scatter(s: Sim, e: Enemy, art: "spine" | "pebble", at: readonly (readon
   });
 }
 
+/** Bits thrown evenly all round a creature. */
+function burst(s: Sim, e: Enemy, art: NonNullable<Shot["art"]>, n: number, speed: number) {
+  for (let i = 0; i < n; i++) {
+    const a = ((i + 0.5) / n) * Math.PI * 2;
+    s.eshots.push({ x: e.x + Math.cos(a) * e.hw, y: e.y + Math.sin(a) * e.hh, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, art, i });
+  }
+}
+
+/** A shot at the fish that wears its own picture. */
+function spit(s: Sim, x: number, y: number, speed: number, art: NonNullable<Shot["art"]>, spread = 0) {
+  aim(s, x, y, speed, spread);
+  s.eshots[s.eshots.length - 1].art = art;
+}
+
+/**
+ * The Junk King: it drifts in as one more rubbish heap, rises, and throws what it wears.
+ * Modes: 0 heap, 1 rising, 2 stalking, 3 throw, 4 slam, 5 charge, 6 shedding, 7 charging back.
+ */
+function junkKing(s: Sim, e: Enemy, dt: number) {
+  const rules = RULES[s.difficulty];
+  const home = s.viewW - 74;
+  const feet = junkGround(s) - JUNK.king.foot;
+  const go = (mode: number) => {
+    e.mode = mode;
+    e.burst = 0;
+    e.n += mode === 3 || mode === 4 || mode === 5 ? 1 : 0;
+  };
+  e.y = feet;
+  e.burst += dt;
+  if (e.mode === 0) {
+    e.frame = 0;
+    e.x -= 60 * dt;
+    if (e.x <= home) {
+      e.x = home;
+      go(1);
+    }
+    return;
+  }
+  if (e.mode === 1) {
+    e.frame = e.burst < 0.8 ? 0 : e.burst < 1.2 ? 1 : 2;
+    if (e.burst > 0.8 && e.burst - dt <= 0.8) s.shake = 0.5;
+    if (e.burst > 1.6) {
+      e.cd = 1;
+      go(2);
+    }
+    return;
+  }
+  if (!e.bare && e.hp < e.maxHp * 0.5 && e.mode === 2) go(6);
+  if (e.mode === 6) {
+    // Its junk shakes loose, and the bags go with it.
+    e.frame = e.burst < 0.6 ? 8 : 9;
+    if (e.burst > 0.6 && e.burst - dt <= 0.6) {
+      s.shake = 0.5;
+      for (let i = 0; i < 4; i++) s.bags.push({ x: e.x - 20 + i * 18, y: e.y - 40 + (i % 2) * 30, kind: (i % 3) as Bag["kind"], phase: i });
+    }
+    if (e.burst > 1.5) {
+      e.bare = true;
+      e.cd = 0.8;
+      go(2);
+    }
+    return;
+  }
+  const idle = e.bare ? 10 : 3 + (Math.floor(e.t * 3) % 2);
+  if (e.mode === 2) {
+    e.frame = idle;
+    e.x += (home - 18 + Math.sin(e.t * 0.9) * 18 - e.x) * Math.min(1, dt * 3);
+    e.cd -= dt * rules.enemyFire;
+    if (e.cd <= 0) go(3 + (e.n % 3));
+    return;
+  }
+  const wind = e.bare ? 0.5 : 0.75;
+  const struck = e.burst >= wind && e.burst - dt < wind;
+  if (e.mode === 3) {
+    e.frame = e.burst < wind ? (e.bare ? 10 : 5) : e.bare ? 10 : 7;
+    if (e.burst < wind) e.flash = (e.burst * 14) % 2 < 1 ? 0.04 : 0;
+    if (struck)
+      for (const d of e.bare ? [-0.45, -0.22, 0, 0.22, 0.45] : [-0.25, 0.1]) spit(s, e.x - e.hw, e.y - 12, e.bare ? 100 : 85, e.bare ? "rock" : "tyre", d);
+    if (e.burst > wind + 0.6) {
+      e.cd = e.bare ? 1.1 : 1.8;
+      go(2);
+    }
+  } else if (e.mode === 4) {
+    e.frame = e.burst < wind ? (e.bare ? 10 : 5) : e.bare ? 3 : 6;
+    if (e.bare && e.burst >= wind) e.frame = 10;
+    if (struck) {
+      s.shake = 0.45;
+      const n = e.bare ? 9 : 6;
+      for (let i = 0; i < n; i++) {
+        const a = Math.PI + ((i + 0.5) / n) * (Math.PI * 0.6);
+        s.eshots.push({ x: e.x - e.hw, y: junkGround(s) - 6, vx: Math.cos(a) * 82, vy: Math.sin(a) * 82, art: "rock", i });
+      }
+    }
+    if (e.burst > wind + 0.6) {
+      e.cd = e.bare ? 1.1 : 1.8;
+      go(2);
+    }
+  } else if (e.mode === 5) {
+    // A charge along the floor: swim over it.
+    e.frame = e.burst < wind ? (e.bare ? 10 : 5) : idle;
+    if (e.burst < wind) e.flash = (e.burst * 14) % 2 < 1 ? 0.04 : 0;
+    else {
+      e.x -= (e.bare ? 190 : 150) * dt;
+      if (e.x < s.viewW * 0.22) go(7);
+    }
+  } else {
+    e.frame = idle;
+    e.x += 100 * dt;
+    if (e.x >= home - 18) {
+      e.cd = 1.2;
+      go(2);
+    }
+  }
+}
+
+function updateBags(s: Sim, dt: number, live: boolean) {
+  if (s.dizzy > 0) s.dizzy -= dt;
+  if (s.level.world !== 4) return;
+  s.bagCd -= dt;
+  if (s.bagCd <= 0 && live) {
+    s.bagCd = 1.8 + rnd(s) * 2;
+    s.bags.push({ x: s.viewW + 20, y: TOP + rnd(s) * (s.floorY - TOP - 24), kind: Math.min(2, Math.floor(rnd(s) * 3)) as Bag["kind"], phase: rnd(s) * 6 });
+  }
+  for (let i = s.bags.length - 1; i >= 0; i--) {
+    const b = s.bags[i];
+    b.x -= (s.level.speed * 0.8 + 8) * dt;
+    b.y += Math.sin(s.t * 1.7 + b.phase) * 14 * dt;
+    if (live && s.dizzy <= 0 && Math.abs(b.x - s.px) < 14 && Math.abs(b.y - s.py) < 11) {
+      s.dizzy = DIZZY_SECONDS;
+      s.stuck = b.kind;
+      s.fx.push("hit");
+      s.bags.splice(i, 1);
+    } else if (b.x < -24) s.bags.splice(i, 1);
+  }
+}
+
 const clampY = (s: Sim, y: number) => Math.max(TOP, Math.min(s.floorY - 18, y));
 const toward = (from: number, to: number, by: number) => from + Math.max(-by, Math.min(by, to - from));
 
@@ -739,6 +912,53 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
       e.frame = e.mode === 0 ? [0, 1, 3, 6][Math.floor(e.t * 5) % 4] : e.mode === 1 ? 0 : [2, 4, 5, 7, 8][Math.min(4, Math.floor(e.burst * 5))];
       break;
     }
+    case "archer":
+      e.x -= 26 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 2 + e.seed * 6) * 12);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 20 && e.x > s.px + 30, 0.6, 0.4, 2.2, () => spit(s, e.x - 16, e.y, 105, "glob"));
+      e.frame = e.mode === 0 ? Math.floor(e.t * 4) % 2 : e.mode + 1;
+      break;
+    case "hagfish":
+      e.x -= 34 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 2.4 + e.seed * 6) * 22);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 20 && e.x > s.px + 40, 0.6, 0.4, 2.4, () => spit(s, e.x - 28, e.y, 78, "bigglob"));
+      e.frame = e.mode === 0 ? Math.floor(e.t * 5) % 2 : 2;
+      break;
+    case "scalefish":
+      // It curls, shudders, and shakes its scales off in every direction.
+      e.x -= (e.mode === 0 ? 24 : 6) * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.5 + e.seed * 6) * 16);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 30 && e.x > 50, 0.8, 0.5, 2.6, () => burst(s, e, "scale", 12, 80));
+      e.frame = e.mode === 0 ? 0 : e.mode === 1 ? (e.burst < 0.4 ? 1 : 2) : 3;
+      break;
+    case "sponge":
+      e.x -= 26 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.8 + e.seed * 6) * 20);
+      e.frame = 0;
+      break;
+    case "porcupine":
+      e.x -= 22 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.6 + e.seed * 6) * 18);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 24 && e.x > s.px + 30, 0.7, 0.4, 2.4, () => {
+        for (const d of [-0.35, 0, 0.35]) spit(s, e.x - 14, e.y, 74, "urchinball", d);
+      });
+      e.frame = 0;
+      break;
+    case "stonefish":
+      e.x -= 18 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.1 + e.seed * 6) * 6);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 24 && e.x > s.px + 30, 0.6, 0.3, 1.8, () => spit(s, e.x - 18, e.y, 112, "rock"));
+      e.frame = 0;
+      break;
+    case "hermit":
+      // It scuttles over the litter and flings bits of its stinging anemones.
+      e.x -= (s.level.speed * 0.8 + 6 * Math.sin(e.t * 3)) * spd * dt;
+      e.y = junkGround(s) - JUNK.hermit.foot;
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 16 && e.x > s.px + 30, 0.6, 0.4, 2.2, () => {
+        for (const d of [-0.16, 0.16]) spit(s, e.x - 6, e.y - 16, 72, "sting", d);
+      });
+      e.frame = e.mode === 0 ? Math.floor(e.t * 4) % 2 : e.mode + 1;
+      break;
     case "turtle":
       // A slow wall of shell that now and then pulls in and rams.
       e.x -= (e.mode === 2 ? 150 : e.mode === 1 ? 0 : 18) * spd * dt;
@@ -804,7 +1024,7 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
       break;
   }
   const art = foe(e.kind);
-  if (!art || e.kind === "octopus") return;
+  if (!art || e.kind === "octopus" || e.kind in JUNK) return;
   const pose = e.kind === "drone" ? Math.min(e.mode, 1) * 2 + (e.mode === 0 ? Math.floor(e.t * 4) % 2 : 0) : e.mode === 0 ? Math.floor(e.t * 4) % 2 : e.mode === 1 ? 2 : 3;
   e.frame = e.kind === "stonepuff" ? e.mode : Math.min(pose, art.frames.length - 1);
 }
@@ -822,8 +1042,9 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   // The fish.
   if (alive) {
     const k = Math.min(1, dt * 10);
-    s.pvx += (input.mx * 120 - s.pvx) * k;
-    s.pvy += (input.my * 120 - s.pvy) * k;
+    const way = s.dizzy > 0 ? -1 : 1;
+    s.pvx += (input.mx * way * 120 - s.pvx) * k;
+    s.pvy += (input.my * way * 120 - s.pvy) * k;
     if (s.phase === "won") s.pvx += (140 - s.pvx) * k;
     s.px += s.pvx * dt;
     s.py += s.pvy * dt;
@@ -916,6 +1137,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   }
 
   updateGear(s, dt, input, live);
+  updateBags(s, dt, live);
 
   // The fish's shots against enemies.
   for (let i = s.shots.length - 1; i >= 0; i--) {
@@ -947,7 +1169,8 @@ export function step(s: Sim, dtRaw: number, input: Input) {
       s.eshots.splice(i, 1);
       continue;
     }
-    if (alive && Math.abs(p.x - s.px) < (p.bolt ? 20 : 8) && Math.abs(p.y - s.py) < (p.bolt ? 8 : 6) && hurt(s)) s.eshots.splice(i, 1);
+    const big = p.art === "bigglob" || p.art === "tyre" || p.art === "glob";
+    if (alive && Math.abs(p.x - s.px) < (p.bolt ? 20 : big ? 11 : 8) && Math.abs(p.y - s.py) < (p.bolt ? 8 : big ? 7 : 6) && hurt(s)) s.eshots.splice(i, 1);
   }
 
   // Touching an enemy.
@@ -1017,7 +1240,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   }
   s.colGap -= s.level.speed * 0.55 * dt;
   if (s.colGap <= 0 && s.phase !== "won") {
-    s.colGap = 170 + rnd(s) * 150;
+    s.colGap = (s.level.world === 4 ? 340 : 170) + rnd(s) * 150;
     s.cols.push({ x: s.viewW + 60, spr: PILLARS[s.level.world] });
   }
 }
@@ -1037,6 +1260,7 @@ export type Hud = {
   score: number;
   power: number;
   bombReady: boolean;
+  dizzy: boolean;
   phase: Phase;
   /** Boss health in 40 steps, or -1 with no boss in the water. */
   boss: number;
@@ -1051,6 +1275,7 @@ export function readHud(s: Sim): Hud {
     score: s.score,
     power: s.power,
     bombReady: s.bombCd <= 0,
+    dizzy: s.dizzy > 0,
     phase: s.phase,
     boss: s.boss ? Math.max(0, Math.ceil((s.boss.hp / s.boss.maxHp) * 40)) : -1,
     banner: s.t < 2.4,
@@ -1064,6 +1289,7 @@ export function sameHud(a: Hud, b: Hud): boolean {
     a.score === b.score &&
     a.power === b.power &&
     a.bombReady === b.bombReady &&
+    a.dizzy === b.dizzy &&
     a.phase === b.phase &&
     a.boss === b.boss &&
     a.banner === b.banner &&
