@@ -10,6 +10,7 @@ import { GameView } from "@/components/game/GameView";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
 import { SHOP_ART } from "@/components/game/shopArt";
+import { setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
 import type { Loadout } from "@/lib/game/gear";
 import { LEVELS } from "@/lib/game/levels";
 import { bestKey, loadProgress, recordWin } from "@/lib/game/progress";
@@ -53,8 +54,13 @@ export default function PlayScreen() {
   // Above the fire button when sideways, beside it when upright.
   const bombHome = landscape ? { x: fireHome.x - 80, y: fireHome.y - 46 } : { x: fireHome.x - FIRE - BOMB - 12, y: fireHome.y + 30 };
   const [loadout, setLoadout] = useState<Loadout | null>(null);
+  const [music, setMusic] = useState(0);
   useEffect(() => {
-    loadProgress().then((p) => setLoadout(p.loadout));
+    loadProgress().then((p) => {
+      setLoadout(p.loadout);
+      setMusic(p.music);
+      setSfxVolume(p.sfx);
+    });
   }, []);
 
   const input = useRef<Input>({ mx: 0, my: 0, fire: false });
@@ -204,10 +210,13 @@ export default function PlayScreen() {
 
   const lastCoin = useRef(0);
   const onFx = useCallback((fx: Fx) => {
+    if (fx === "hit" || fx === "won" || fx === "kill" || fx === "whale") sfx(fx);
+    else if (fx === "power" || fx === "heart") sfx("grow");
     if (fx === "coin") {
       const now = Date.now();
       if (now - lastCoin.current > 90) {
         lastCoin.current = now;
+        sfx("coin");
         tick();
       }
     } else if (fx === "hit" || fx === "lost" || fx === "warn") impact();
@@ -215,6 +224,7 @@ export default function PlayScreen() {
   }, []);
 
   const won = hud?.phase === "won";
+  useMusic(level.world, !paused && !ended, music);
   const finalScore = hud?.score ?? 0;
   useEffect(() => {
     if (!won) return;

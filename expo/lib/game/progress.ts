@@ -15,10 +15,13 @@ export type Progress = {
   lastLevel: number;
   /** The fish and gear chosen in the shop. */
   loadout: Loadout;
+  /** Volumes from 0 to 1. */
+  music: number;
+  sfx: number;
 };
 
 const KEY = "reefbound.progress.v1";
-const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT };
+const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5 };
 
 export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;
 

@@ -49,8 +49,47 @@ export const LAYERS = [
 /** The junk world's two layers in front of its foggy skyline. */
 export const JUNK_LAYERS = [
   { name: "mid", w: 800, h: 123, gap: 0, speed: 0.16, lift: 8 },
-  { name: "near", w: 400, h: 125, gap: 50, speed: 0.42, lift: 22 },
+  { name: "near", w: 300, h: 94, gap: 90, speed: 0.42, lift: 20 },
 ] as const;
+
+/** The water's surface at the top of the junk world, and the height of each rippling strip of it. */
+export const SURFACE = { w: 800, h: 46, strip: 2, speed: 0.12 } as const;
+
+/** How far strip `row` of the surface is pushed sideways at time `t`: a wave running down through it. */
+export const ripple = (t: number, row: number) => Math.round(Math.sin(t * 1.7 + row * 0.55) * (1 + row * 0.08));
+
+export const BEAM = { w: 96, h: 150 } as const;
+
+/** Shafts of light under the surface: they sway with the ripple and brighten and dim as the waves pass. */
+export function beams(t: number, scroll: number, viewW: number): { x: number; alpha: number }[] {
+  const gap = 78;
+  const shift = scroll * 0.05;
+  const first = Math.floor(shift / gap) - 1;
+  const out: { x: number; alpha: number }[] = [];
+  for (let i = first; i * gap - shift < viewW; i++) {
+    const x = Math.round(i * gap - shift + Math.sin(t * 1.7 + i * 2.1) * 4);
+    if (x + BEAM.w > 0) out.push({ x, alpha: 0.2 + 0.14 * Math.sin(t * 1.1 + i * 1.9) });
+  }
+  return out;
+}
+
+/** Bags adrift behind the heaps at three distances: the farther, the smaller, fainter and slower. Scenery only. */
+export const BAG_DEPTHS = [
+  { scale: 0.35, alpha: 0.4, speed: 7, scroll: 0.1, count: 7 },
+  { scale: 0.55, alpha: 0.55, speed: 12, scroll: 0.24, count: 5 },
+  { scale: 0.8, alpha: 0.7, speed: 19, scroll: 0.36, count: 3 },
+] as const;
+
+export function driftingBags(t: number, scroll: number, viewW: number, depth: number): { kind: number; x: number; y: number; phase: number }[] {
+  const d = BAG_DEPTHS[depth];
+  const span = viewW + 80;
+  return Array.from({ length: d.count }, (_, i) => {
+    const run = (i * span) / d.count + ((i * 37 + depth * 53) % 41) + t * d.speed * (1 + (i % 3) * 0.15) + scroll * d.scroll;
+    const x = viewW + 40 - (run % span);
+    const y = 50 + ((i * 47 + depth * 29) % 76) + Math.sin(t * (0.7 + depth * 0.15) + i * 1.7) * (4 + depth * 3);
+    return { kind: (i + depth) % 3, x, y, phase: i };
+  });
+}
 
 /** Left edges of the copies of a layer that reach into the view. */
 export function tiles(scroll: number, viewW: number, layer: { w: number; gap: number; speed: number }): number[] {

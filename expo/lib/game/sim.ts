@@ -137,7 +137,7 @@ export type Particle = { spr: number; x: number; y: number; vx: number; vy: numb
 export type Column = { x: number; spr: number };
 export type Phase = "play" | "warn" | "boss" | "bossDown" | "won" | "lost";
 export type Input = { mx: number; my: number; fire: boolean; bomb?: boolean };
-export type Fx = "coin" | "hit" | "power" | "heart" | "kill" | "won" | "lost" | "warn";
+export type Fx = "coin" | "hit" | "power" | "heart" | "kill" | "won" | "lost" | "warn" | "whale";
 
 export type Sim = {
   level: Level;

@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, View, useWindowDimensions } from "react-native";
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ART } from "@/components/game/art";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
+import { MENU_TRACK, setSfxVolume, useMusic } from "@/lib/game/audio";
 import { LEVELS } from "@/lib/game/levels";
 import { bestKey, useProgress } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES } from "@/lib/game/sim";
@@ -28,6 +29,17 @@ export default function DiveScreen() {
   const selected = Math.min(picked ?? progress.lastLevel, progress.unlocked - 1);
   const level = LEVELS[selected];
   const difficulty = progress.difficulty;
+
+  const [focused, setFocused] = useState(true);
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
+  useMusic(MENU_TRACK, focused, progress.music);
+  useEffect(() => setSfxVolume(progress.sfx), [progress.sfx]);
+  const louder = (v: number) => (v >= 1 ? 0 : v + 0.5);
 
   // The fish idles in the current while you choose.
   const reduce = useReduceMotion();
@@ -146,6 +158,10 @@ export default function DiveScreen() {
     <View className={cn("gap-stack", landscape ? "" : "mx-margin")}>
       <PixelButton label={`DIVE ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
       <PixelButton label="SHOP" tone="gold" onPress={() => router.push("/shop")} />
+      <View className="flex-row gap-stack">
+        <PixelButton label={`MUSIC ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />
+        <PixelButton label={`SOUND ${progress.sfx * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ sfx: louder(progress.sfx) })} />
+      </View>
     </View>
   );
 

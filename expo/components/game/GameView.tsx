@@ -21,7 +21,7 @@ import type { Loadout } from "@/lib/game/gear";
 import { GEAR, type GearName } from "@/lib/game/gearAtlas";
 import { JUNK, type JunkName } from "@/lib/game/junk";
 import { LEVELS } from "@/lib/game/levels";
-import { fish, JUNK_LAYERS, LAYERS, tiles, whale, wrecks, type Piece } from "@/lib/game/scenery";
+import { BAG_DEPTHS, BEAM, beams, driftingBags, fish, JUNK_LAYERS, LAYERS, ripple, SURFACE, tiles, whale, wrecks, type Piece } from "@/lib/game/scenery";
 import { createSim, INK_SECONDS, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
 
 import { ART } from "./art";
@@ -38,10 +38,10 @@ type Props = {
   onFx: (fx: Fx) => void;
 };
 
-type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint };
+type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint };
 
 type City = { far: SkImage; mid: SkImage; near: SkImage };
-type Dump = { sheet: SkImage; col: SkImage; mid: SkImage; near: SkImage };
+type Dump = { sheet: SkImage; mid: SkImage; near: SkImage; surface: SkImage; beam: SkImage };
 
 const BG_W = 640;
 const BG_H = 180;
@@ -117,15 +117,37 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     for (const p of fish(s.t, s.viewW, false)) piece(c, t, city, p, false, t.faint);
   }
 
-  // The Junk Reef: tyres and heaps far off, the wreck piles nearer, then the drifting junk pillars.
+  // The Junk Reef: light from a rippling surface, then tyres far off and the wreck piles nearer, with bags adrift between them.
   if (s.level.world === 4) {
-    for (const l of JUNK_LAYERS) {
+    for (const b of beams(s.t, s.scroll, s.viewW)) {
+      t.glow.setAlphaf(b.alpha);
+      blit(c, t, dump.beam, 0, 0, BEAM.w, BEAM.h, b.x, 14, BEAM.w, BEAM.h, t.glow);
+    }
+    const adrift = (depth: number) => {
+      const d = BAG_DEPTHS[depth];
+      t.glow.setAlphaf(d.alpha);
+      for (const b of driftingBags(s.t, s.scroll, s.viewW, depth)) {
+        const frames = JUNK[`bag${b.kind}` as JunkName].frames;
+        const [sx, sy, w, h] = frames[Math.floor(s.t * 3 + b.phase) % frames.length];
+        blit(c, t, dump.sheet, sx, sy, w, h, Math.round(b.x - (w * d.scale) / 2), Math.round(b.y - (h * d.scale) / 2), Math.round(w * d.scale), Math.round(h * d.scale), t.glow);
+      }
+    };
+    const layer = (l: (typeof JUNK_LAYERS)[number]) => {
       const img = dump[l.name];
       for (const x of tiles(s.scroll, s.viewW, l)) blit(c, t, img, 0, 0, l.w, l.h, x, Math.round(s.viewH - l.lift - l.h), l.w, l.h);
+    };
+    adrift(0);
+    layer(JUNK_LAYERS[0]);
+    adrift(1);
+    layer(JUNK_LAYERS[1]);
+    adrift(2);
+    // The surface, strip by strip so that it ripples.
+    const drift = (s.scroll * SURFACE.speed + s.t * 3) % SURFACE.w;
+    for (let row = 0, y = 0; y < SURFACE.h; row++, y += SURFACE.strip) {
+      for (let x = Math.round(-drift) + ripple(s.t, row) - SURFACE.w; x < s.viewW; x += SURFACE.w) {
+        if (x + SURFACE.w > 0) blit(c, t, dump.surface, 0, y, SURFACE.w, SURFACE.strip, x, y - 2, SURFACE.w, SURFACE.strip);
+      }
     }
-    const w = dump.col.width();
-    const h = dump.col.height();
-    for (const col of s.cols) blit(c, t, dump.col, 0, 0, w, h, Math.round(col.x - w / 2), s.viewH - h, w, h, t.faint);
   }
 
   // Pillars behind the action (the last two worlds have their own depth instead).
@@ -251,9 +273,10 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const mid = useImage(ART.layers.mid);
   const near = useImage(ART.layers.near);
   const junk = useImage(ART.junk);
-  const col = useImage(ART.junkLayers.col);
   const junkMid = useImage(ART.junkLayers.mid);
   const junkNear = useImage(ART.junkLayers.near);
+  const surface = useImage(ART.junkLayers.surface);
+  const beam = useImage(ART.junkLayers.beam);
   const bg = useImage(ART.bg[world]);
   const floor = useImage(ART.floor[world]);
 
@@ -272,7 +295,8 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     const wash = Skia.Paint();
     wash.setColor(Skia.Color("rgba(255, 70, 50, 0.28)"));
     const ink = Skia.Paint();
-    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink };
+    const glow = Skia.Paint();
+    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow };
   }, []);
   const blank = useMemo<SkPicture>(() => {
     const rec = Skia.PictureRecorder();
@@ -288,11 +312,12 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const lastHud = useRef<Hud | null>(null);
 
   useEffect(() => {
-    if (!atlas || !bg || !floor || !city || !foes || !gear || !far || !mid || !near || !junk || !col || !junkMid || !junkNear) return;
+    if (!atlas || !bg || !floor || !city || !foes || !gear || !far || !mid || !near || !junk || !junkMid || !junkNear || !surface || !beam) return;
     const s = sim.current;
     if (!s) return;
     let raf = 0;
     let last = 0;
+    let passing = false;
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
@@ -302,8 +327,12 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
       if (!v.paused) step(s, dt, input.current ?? { mx: 0, my: 0, fire: false });
       const rec = Skia.PictureRecorder();
       const c = rec.beginRecording(Skia.XYWHRect(0, 0, v.width, v.height));
-      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { far, mid, near }, { sheet: junk, col, mid: junkMid, near: junkNear }, v.scale);
+      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { far, mid, near }, { sheet: junk, mid: junkMid, near: junkNear, surface, beam }, v.scale);
       picture.value = rec.finishRecordingAsPicture();
+      // The city's whale is heard as it swims into view.
+      const seen = s.level.world === 3 && whale(s.t, v.viewW) !== null;
+      if (seen && !passing) s.fx.push("whale");
+      passing = seen;
       if (s.fx.length) {
         for (const fx of s.fx) v.onFx(fx);
         s.fx.length = 0;
@@ -316,7 +345,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [atlas, bg, floor, city, foes, gear, far, mid, near, junk, col, junkMid, junkNear, input, picture, tools]);
+  }, [atlas, bg, floor, city, foes, gear, far, mid, near, junk, junkMid, junkNear, surface, beam, input, picture, tools]);
 
   return (
     <Canvas style={{ width, height }} accessible accessibilityLabel="The fish swimming through the level">

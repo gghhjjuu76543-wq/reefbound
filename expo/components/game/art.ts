@@ -22,9 +22,10 @@ export const ART = {
   gear: require("../../assets/game/gear.png"),
   junk: require("../../assets/game/junk.png"),
   junkLayers: {
-    col: require("../../assets/game/junk_col.png"),
     mid: require("../../assets/game/junk_mid.png"),
     near: require("../../assets/game/junk_near.png"),
+    surface: require("../../assets/game/surface4.png"),
+    beam: require("../../assets/game/beam4.png"),
   },
   layers: {
     far: require("../../assets/game/city_far.png"),
