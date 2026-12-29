@@ -10,7 +10,7 @@ import { ART } from "@/components/game/art";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
 import { MENU_TRACK, setSfxVolume, useMusic } from "@/lib/game/audio";
-import { LEVELS } from "@/lib/game/levels";
+import { ENDLESS, getLevel, isEndless, LEVELS, WORLD_NAMES } from "@/lib/game/levels";
 import { bestKey, useProgress } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES } from "@/lib/game/sim";
 import { tick } from "@/lib/haptics";
@@ -26,8 +26,10 @@ export default function DiveScreen() {
   const landscape = W > H;
   const [progress, update] = useProgress();
   const [picked, setPicked] = useState<number | null>(null);
-  const selected = Math.min(picked ?? progress.lastLevel, progress.unlocked - 1);
-  const level = LEVELS[selected];
+  const wanted = picked ?? progress.lastLevel;
+  const selected = isEndless(wanted) ? wanted : Math.min(wanted, progress.unlocked - 1);
+  const level = getLevel(selected);
+  const endless = isEndless(selected);
   const difficulty = progress.difficulty;
 
   const [focused, setFocused] = useState(true);
@@ -75,12 +77,28 @@ export default function DiveScreen() {
   );
   const levels = (
     <View className="gap-stack">
-      <PixelText size={8} className={cn("text-muted-foreground", landscape ? "" : "px-margin")}>
-        CHOOSE YOUR DIVE
-      </PixelText>
+      <View className={cn("flex-row gap-stack", landscape ? "" : "px-margin")}>
+        {[false, true].map((tab) => (
+          <Pressable
+            key={String(tab)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: tab === endless }}
+            onPress={() => {
+              if (tab === endless) return;
+              tick();
+              setPicked(tab ? ENDLESS + level.world : LEVELS.find((l) => l.world === level.world)!.id);
+            }}
+            className={cn("min-h-[40px] flex-1 items-center justify-center rounded-control border-2 border-ink active:opacity-80", tab === endless ? "bg-gold" : "bg-card")}
+          >
+            <PixelText size={9} outline={false} className={tab === endless ? "text-primary-foreground" : "text-foreground"}>
+              {tab ? "ENDLESS" : "LEVELS"}
+            </PixelText>
+          </Pressable>
+        ))}
+      </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: landscape ? 0 : 20, paddingRight: 20 }}>
-        {LEVELS.map((l) => {
-          const open = l.id < progress.unlocked;
+        {(endless ? WORLD_NAMES.map((_, w) => getLevel(ENDLESS + w)) : LEVELS).map((l) => {
+          const open = isEndless(l.id) || l.id < progress.unlocked;
           const on = l.id === selected;
           const best = progress.best[bestKey(l.id, difficulty)] ?? 0;
           return (
@@ -89,7 +107,7 @@ export default function DiveScreen() {
               disabled={!open}
               accessibilityRole="button"
               accessibilityState={{ selected: on, disabled: !open }}
-              accessibilityLabel={`Level ${l.code}, ${l.name}${open ? "" : ", locked"}`}
+              accessibilityLabel={isEndless(l.id) ? `Endless dive in ${l.worldName}` : `Level ${l.code}, ${l.name}${open ? "" : ", locked"}`}
               onPress={() => {
                 tick();
                 setPicked(l.id);
@@ -102,13 +120,13 @@ export default function DiveScreen() {
                 {l.boss ? <Image source={ART.boss[l.world]} style={{ position: "absolute", right: 4, bottom: 2, width: 58, height: 46 }} contentFit="contain" /> : undefined}
                 <View className="absolute left-[6px] top-[6px] rounded-control bg-ink/80 px-[5px] py-[3px]">
                   <PixelText size={8} outline={false} className={on ? "text-gold" : "text-foreground"}>
-                    {l.code}
+                    {isEndless(l.id) ? `WORLD ${l.world + 1}` : l.code}
                   </PixelText>
                 </View>
               </View>
               <View className="gap-inline p-stack">
                 <PixelText size={7} outline={false} numberOfLines={1}>
-                  {l.name.toUpperCase()}
+                  {(isEndless(l.id) ? l.worldName : l.name).toUpperCase()}
                 </PixelText>
                 <PixelText size={7} outline={false} className="text-muted-foreground" numberOfLines={1}>
                   {!open ? "LOCKED" : best ? `BEST ${best}` : l.boss ? "BOSS" : "NEW"}
@@ -156,7 +174,7 @@ export default function DiveScreen() {
   );
   const diveButton = (
     <View className={cn("gap-stack", landscape ? "" : "mx-margin")}>
-      <PixelButton label={`DIVE ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
+      <PixelButton label={endless ? "DIVE ENDLESS" : `DIVE ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
       <PixelButton label="SHOP" tone="gold" onPress={() => router.push("/shop")} />
       <View className="flex-row gap-stack">
         <PixelButton label={`MUSIC ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />

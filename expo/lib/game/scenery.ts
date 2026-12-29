@@ -29,7 +29,7 @@ function repeat(layout: [Piece["name"], number][], period: number, offset: numbe
   for (let start = -(offset % period) - period; start < viewW + period; start += period) {
     for (const [name, at] of layout) {
       const x = start + at;
-      const half = CITY[name][2] / 2;
+      const half = CITY[name][2] / 4;
       if (x + half > 0 && x - half < viewW) out.push({ name, x, y });
     }
   }

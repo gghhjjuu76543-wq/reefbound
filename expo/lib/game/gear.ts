@@ -11,9 +11,9 @@ export const HEROES = [
 
 export const WEAPONS = [
   { id: "pearl", name: "Pearls", about: "Quick and steady", cooldown: 0.17, speed: 270, damage: 1, reach: 3, pierce: false, splash: 0 },
-  { id: "bubble", name: "Bubbles", about: "Wide, hard to miss", cooldown: 0.2, speed: 210, damage: 1, reach: 8, pierce: false, splash: 0 },
+  { id: "bubble", name: "Bubbles", about: "Wide, hard to miss", cooldown: 0.2, speed: 210, damage: 1, reach: 5, pierce: false, splash: 0 },
   { id: "urchin", name: "Urchin Arrow", about: "Goes through foes", cooldown: 0.3, speed: 310, damage: 2, reach: 4, pierce: true, splash: 0 },
-  { id: "shell", name: "Storm Shell", about: "Shocks those nearby", cooldown: 0.32, speed: 240, damage: 2, reach: 6, pierce: false, splash: 36 },
+  { id: "shell", name: "Storm Shell", about: "Shocks those nearby", cooldown: 0.32, speed: 240, damage: 2, reach: 5, pierce: false, splash: 36 },
 ] as const;
 
 export const BOMBS = [

@@ -1,6 +1,7 @@
 // Every picture the game draws, by world.
 export const ART = {
-  atlas: require("../../assets/game/atlas.png"),
+  /** The sprite atlas at double resolution. */
+  atlas2: require("../../assets/game/atlas2.png"),
   bg: [require("../../assets/game/bg0.png"), require("../../assets/game/bg1.png"), require("../../assets/game/bg2.png"), require("../../assets/game/bg3.png"), require("../../assets/game/bg4.png")],
   floor: [
     require("../../assets/game/floor0.png"),

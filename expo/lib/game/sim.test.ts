@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 
 import { WHALE_FIRST, whale } from "./scenery";
-import { COINS_PER_POWER, collectCoin, createSim, DIFFICULTIES, hurt, RULES, step } from "./sim";
+import { COINS_PER_POWER, collectCoin, createSim, readHud, DIFFICULTIES, hurt, RULES, step } from "./sim";
 import { BOMBS, HELPERS, WEAPONS } from "./gear";
 
 test("each difficulty starts with its own number of hearts", () => {
@@ -204,4 +204,32 @@ test("every junk creature attacks in its own way when left alone", () => {
     for (const p of s.eshots) if (p.art) arts.add(p.art);
   }
   expect([...arts].sort()).toEqual(["bigglob", "crumb", "glob", "rock", "scale", "sting", "tyre", "urchinball"]);
+});
+
+test("an endless dive in each world keeps sending things and never ends by itself", () => {
+  for (let world = 0; world < 5; world++) {
+    const s = createSim(100 + world, "normal", 390, 180);
+    let refills = 0;
+    let last = s.level.events;
+    for (let i = 0; i < 60 * 240; i++) {
+      s.inv = 1;
+      step(s, 1 / 60, { mx: 0, my: 0, fire: true });
+      if (s.level.events !== last) refills++;
+      last = s.level.events;
+    }
+    expect(s.phase).toBe("play");
+    expect(s.level.world).toBe(world);
+    expect(refills).toBeGreaterThan(2);
+    expect(readHud(s).dist).toBeGreaterThan(500);
+  }
+});
+
+test("a bomb bursts in open water, and splashes when it reaches the sand", () => {
+  for (const [y, air] of [[40, true], [130, false]] as const) {
+    const s = createSim(0, "normal", 390, 180);
+    s.py = y;
+    step(s, 1 / 60, { mx: 0, my: 0, fire: false, bomb: true });
+    for (let i = 0; i < 90 && !s.booms.length; i++) step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+    expect(s.booms[0].air).toBe(air);
+  }
 });

@@ -1,6 +1,6 @@
 import { Image } from "expo-image";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, Pressable, View, useWindowDimensions, type GestureResponderEvent, type ViewInstance } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -12,7 +12,7 @@ import { PixelText } from "@/components/game/PixelText";
 import { SHOP_ART } from "@/components/game/shopArt";
 import { setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
 import type { Loadout } from "@/lib/game/gear";
-import { LEVELS } from "@/lib/game/levels";
+import { getLevel, isEndless, LEVELS } from "@/lib/game/levels";
 import { bestKey, loadProgress, recordWin } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
 import { attachWebInput } from "@/lib/game/webInput";
@@ -28,9 +28,10 @@ export default function PlayScreen() {
   const insets = useSafeAreaInsets();
   const { width: W, height: H } = useWindowDimensions();
 
-  const [levelId, setLevelId] = useState(() => Math.max(0, Math.min(LEVELS.length - 1, Number(params.level) || 0)));
+  const [levelId, setLevelId] = useState(() => getLevel(Number(params.level) || 0).id);
   const difficulty: Difficulty = DIFFICULTIES.includes(params.difficulty as Difficulty) ? (params.difficulty as Difficulty) : "normal";
-  const level = LEVELS[levelId];
+  const level = useMemo(() => getLevel(levelId), [levelId]);
+  const endless = isEndless(levelId);
 
   const [run, setRun] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -226,13 +227,15 @@ export default function PlayScreen() {
   const won = hud?.phase === "won";
   useMusic(level.world, !paused && !ended, music);
   const finalScore = hud?.score ?? 0;
+  // An endless dive can only be lost, so its score counts then.
+  const counts = won || (endless && hud?.phase === "lost");
   useEffect(() => {
-    if (!won) return;
+    if (!counts) return;
     recordWin(levelId, difficulty, finalScore).then((before) => {
       setRecord(finalScore > before);
       setBest(Math.max(before, finalScore));
     });
-  }, [won, levelId, difficulty, finalScore]);
+  }, [counts, levelId, difficulty, finalScore]);
 
   const restart = () => {
     touch.current.fires.clear();
@@ -246,7 +249,7 @@ export default function PlayScreen() {
     setRun((r) => r + 1);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace("/"));
-  const next = levelId + 1 < LEVELS.length ? LEVELS[levelId + 1] : null;
+  const next = !endless && levelId + 1 < LEVELS.length ? LEVELS[levelId + 1] : null;
 
   const baseStyle = useAnimatedStyle(() => ({ transform: [{ translateX: baseX.value - STICK - 14 }, { translateY: baseY.value - STICK - 14 }] }));
   const knobStyle = useAnimatedStyle(() => ({ transform: [{ translateX: knobX.value }, { translateY: knobY.value }] }));
@@ -367,6 +370,11 @@ export default function PlayScreen() {
             <PixelText size={8} className="text-gold">
               {String(hud?.score ?? 0).padStart(6, "0")}
             </PixelText>
+            {endless ? (
+              <PixelText size={8} className="text-foreground">
+                {hud?.dist ?? 0} M
+              </PixelText>
+            ) : undefined}
           </View>
         </View>
 
@@ -441,6 +449,7 @@ export default function PlayScreen() {
               <View className="mt-inline flex-row items-center gap-stack">
                 <Image source={ART.coin} style={{ width: 16, height: 16 }} contentFit="contain" />
                 <PixelText size={9}>
+                  {endless ? `${hud.dist} M · ` : ""}
                   {hud.coins} COINS · {RULES[difficulty].label.toUpperCase()}
                 </PixelText>
               </View>

@@ -353,3 +353,15 @@ export const LEVELS: Level[] = [
   },
 ];
 
+
+/** Ids from here up are endless dives, one per world: `ENDLESS + world`. */
+export const ENDLESS = 100;
+export const isEndless = (id: number) => id >= ENDLESS;
+
+/** The level of an id. An endless one is made new each time, since the dive rewrites its events and speed. */
+export function getLevel(id: number): Level {
+  if (!isEndless(id)) return LEVELS[Math.max(0, Math.min(LEVELS.length - 1, id))];
+  const world = Math.max(0, Math.min(WORLD_NAMES.length - 1, id - ENDLESS)) as Level["world"];
+  const first = LEVELS.find((l) => l.world === world)!;
+  return { id: ENDLESS + world, world, code: "", name: "Endless Dive", worldName: WORLD_NAMES[world], speed: first.speed, boss: false, events: [], end: Infinity };
+}

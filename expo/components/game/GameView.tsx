@@ -19,8 +19,9 @@ import { CITY } from "@/lib/game/cityAtlas";
 import { FOES, type FoeName } from "@/lib/game/foes";
 import type { Loadout } from "@/lib/game/gear";
 import { GEAR, type GearName } from "@/lib/game/gearAtlas";
+import { HD } from "@/lib/game/hd";
 import { JUNK, type JunkName } from "@/lib/game/junk";
-import { LEVELS } from "@/lib/game/levels";
+import { getLevel, isEndless } from "@/lib/game/levels";
 import { BAG_DEPTHS, BEAM, beams, driftingBags, fish, JUNK_LAYERS, LAYERS, ripple, SURFACE, tiles, whale, wrecks, type Piece } from "@/lib/game/scenery";
 import { createSim, INK_SECONDS, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
 
@@ -60,13 +61,15 @@ function sprite(c: SkCanvas, t: Tools, atlas: SkImage, i: number, x: number, y: 
   const h = RECTS[o + 3];
   const dw = w * kx;
   const dh = h * ky;
-  blit(c, t, atlas, RECTS[o], RECTS[o + 1], w, h, Math.round(x - dw / 2), Math.round(y - dh / 2), dw, dh, paint);
+  blit(c, t, atlas, RECTS[o] * HD, RECTS[o + 1] * HD, w * HD, h * HD, Math.round(x - dw / 2), Math.round(y - dh / 2), dw, dh, paint);
 }
 
 /** A picture from the shop's sheet, centred, at `k` times its size. */
 function gearPiece(c: SkCanvas, t: Tools, img: SkImage, name: GearName, x: number, y: number, k = 1) {
   const [sx, sy, w, h] = GEAR[name];
-  blit(c, t, img, sx, sy, w, h, Math.round(x - (w * k) / 2), Math.round(y - (h * k) / 2), w * k, h * k);
+  const dw = (w / HD) * k;
+  const dh = (h / HD) * k;
+  blit(c, t, img, sx, sy, w, h, Math.round(x - dw / 2), Math.round(y - dh / 2), dw, dh);
 }
 
 /** A picture from foes.png turned to point where it flies; the pictures themselves point left. */
@@ -75,7 +78,7 @@ function flying(c: SkCanvas, t: Tools, foes: SkImage, r: readonly number[], x: n
   c.save();
   c.translate(Math.round(x), Math.round(y));
   c.rotate((Math.atan2(vy, vx) * 180) / Math.PI - 180, 0, 0);
-  blit(c, t, foes, sx, sy, w, h, -w / 2, -h / 2, w, h);
+  blit(c, t, foes, sx, sy, w, h, -w / HD / 2, -h / HD / 2, w / HD, h / HD);
   c.restore();
 }
 
@@ -83,11 +86,11 @@ function flying(c: SkCanvas, t: Tools, foes: SkImage, r: readonly number[], x: n
 function piece(c: SkCanvas, t: Tools, city: SkImage, p: Piece, standing = false, paint: SkPaint = t.paint) {
   const [sx, sy, w, h] = CITY[p.name];
   const x = Math.round(p.x);
-  const y = Math.round(standing ? p.y - h : p.y - h / 2);
+  const y = Math.round(standing ? p.y - h / HD : p.y - h / HD / 2);
   c.save();
   c.translate(x, y);
   if (p.flip) c.scale(-1, 1);
-  blit(c, t, city, sx, sy, w, h, -Math.floor(w / 2), 0, w, h, paint);
+  blit(c, t, city, sx, sy, w, h, -Math.floor(w / HD / 2), 0, w / HD, h / HD, paint);
   c.restore();
 }
 
@@ -99,13 +102,15 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   // Far water, drifting slowly.
   const bs = s.viewH / BG_H;
   const bw = BG_W * bs;
-  for (let x = -((s.scroll * (s.level.world >= 3 ? 0.03 : 0.2)) % bw); x < s.viewW + 8; x += bw) blit(c, t, bg, 0, 0, BG_W, BG_H, Math.floor(x), -4, Math.ceil(bw) + 1, s.viewH + 8);
+  // The last two worlds' scenery is drawn from the sharper sheets.
+  const sk = s.level.world >= 3 ? HD : 1;
+  for (let x = -((s.scroll * (s.level.world >= 3 ? 0.03 : 0.2)) % bw); x < s.viewW + 8; x += bw) blit(c, t, bg, 0, 0, BG_W * sk, BG_H * sk, Math.floor(x), -4, Math.ceil(bw) + 1, s.viewH + 8);
 
   // The Drowned City, back to front: far skyline, the whale and far fish, the ruins, the near street.
   if (s.level.world === 3) {
     const layer = (l: (typeof LAYERS)[number]) => {
       const img = layers[l.name];
-      for (const x of tiles(s.scroll, s.viewW, l)) blit(c, t, img, 0, 0, l.w, l.h, x, Math.round(s.viewH - l.lift - l.h), l.w, l.h);
+      for (const x of tiles(s.scroll, s.viewW, l)) blit(c, t, img, 0, 0, l.w * HD, l.h * HD, x, Math.round(s.viewH - l.lift - l.h), l.w, l.h);
     };
     layer(LAYERS[0]);
     for (const p of fish(s.t, s.viewW, true)) piece(c, t, city, p, false, t.soft);
@@ -121,7 +126,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   if (s.level.world === 4) {
     for (const b of beams(s.t, s.scroll, s.viewW)) {
       t.glow.setAlphaf(b.alpha);
-      blit(c, t, dump.beam, 0, 0, BEAM.w, BEAM.h, b.x, 14, BEAM.w, BEAM.h, t.glow);
+      blit(c, t, dump.beam, 0, 0, BEAM.w * HD, BEAM.h * HD, b.x, 14, BEAM.w, BEAM.h, t.glow);
     }
     const adrift = (depth: number) => {
       const d = BAG_DEPTHS[depth];
@@ -129,12 +134,12 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       for (const b of driftingBags(s.t, s.scroll, s.viewW, depth)) {
         const frames = JUNK[`bag${b.kind}` as JunkName].frames;
         const [sx, sy, w, h] = frames[Math.floor(s.t * 3 + b.phase) % frames.length];
-        blit(c, t, dump.sheet, sx, sy, w, h, Math.round(b.x - (w * d.scale) / 2), Math.round(b.y - (h * d.scale) / 2), Math.round(w * d.scale), Math.round(h * d.scale), t.glow);
+        blit(c, t, dump.sheet, sx, sy, w, h, Math.round(b.x - (w * d.scale) / HD / 2), Math.round(b.y - (h * d.scale) / HD / 2), (w * d.scale) / HD, (h * d.scale) / HD, t.glow);
       }
     };
     const layer = (l: (typeof JUNK_LAYERS)[number]) => {
       const img = dump[l.name];
-      for (const x of tiles(s.scroll, s.viewW, l)) blit(c, t, img, 0, 0, l.w, l.h, x, Math.round(s.viewH - l.lift - l.h), l.w, l.h);
+      for (const x of tiles(s.scroll, s.viewW, l)) blit(c, t, img, 0, 0, l.w * HD, l.h * HD, x, Math.round(s.viewH - l.lift - l.h), l.w, l.h);
     };
     adrift(0);
     layer(JUNK_LAYERS[0]);
@@ -145,7 +150,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     const drift = (s.scroll * SURFACE.speed + s.t * 3) % SURFACE.w;
     for (let row = 0, y = 0; y < SURFACE.h; row++, y += SURFACE.strip) {
       for (let x = Math.round(-drift) + ripple(s.t, row) - SURFACE.w; x < s.viewW; x += SURFACE.w) {
-        if (x + SURFACE.w > 0) blit(c, t, dump.surface, 0, y, SURFACE.w, SURFACE.strip, x, y - 2, SURFACE.w, SURFACE.strip);
+        if (x + SURFACE.w > 0) blit(c, t, dump.surface, 0, y * HD, SURFACE.w * HD, SURFACE.strip * HD, x, y - 2, SURFACE.w, SURFACE.strip);
       }
     }
   }
@@ -168,7 +173,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     if (e.kind in FOES) {
       const art = FOES[e.kind as FoeName];
       const [sx, sy, w, h] = (lit ? art.flash : art.frames)[e.frame];
-      blit(c, t, foes, sx, sy, w, h, Math.round(e.x - w / 2), Math.round(e.y - h / 2), w, h);
+      blit(c, t, foes, sx, sy, w, h, Math.round(e.x - w / HD / 2), Math.round(e.y - h / HD / 2), w / HD, h / HD);
       return;
     }
     const junk = e.kind === "boss" && s.level.world === 4 ? "king" : e.kind in JUNK ? (e.kind as JunkName) : null;
@@ -176,11 +181,11 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       const art = JUNK[junk];
       const big = junk === "king";
       const [sx, sy, w, h] = (e.flash > 0 && !big ? art.flash : art.frames)[e.frame];
-      blit(c, t, dump.sheet, sx, sy, w, h, Math.round(e.x - w / 2), Math.round(e.y - h / 2), w, h);
+      blit(c, t, dump.sheet, sx, sy, w, h, Math.round(e.x - w / HD / 2), Math.round(e.y - h / HD / 2), w / HD, h / HD);
       // The King is too large to turn white: it only pales when struck.
       if (big && e.flash > 0) {
         const [fx, fy] = art.flash[e.frame];
-        blit(c, t, dump.sheet, fx, fy, w, h, Math.round(e.x - w / 2), Math.round(e.y - h / 2), w, h, t.soft);
+        blit(c, t, dump.sheet, fx, fy, w, h, Math.round(e.x - w / HD / 2), Math.round(e.y - h / HD / 2), w / HD, h / HD, t.soft);
       }
       return;
     }
@@ -196,20 +201,20 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     else if (p.art === "spine" || p.art === "pebble") {
       // Spines and stones are already drawn pointing their own way.
       const [sx, sy, w, h] = FOES[p.art].frames[p.i ?? 0];
-      blit(c, t, foes, sx, sy, w, h, Math.round(p.x - w / 2), Math.round(p.y - h / 2), w, h);
+      blit(c, t, foes, sx, sy, w, h, Math.round(p.x - w / HD / 2), Math.round(p.y - h / HD / 2), w / HD, h / HD);
     } else if (p.art && p.art !== "bullet") {
       const frames = JUNK[p.art].frames;
       const r = frames[(p.i ?? 0) % frames.length];
       // Spit and scales point where they fly, a tyre rolls, the rest keep still.
       if (p.art === "glob" || p.art === "bigglob" || p.art === "scale") flying(c, t, dump.sheet, r, p.x, p.y, p.vx, p.vy);
       else if (p.art === "tyre") flying(c, t, dump.sheet, r, p.x, p.y, Math.cos(s.t * 9), Math.sin(s.t * 9));
-      else blit(c, t, dump.sheet, r[0], r[1], r[2], r[3], Math.round(p.x - r[2] / 2), Math.round(p.y - r[3] / 2), r[2], r[3]);
+      else blit(c, t, dump.sheet, r[0], r[1], r[2], r[3], Math.round(p.x - r[2] / HD / 2), Math.round(p.y - r[3] / HD / 2), r[2] / HD, r[3] / HD);
     } else sprite(c, t, atlas, SPR.shot, p.x, p.y);
   }
   const bag = (kind: number, x: number, y: number, phase: number) => {
     const frames = JUNK[`bag${kind}` as JunkName].frames;
     const [sx, sy, w, h] = frames[Math.floor(s.t * 4 + phase) % frames.length];
-    blit(c, t, dump.sheet, sx, sy, w, h, Math.round(x - w / 2), Math.round(y - h / 2), w, h, t.faint);
+    blit(c, t, dump.sheet, sx, sy, w, h, Math.round(x - w / HD / 2), Math.round(y - h / HD / 2), w / HD, h / HD, t.faint);
   };
   for (const b of s.bags) bag(b.kind, b.x, b.y, b.phase);
   for (const p of s.shots) {
@@ -230,7 +235,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     c.restore();
   }
   if (s.dizzy > 0) bag(s.stuck, s.px + 3, s.py - 3, 0);
-  for (const b of s.booms) gearPiece(c, t, gear, `boom_${b.kind}`, b.x, b.y, 0.5 + Math.min(1, b.t * 5) * (b.kind === "coral" ? 1.3 : 1));
+  const grow = (b: Sim["booms"][number]) => 0.5 + Math.min(1, b.t * 5) * (b.kind === "coral" ? 1.3 : 1);
+  for (const b of s.booms) if (b.air) gearPiece(c, t, gear, `burst_${b.kind}`, b.x, b.y, grow(b) * 0.85);
 
   for (const p of s.parts) {
     if (p.back) continue;
@@ -239,8 +245,14 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   }
 
   // The seabed, in front of everything.
-  const fw = floor.width();
-  for (let x = -(s.scroll % fw); x < s.viewW + 8; x += fw) blit(c, t, floor, 0, 0, fw, FLOOR_H, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
+  const fw = floor.width() / sk;
+  for (let x = -(s.scroll % fw); x < s.viewW + 8; x += fw) blit(c, t, floor, 0, 0, fw * sk, FLOOR_H * sk, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
+  // A bomb that reached the sand throws its splash up from it.
+  for (const b of s.booms) {
+    if (b.air) continue;
+    const k = grow(b);
+    gearPiece(c, t, gear, `boom_${b.kind}`, b.x, s.floorY + 8 - (GEAR[`boom_${b.kind}`][3] / HD / 2) * k, k);
+  }
   // Creatures of the sand are drawn over it.
   for (const e of s.enemies) if (grounded(e.kind)) creature(e);
 
@@ -252,7 +264,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     const x = k.x0 + (k.x1 - k.x0) * go;
     const y = k.y0 + (k.y1 - k.y0) * go;
     t.ink.setAlphaf(0.78 * Math.min(1, (INK_SECONDS - k.t) / 1.2));
-    blit(c, t, foes, sx, sy, w, h, Math.round(x - (w * size) / 2), Math.round(y - (h * size) / 2), w * size, h * size, t.ink);
+    blit(c, t, foes, sx, sy, w, h, Math.round(x - (w * size) / HD / 2), Math.round(y - (h * size) / HD / 2), (w * size) / HD, (h * size) / HD, t.ink);
   }
 
   if (s.inv > 1.45) {
@@ -264,8 +276,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
 
 /** The living scene: the simulation runs once per frame and is painted on the pixel grid. */
 export function GameView({ level, difficulty, loadout, width, height, paused, input, onHud, onFx }: Props) {
-  const atlas = useImage(ART.atlas);
-  const world = LEVELS[level].world;
+  const atlas = useImage(ART.atlas2);
+  const world = getLevel(level).world;
   const city = useImage(ART.city);
   const foes = useImage(ART.foes);
   const gear = useImage(ART.gear);
@@ -306,7 +318,11 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const picture = useSharedValue<SkPicture>(blank);
 
   const sim = useRef<Sim | null>(null);
-  if (sim.current === null) sim.current = createSim(level, difficulty, viewW, viewH, loadout);
+  if (sim.current === null) {
+    sim.current = createSim(level, difficulty, viewW, viewH, loadout);
+    // No two endless dives run the same.
+    if (isEndless(level)) sim.current.rng = Math.floor(Math.random() * 4294967296);
+  }
   const live = useRef({ paused, onHud, onFx, width, height, scale, viewW, viewH });
   live.current = { paused, onHud, onFx, width, height, scale, viewW, viewH };
   const lastHud = useRef<Hud | null>(null);

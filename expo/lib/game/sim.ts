@@ -3,7 +3,7 @@ import { RECTS, SPR } from "./atlas";
 import { FOES, SPINES, STONES, type FoeName } from "./foes";
 import { JUNK, type JunkName } from "./junk";
 import { BOMB_COOLDOWN, BOMBS, DEFAULT_LOADOUT, WEAPONS, type BombId, type Loadout, type WeaponId } from "./gear";
-import { LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
+import { getLevel, isEndless, LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
 
 export type Difficulty = "easy" | "normal" | "hard";
 export const DIFFICULTIES: Difficulty[] = ["easy", "normal", "hard"];
@@ -125,7 +125,7 @@ export type Shot = {
   passed?: Enemy[];
 };
 export type Bomb = { x: number; y: number; vx: number; vy: number; t: number };
-export type Boom = { kind: BombId; x: number; y: number; t: number };
+export type Boom = { kind: BombId; x: number; y: number; t: number; air: boolean };
 /** A cloud of the octopus's ink, travelling from its mouth to where the fish was. */
 export type Ink = { x0: number; y0: number; x1: number; y1: number; t: number };
 export const INK_SECONDS = 4.5;
@@ -206,7 +206,7 @@ function rnd(s: Sim): number {
 }
 
 export function createSim(levelId: number, difficulty: Difficulty, viewW: number, viewH: number, loadout: Loadout = DEFAULT_LOADOUT): Sim {
-  const level = LEVELS[Math.max(0, Math.min(LEVELS.length - 1, levelId))];
+  const level = getLevel(levelId);
   const rules = RULES[difficulty];
   const s: Sim = {
     level,
@@ -354,6 +354,19 @@ function spawnBoss(s: Sim) {
   s.enemies.push(e);
 }
 
+/** An endless dive never runs out: when one stretch is spent, another from the same world follows, a little faster. */
+function endless(s: Sim) {
+  const stretches = LEVELS.filter((l) => l.world === s.level.world);
+  s.level.speed = Math.min(stretches[0].speed + 30, stretches[0].speed + s.t / 8);
+  if (s.next < s.level.events.length) return;
+  const from = stretches[Math.floor(rnd(s) * stretches.length)];
+  const events = from.events.map((e) => ({ ...e, t: e.t + s.t }));
+  // A heart now and then, so that a long dive can be mended.
+  events.push({ t: s.t + from.end, kind: "heart", y: 0.5 });
+  s.level.events = events.sort((a, b) => a.t - b.t);
+  s.next = 0;
+}
+
 function coinOffset(shape: CoinShape, i: number, n: number): [number, number] {
   const u = n > 1 ? i / (n - 1) : 0;
   switch (shape) {
@@ -471,7 +484,7 @@ function blast(s: Sim, x: number, y: number, r: number, n: number, stun = 0, spa
 function explode(s: Sim, x: number, y: number) {
   const kind = s.loadout.bomb;
   const b = BOMBS.find((v) => v.id === kind)!;
-  s.booms.push({ kind, x, y, t: 0 });
+  s.booms.push({ kind, x, y, t: 0, air: y < s.floorY - 14 });
   s.shake = Math.max(s.shake, 0.18);
   s.fx.push("kill");
   blast(s, x, y, b.radius, b.damage, kind === "ink" ? 4 : 0);
@@ -1088,6 +1101,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
 
   // What swims in.
   if (s.phase === "play") {
+    if (isEndless(s.level.id)) endless(s);
     const ev = s.level.events;
     while (s.next < ev.length && ev[s.next].t <= s.t) {
       const e = ev[s.next++];
@@ -1265,6 +1279,8 @@ export type Hud = {
   /** Boss health in 40 steps, or -1 with no boss in the water. */
   boss: number;
   banner: boolean;
+  /** Metres swum, on an endless dive; 0 elsewhere. */
+  dist: number;
 };
 
 export function readHud(s: Sim): Hud {
@@ -1279,6 +1295,7 @@ export function readHud(s: Sim): Hud {
     phase: s.phase,
     boss: s.boss ? Math.max(0, Math.ceil((s.boss.hp / s.boss.maxHp) * 40)) : -1,
     banner: s.t < 2.4,
+    dist: isEndless(s.level.id) ? Math.floor(s.scroll / 10) : 0,
   };
 }
 
@@ -1293,6 +1310,7 @@ export function sameHud(a: Hud, b: Hud): boolean {
     a.phase === b.phase &&
     a.boss === b.boss &&
     a.banner === b.banner &&
+    a.dist === b.dist &&
     a.maxHearts === b.maxHearts
   );
 }
