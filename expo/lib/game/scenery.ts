@@ -23,16 +23,6 @@ export function whale(t: number, viewW: number): Piece | null {
   return { name: `whale${k}` as Piece["name"], x, y: 52 + Math.sin(t * 0.6) * 6 };
 }
 
-const STRIP: [Piece["name"], number][] = [
-  ["tower0", 40],
-  ["tower4", 150],
-  ["tower2", 265],
-  ["tower3", 345],
-  ["tower5", 450],
-  ["tower1", 570],
-];
-const STRIP_W = 650;
-
 /** Repeats a layout across the view as it scrolls past. `y` is where the foot of each piece stands. */
 function repeat(layout: [Piece["name"], number][], period: number, offset: number, viewW: number, y: number): Piece[] {
   const out: Piece[] = [];
@@ -46,7 +36,23 @@ function repeat(layout: [Piece["name"], number][], period: number, offset: numbe
   return out;
 }
 
-export const buildings = (scroll: number, viewW: number, viewH: number) => repeat(STRIP, STRIP_W, scroll * 0.4, viewW, viewH - 20);
+/**
+ * The city's depth: the farther a layer, the slower it passes and the closer its colour is to the water.
+ * `lift` is how far above the bottom of the screen its foot stands.
+ */
+export const LAYERS = [
+  { name: "far", w: 696, h: 118, gap: 0, speed: 0.1, lift: 26 },
+  { name: "mid", w: 448, h: 84, gap: 30, speed: 0.28, lift: 28 },
+  { name: "near", w: 284, h: 88, gap: 250, speed: 0.6, lift: 24 },
+] as const;
+
+/** Left edges of the copies of a layer that reach into the view. */
+export function tiles(scroll: number, viewW: number, layer: (typeof LAYERS)[number]): number[] {
+  const period = layer.w + layer.gap;
+  const out: number[] = [];
+  for (let x = -((scroll * layer.speed) % period); x < viewW; x += period) if (x + layer.w > 0) out.push(Math.round(x));
+  return out;
+}
 
 /** Wrecked submarines lying on the sand, moving with the seabed. */
 export const wrecks = (scroll: number, viewW: number, viewH: number) =>

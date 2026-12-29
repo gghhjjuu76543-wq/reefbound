@@ -9,6 +9,8 @@ import { ART } from "@/components/game/art";
 import { GameView } from "@/components/game/GameView";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
+import { SHOP_ART } from "@/components/game/shopArt";
+import type { Loadout } from "@/lib/game/gear";
 import { LEVELS } from "@/lib/game/levels";
 import { bestKey, loadProgress, recordWin } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
@@ -17,6 +19,7 @@ import { impact, success, tick } from "@/lib/haptics";
 
 const STICK = 54;
 const FIRE = 44;
+const BOMB = 28;
 
 export default function PlayScreen() {
   const params = useLocalSearchParams<{ level?: string; difficulty?: string }>();
@@ -47,16 +50,23 @@ export default function PlayScreen() {
     ? { x: W - Math.max(insets.right, 12) - 26 - FIRE, y: H - Math.max(insets.bottom, 12) - 26 - FIRE }
     : { x: W - 34 - FIRE, y: panelMid };
 
+  // Above the fire button when sideways, beside it when upright.
+  const bombHome = landscape ? { x: fireHome.x - 80, y: fireHome.y - 46 } : { x: fireHome.x - FIRE - BOMB - 12, y: fireHome.y + 30 };
+  const [loadout, setLoadout] = useState<Loadout | null>(null);
+  useEffect(() => {
+    loadProgress().then((p) => setLoadout(p.loadout));
+  }, []);
+
   const input = useRef<Input>({ mx: 0, my: 0, fire: false });
-  const touch = useRef({ stick: -1, ox: 0, oy: 0, sx: 0, sy: 0, fires: new Set<number>(), kx: 0, ky: 0, kf: false });
+  const touch = useRef({ stick: -1, ox: 0, oy: 0, sx: 0, sy: 0, fires: new Set<number>(), bombs: new Set<number>(), kx: 0, ky: 0, kf: false, kb: false });
   const origin = useRef({ x: 0, y: 0 });
   const baseX = useSharedValue(stickHome.x);
   const baseY = useSharedValue(stickHome.y);
   const knobX = useSharedValue(0);
   const knobY = useSharedValue(0);
   const firing = useSharedValue(0);
-  const homes = useRef({ stickHome, W });
-  homes.current = { stickHome, W };
+  const homes = useRef({ stickHome, bombHome, W });
+  homes.current = { stickHome, bombHome, W };
 
   useEffect(() => {
     if (touch.current.stick === -1) {
@@ -71,6 +81,7 @@ export default function PlayScreen() {
     input.current.mx = held ? t.sx : t.kx;
     input.current.my = held ? t.sy : t.ky;
     input.current.fire = t.fires.size > 0 || t.kf;
+    input.current.bomb = t.bombs.size > 0 || t.kb;
     firing.value = input.current.fire ? 1 : 0;
   }, [firing]);
 
@@ -88,7 +99,8 @@ export default function PlayScreen() {
         baseY.value = t.oy;
         drag(id, x, y);
       } else {
-        t.fires.add(id);
+        if (Math.hypot(x - h.bombHome.x, y - h.bombHome.y) < BOMB + 10) t.bombs.add(id);
+        else t.fires.add(id);
         merge();
       }
     },
@@ -127,6 +139,7 @@ export default function PlayScreen() {
         baseY.value = homes.current.stickHome.y;
       }
       t.fires.delete(id);
+      t.bombs.delete(id);
       merge();
     },
     [baseX, baseY, knobX, knobY, merge],
@@ -156,12 +169,13 @@ export default function PlayScreen() {
 
   useEffect(() => {
     return attachWebInput({
-      keys(mx, my, fire) {
+      keys(mx, my, fire, bomb) {
         const t = touch.current;
         const n = Math.hypot(mx, my) || 1;
         t.kx = mx / n;
         t.ky = my / n;
         t.kf = fire;
+        t.kb = !!bomb;
         merge();
       },
       pointer(type, x, y) {
@@ -212,6 +226,7 @@ export default function PlayScreen() {
 
   const restart = () => {
     touch.current.fires.clear();
+    touch.current.bombs.clear();
     touch.current.stick = -1;
     touch.current.sx = 0;
     touch.current.sy = 0;
@@ -234,7 +249,9 @@ export default function PlayScreen() {
   return (
     <View className="flex-1 bg-background">
       <View style={{ position: "absolute", left: 0, top: stageY, width: stageW, height: stageH }} className="overflow-hidden bg-ink">
-        <GameView
+        {loadout ? (
+          <GameView
+          loadout={loadout}
           key={`${levelId}-${run}`}
           level={levelId}
           difficulty={difficulty}
@@ -245,6 +262,7 @@ export default function PlayScreen() {
           onHud={setHud}
           onFx={onFx}
         />
+        ) : undefined}
       </View>
 
       {!landscape ? (
@@ -282,6 +300,14 @@ export default function PlayScreen() {
             </View>
           </View>
         </Animated.View>
+        <View
+          pointerEvents="none"
+          style={{ position: "absolute", left: bombHome.x - BOMB, top: bombHome.y - BOMB, width: BOMB * 2, height: BOMB * 2, opacity: hud?.bombReady === false ? 0.4 : 1 }}
+        >
+          <View className="flex-1 items-center justify-center rounded-full border-2 border-gold/80 bg-secondary/80">
+            {loadout ? <Image source={SHOP_ART[`bomb_${loadout.bomb}`]} style={{ width: 34, height: 34 }} contentFit="contain" /> : undefined}
+          </View>
+        </View>
         {!landscape ? (
           <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: panelMid + STICK + 30 }} className="flex-row justify-between px-margin">
             <PixelText size={8} className="text-muted-foreground">

@@ -142,7 +142,12 @@ export default function DiveScreen() {
       </View>
     </View>
   );
-  const diveButton = <PixelButton label={`DIVE ${level.code}`} size={14} onPress={dive} className={landscape ? "min-h-[56px]" : "mx-margin min-h-[56px]"} />;
+  const diveButton = (
+    <View className={cn("gap-stack", landscape ? "" : "mx-margin")}>
+      <PixelButton label={`DIVE ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
+      <PixelButton label="SHOP" tone="gold" onPress={() => router.push("/shop")} />
+    </View>
+  );
 
   return (
     <View className="flex-1 bg-background">

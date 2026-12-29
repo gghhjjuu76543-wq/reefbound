@@ -17,6 +17,12 @@ export const ART = {
   boss: [require("../../assets/game/boss0.png"), require("../../assets/game/boss1.png"), require("../../assets/game/boss2.png"), require("../../assets/game/boss3.png")],
   city: require("../../assets/game/city.png"),
   foes: require("../../assets/game/foes.png"),
+  gear: require("../../assets/game/gear.png"),
+  layers: {
+    far: require("../../assets/game/city_far.png"),
+    mid: require("../../assets/game/city_mid.png"),
+    near: require("../../assets/game/city_near.png"),
+  },
   fish: require("../../assets/game/fish.png"),
   coin: require("../../assets/game/coin.png"),
   heart: require("../../assets/game/heart.png"),

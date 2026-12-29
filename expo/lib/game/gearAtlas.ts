@@ -1,0 +1,26 @@
+// Sprite rectangles [x, y, w, h] inside assets/game/gear.png.
+export const GEAR = {
+  bomb_coral: [44, 68, 14, 11],
+  bomb_ink: [1, 68, 13, 14],
+  bomb_urchin: [230, 42, 14, 14],
+  bomb_water: [29, 68, 14, 13],
+  boom_coral: [190, 1, 62, 38],
+  boom_ink: [64, 1, 62, 40],
+  boom_urchin: [127, 1, 62, 39],
+  boom_water: [1, 1, 62, 40],
+  helper_lantern: [123, 68, 15, 6],
+  helper_remora: [139, 68, 15, 6],
+  helper_tetra: [82, 68, 15, 9],
+  helper_wrasse: [107, 68, 15, 8],
+  hero_blue: [106, 42, 34, 22],
+  hero_goggles: [141, 42, 34, 21],
+  hero_idol: [36, 42, 34, 23],
+  hero_orange: [71, 42, 34, 22],
+  hero_red: [1, 42, 34, 25],
+  hero_yellow: [176, 42, 34, 18],
+  shot_bubble: [15, 68, 13, 13],
+  shot_pearl: [98, 68, 8, 8],
+  shot_shell: [211, 42, 18, 16],
+  shot_urchin: [59, 68, 22, 10],
+} as const;
+export type GearName = keyof typeof GEAR;

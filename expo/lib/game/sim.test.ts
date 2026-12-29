@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 
 import { WHALE_FIRST, whale } from "./scenery";
 import { COINS_PER_POWER, collectCoin, createSim, DIFFICULTIES, hurt, RULES, step } from "./sim";
+import { BOMBS, HELPERS, WEAPONS } from "./gear";
 
 test("each difficulty starts with its own number of hearts", () => {
   expect(createSim(0, "easy", 400, 180).hearts).toBe(5);
@@ -74,7 +75,7 @@ test("both city levels can be finished on every difficulty, Iron Jaw included", 
         }
       }
       expect(s.phase).toBe("won");
-      for (const kind of ["eel", "crab", "medusa", "mantis", "cuttle", "worm", "orca", "sword", "lion", "octopus", "drone"]) expect(seen.has(kind)).toBe(true);
+      for (const kind of ["eel", "crab", "medusa", "mantis", "cuttle", "orca", "sword", "lion", "octopus", "drone", "turtle", "seahorse", "shark", "stonepuff"]) expect(seen.has(kind)).toBe(true);
       if (id === 7) expect(seen.has("boss")).toBe(true);
     }
   }
@@ -89,21 +90,46 @@ test("the whale crosses once every thirty seconds, right to left", () => {
   expect(whale(WHALE_FIRST + 31, 390)!.x).toBeCloseTo(a.x, 5);
 });
 
-test("the eel charges before it throws a bolt, and a buried worm cannot be shot", () => {
+test("the eel charges before it throws a bolt", () => {
   const s = createSim(6, "normal", 390, 180);
   const frames = new Set<number>();
   let bolt = false;
-  let buried = 0;
   for (let i = 0; i < 60 * 90; i++) {
     s.inv = 1;
     step(s, 1 / 60, { mx: 0, my: 0, fire: false });
-    for (const e of s.enemies) {
-      if (e.kind === "eel") frames.add(e.frame);
-      if (e.kind === "worm" && e.mode === 0) buried = e.hp;
-    }
+    for (const e of s.enemies) if (e.kind === "eel") frames.add(e.frame);
     bolt ||= s.eshots.some((p) => p.bolt);
   }
   expect([...frames].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
   expect(bolt).toBe(true);
-  expect(buried).toBeGreaterThan(0);
+});
+
+test("every weapon, bomb and companion works in the city", () => {
+  for (const w of WEAPONS)
+    for (const [b, bomb] of BOMBS.entries()) {
+      const helper = HELPERS[(b + 1) % HELPERS.length].id;
+      const s = createSim(6, "normal", 390, 180, { hero: "blue", weapon: w.id, bomb: bomb.id, helper });
+      let boomed = false;
+      for (let i = 0; i < 60 * 30; i++) {
+        s.inv = 1;
+        step(s, 1 / 60, { mx: 0, my: Math.sin(i / 40), fire: true, bomb: true });
+        boomed ||= s.booms.length > 0;
+      }
+      expect(boomed).toBe(true);
+      expect(s.score).toBeGreaterThan(0);
+    }
+});
+
+test("the octopus inks the water, and spines and stones fly out every way they are drawn", () => {
+  const s = createSim(6, "normal", 390, 180);
+  let inked = false;
+  const arts = new Set<string>();
+  for (let i = 0; i < 60 * 130; i++) {
+    s.inv = 1;
+    step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+    inked ||= s.inks.length > 0;
+    for (const p of s.eshots) if (p.art) arts.add(p.art);
+  }
+  expect(inked).toBe(true);
+  expect([...arts].sort()).toEqual(["bullet", "pebble", "spine"]);
 });

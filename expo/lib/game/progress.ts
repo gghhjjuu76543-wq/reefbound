@@ -2,6 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
+import { DEFAULT_LOADOUT, type Loadout } from "./gear";
 import { LEVELS } from "./levels";
 import type { Difficulty } from "./sim";
 
@@ -12,10 +13,12 @@ export type Progress = {
   best: Record<string, number>;
   difficulty: Difficulty;
   lastLevel: number;
+  /** The fish and gear chosen in the shop. */
+  loadout: Loadout;
 };
 
 const KEY = "reefbound.progress.v1";
-const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0 };
+const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT };
 
 export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;
 
@@ -26,6 +29,7 @@ export async function loadProgress(): Promise<Progress> {
     const p = { ...START, ...(JSON.parse(raw) as Partial<Progress>) };
     // Every level is open.
     p.unlocked = LEVELS.length;
+    p.loadout = { ...DEFAULT_LOADOUT, ...p.loadout };
     return p;
   } catch {
     return START;

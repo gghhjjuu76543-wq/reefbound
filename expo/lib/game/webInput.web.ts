@@ -1,16 +1,16 @@
 export type WebInputHandlers = {
-  keys(mx: number, my: number, fire: boolean): void;
+  keys(mx: number, my: number, fire: boolean, bomb?: boolean): void;
   pointer(type: "down" | "move" | "up", x: number, y: number): void;
   pause(): void;
 };
 
-/** Arrow keys or WASD swim, Space or J fires, P or Escape pauses; a mouse stands in for one finger. */
+/** Arrow keys or WASD swim, Space or J fires, B or K drops a bomb, P or Escape pauses; a mouse stands in for one finger. */
 export function attachWebInput(handlers: WebInputHandlers): () => void {
   const held = new Set<string>();
   const send = () => {
     const mx = (held.has("ArrowRight") || held.has("KeyD") ? 1 : 0) - (held.has("ArrowLeft") || held.has("KeyA") ? 1 : 0);
     const my = (held.has("ArrowDown") || held.has("KeyS") ? 1 : 0) - (held.has("ArrowUp") || held.has("KeyW") ? 1 : 0);
-    handlers.keys(mx, my, held.has("Space") || held.has("KeyJ"));
+    handlers.keys(mx, my, held.has("Space") || held.has("KeyJ"), held.has("KeyB") || held.has("KeyK"));
   };
   const down = (e: KeyboardEvent) => {
     if (e.code === "KeyP" || e.code === "Escape") {
