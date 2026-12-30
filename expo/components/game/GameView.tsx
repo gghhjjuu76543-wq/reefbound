@@ -23,8 +23,8 @@ import { GEAR, type GearName } from "@/lib/game/gearAtlas";
 import { HD } from "@/lib/game/hd";
 import { JUNK, type JunkName } from "@/lib/game/junk";
 import { getLevel, isEndless } from "@/lib/game/levels";
-import { BACKDROP, backdrops, BAG_DEPTHS, BEAM, beams, dimming, driftingBags, fish, HEAPS, ripple, SURFACE, tiles, whale, type Piece } from "@/lib/game/scenery";
-import { CHEST, JAW, KING } from "@/lib/game/scenes";
+import { BACKDROP, backdrops, BAG_DEPTHS, BEAM, beams, dimming, driftingBags, fish, HEAPS, ripple, SKYLINE, SURFACE, tiles, whale, type Piece } from "@/lib/game/scenery";
+import { CHEST, HERO, JAW, KING } from "@/lib/game/scenes";
 import { chestOpen, createSim, INK_SECONDS, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
 
 import { ART } from "./art";
@@ -41,10 +41,10 @@ type Props = {
   onFx: (fx: Fx) => void;
 };
 
-type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint };
+type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint; shade: SkPaint };
 
 type Dump = { sheet: SkImage; near: SkImage; surface: SkImage; beam: SkImage };
-type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage };
+type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage; skyline: SkImage; heroes: SkImage };
 
 const BG_W = 640;
 const BG_H = 180;
@@ -119,7 +119,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     t.glow.setAlphaf(fade);
     for (const b of backdrops(s.scroll, s.viewW, w)) {
       c.save();
-      c.translate(b.flip ? b.x + w : b.x, -4);
+      // The city stands a little higher, clear of the skyline in front of it.
+      c.translate(b.flip ? b.x + w : b.x, world === 3 ? -20 : -4);
       if (b.flip) c.scale(-1, 1);
       smooth(c, t, bg, 0, 0, bg.width(), bg.height(), 0, 0, w + 0.6, h);
       smooth(c, t, painted.light, 0, 0, painted.light.width(), painted.light.height(), 0, 0, w + 0.6, h, t.glow);
@@ -136,6 +137,17 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     for (const p of fish(s.t, s.viewW, true)) piece(c, t, city, p, false, t.soft);
     const w = whale(s.t, s.viewW);
     if (w) piece(c, t, city, w, false, t.faint);
+    // The nearer skyline: the whale swims between it and the far city.
+    for (const b of backdrops(s.scroll * (SKYLINE.speed / BACKDROP.speed), s.viewW, SKYLINE.w)) {
+      const y = s.viewH - SKYLINE.lift - SKYLINE.h;
+      c.save();
+      c.translate(b.flip ? b.x + SKYLINE.w : b.x, y);
+      if (b.flip) c.scale(-1, 1);
+      smooth(c, t, painted.skyline, 0, 0, painted.skyline.width(), painted.skyline.height(), 0, 0, SKYLINE.w + 0.6, SKYLINE.h);
+      t.shade.setAlphaf(0.25 * fade);
+      smooth(c, t, painted.skyline, 0, 0, painted.skyline.width(), painted.skyline.height(), 0, 0, SKYLINE.w + 0.6, SKYLINE.h, t.shade);
+      c.restore();
+    }
     for (const p of fish(s.t, s.viewW, false)) piece(c, t, city, p, false, t.faint);
   }
 
@@ -172,7 +184,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   for (const col of s.level.world >= 3 ? [] : s.cols) {
     const o = col.spr * 4;
     const w = RECTS[o + 2] * bs;
-    blit(c, t, atlas, RECTS[o], RECTS[o + 1], RECTS[o + 2], RECTS[o + 3], Math.round(col.x - w / 2), -4, w, s.viewH + 4, t.soft);
+    blit(c, t, atlas, RECTS[o] * HD, RECTS[o + 1] * HD, RECTS[o + 2] * HD, RECTS[o + 3] * HD, Math.round(col.x - w / 2), -4, w, s.viewH + 4, t.soft);
   }
   for (const p of s.parts) if (p.back) sprite(c, t, atlas, p.spr, p.x, p.y, 1, 1, t.soft);
 
@@ -262,7 +274,11 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     if (s.phase === "lost") c.scale(1, -1);
     else c.rotate(Math.max(-18, Math.min(18, (s.pvy / 120) * 18)), 0, 0);
     if (s.loadout.hero === "clown") sprite(c, t, atlas, SPR.fish, 0, 0);
-    else gearPiece(c, t, gear, `hero_${s.loadout.hero}`, 0, 0);
+    else {
+      const [sx, sy, w, h] = HERO[s.loadout.hero];
+      const [, , gw, gh] = GEAR[`hero_${s.loadout.hero}`];
+      smooth(c, t, painted.heroes, sx, sy, w, h, -gw / HD / 2, -gh / HD / 2, gw / HD, gh / HD);
+    }
     c.restore();
   }
   if (s.dizzy > 0) bag(s.stuck, s.px + 3, s.py - 3, 0);
@@ -282,13 +298,13 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     blit(c, t, gear, sx, sy, w, h, Math.round(s.hidden.x - w / HD / 2), Math.round(s.hidden.y - h / HD / 2), w / HD, h / HD, t.glow);
   }
 
-  // The seabed, in front of everything. The junk world's is already in its picture.
-  const sk = world === 3 ? HD : 1;
+  // The seabed, in front of everything.
+  const sk = world >= 3 ? HD : 1;
   const fw = floor.width() / sk;
-  if (world !== 4) for (let x = -(s.scroll % fw); x < s.viewW + 8; x += fw) blit(c, t, floor, 0, 0, fw * sk, FLOOR_H * sk, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
+  for (let x = -(s.scroll % fw); x < s.viewW + 8; x += fw) blit(c, t, floor, 0, 0, fw * sk, FLOOR_H * sk, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
   if (s.chest) {
     const [sx, sy, w, h] = chestOpen(s.chest) ? CHEST.open : CHEST.shut;
-    blit(c, t, painted.chest, sx, sy, w, h, Math.round(s.chest.x - w * 0.34), Math.round(s.floorY + 7 - h * 0.68), w * 0.68, h * 0.68, s.chest.empty ? t.soft : t.paint);
+    blit(c, t, painted.chest, sx, sy, w, h, Math.round(s.chest.x - w * 0.34), Math.round(s.floorY + (world === 4 ? 16 : 7) - h * 0.68), w * 0.68, h * 0.68, s.chest.empty ? t.soft : t.paint);
   }
   // A bomb that reached the sand throws its splash up from it.
   for (const b of s.booms) {
@@ -328,6 +344,8 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const jaw = useImage(ART.jaw);
   const king = useImage(ART.king);
   const chest = useImage(ART.chest);
+  const skyline = useImage(ART.skyline);
+  const heroes = useImage(ART.heroes);
   const junk = useImage(ART.junk);
   const junkNear = useImage(ART.junkLayers.near);
   const surface = useImage(ART.junkLayers.surface);
@@ -353,7 +371,9 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     const glow = Skia.Paint();
     const flash = Skia.Paint();
     flash.setColorFilter(Skia.ColorFilter.MakeBlend(Skia.Color("white"), BlendMode.SrcIn));
-    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow, flash };
+    const shade = Skia.Paint();
+    shade.setColorFilter(Skia.ColorFilter.MakeBlend(Skia.Color("black"), BlendMode.SrcIn));
+    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow, flash, shade };
   }, []);
   const blank = useMemo<SkPicture>(() => {
     const rec = Skia.PictureRecorder();
@@ -373,7 +393,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const lastHud = useRef<Hud | null>(null);
 
   useEffect(() => {
-    if (!atlas || !bg || !floor || !city || !foes || !gear || !light || !jaw || !king || !chest || !junk || !junkNear || !surface || !beam) return;
+    if (!atlas || !bg || !floor || !city || !foes || !gear || !light || !jaw || !king || !chest || !skyline || !heroes || !junk || !junkNear || !surface || !beam) return;
     const s = sim.current;
     if (!s) return;
     let raf = 0;
@@ -389,7 +409,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
       if (!v.paused) step(s, dt, input.current ?? { mx: 0, my: 0, fire: false });
       const rec = Skia.PictureRecorder();
       const c = rec.beginRecording(Skia.XYWHRect(0, 0, v.width, v.height));
-      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { light, jaw, king, chest }, { sheet: junk, near: junkNear, surface, beam }, v.scale);
+      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { light, jaw, king, chest, skyline, heroes }, { sheet: junk, near: junkNear, surface, beam }, v.scale);
       picture.value = rec.finishRecordingAsPicture();
       // The city's whale calls as it swims into view, and every ten seconds while it is there.
       const seen = s.level.world === 3 && whale(s.t, v.viewW) !== null;
@@ -410,7 +430,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [atlas, bg, floor, city, foes, gear, light, jaw, king, chest, junk, junkNear, surface, beam, input, picture, tools]);
+  }, [atlas, bg, floor, city, foes, gear, light, jaw, king, chest, skyline, heroes, junk, junkNear, surface, beam, input, picture, tools]);
 
   return (
     <Canvas style={{ width, height }} accessible accessibilityLabel="The fish swimming through the level">

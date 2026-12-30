@@ -20,7 +20,6 @@ export const BOMBS = [
   { id: "water", name: "Water Bomb", about: "A big splash", radius: 46, damage: 7 },
   { id: "urchin", name: "Spike Bomb", about: "Bursts into shot", radius: 36, damage: 5 },
   { id: "ink", name: "Ink Bomb", about: "Stuns for a while", radius: 54, damage: 2 },
-  { id: "coral", name: "Coral Bomb", about: "Clears enemy shots", radius: 62, damage: 5 },
 ] as const;
 
 /** Upgrades: one is worn at a time. */

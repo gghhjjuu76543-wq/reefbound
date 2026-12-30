@@ -32,6 +32,8 @@ export const ART = {
   jaw: require("../../assets/game/jaw.png"),
   king: require("../../assets/game/king.png"),
   chest: require("../../assets/game/chest.png"),
+  skyline: require("../../assets/game/skyline3.png"),
+  heroes: require("../../assets/game/heroes.png"),
   fish: require("../../assets/game/fish.png"),
   coin: require("../../assets/game/coin.png"),
   heart: require("../../assets/game/heart.png"),

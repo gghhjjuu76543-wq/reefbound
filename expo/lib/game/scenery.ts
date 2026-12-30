@@ -37,7 +37,10 @@ export function backdrops(scroll: number, viewW: number, w: number): { x: number
 export const dimming = (t: number) => 0.5 - 0.5 * Math.cos((t / 5) * Math.PI * 2);
 
 /** The junk world's near heaps, passing low in front of its backdrop. */
-export const HEAPS = { w: 300, h: 94, gap: 210, speed: 0.5, lift: -36 } as const;
+export const HEAPS = { w: 272, h: 85, gap: 230, speed: 0.5, lift: 28 } as const;
+
+/** The city's nearer skyline, in front of its backdrop and of the whale. */
+export const SKYLINE = { w: 210, h: 71, speed: 0.14, lift: 24 } as const;
 
 /** The water's surface at the top of the junk world, and the height of each rippling strip of it. */
 export const SURFACE = { w: 800, h: 46, strip: 2, speed: 0.12 } as const;

@@ -58,12 +58,12 @@ const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: 
   cuttle: { spr: -1, flash: -1, hp: 6, score: 190 },
   turtle: { spr: -1, flash: -1, hp: 16, score: 320 },
   seahorse: { spr: -1, flash: -1, hp: 5, score: 170 },
-  shark: { spr: -1, flash: -1, hp: 10, score: 300 },
+  shark: { spr: -1, flash: -1, hp: 22, score: 300 },
   stonepuff: { spr: -1, flash: -1, hp: 6, score: 190 },
   orca: { spr: -1, flash: -1, hp: 14, score: 400 },
   sword: { spr: -1, flash: -1, hp: 5, score: 170 },
   lion: { spr: -1, flash: -1, hp: 6, score: 180 },
-  octopus: { spr: -1, flash: -1, hp: 7, score: 210 },
+  octopus: { spr: -1, flash: -1, hp: 18, score: 210 },
   drone: { spr: -1, flash: -1, hp: 6, score: 190 },
   piranha: { spr: SPR.piranha, flash: SPR.piranha_f, hp: 1, score: 50 },
   puffer: { spr: SPR.puffer, flash: SPR.puffer_f, hp: 3, score: 120 },
@@ -139,7 +139,8 @@ export type Hidden = { kind: FriendId; x: number; y: number };
 export type Friend = { x: number; y: number; cd: number };
 /** The treasure chest on the seabed: it opens and shuts, and pays only while open. */
 export type Chest = { x: number; t: number; empty: boolean };
-export const chestOpen = (c: Chest) => !c.empty && c.t % 2.8 >= 1.2;
+/** Shut for four seconds, open for two. */
+export const chestOpen = (c: Chest) => !c.empty && c.t % 6 >= 4;
 export const RAIN_SECONDS = 4;
 export type Particle = { spr: number; x: number; y: number; vx: number; vy: number; life: number; max: number; back: boolean };
 export type Column = { x: number; spr: number };
@@ -506,7 +507,6 @@ function explode(s: Sim, x: number, y: number) {
       const a = (i / 10) * Math.PI * 2;
       s.shots.push({ x, y, vx: Math.cos(a) * 200, vy: Math.sin(a) * 200, weapon: "pearl" });
     }
-  if (kind === "coral") s.eshots = s.eshots.filter((p) => Math.hypot(p.x - x, p.y - y) > b.radius + 20);
 }
 
 function updateGear(s: Sim, dt: number, input: Input, live: boolean) {
@@ -573,13 +573,14 @@ function updateFinds(s: Sim, dt: number, live: boolean) {
   }
 
   if (live && !s.chest && s.t >= s.nextChest) {
-    s.chest = { x: s.viewW + 20, t: 0, empty: false };
+    s.chest = { x: s.viewW + 20, t: 2.5, empty: false };
     s.nextChest = endlessDive ? s.t + 45 : Infinity;
   }
   const c = s.chest;
   if (c) {
     c.t += dt;
-    c.x -= s.level.speed * 0.45 * dt;
+    // It rests on the seabed, so it passes exactly as fast as the sand does.
+    c.x -= s.level.speed * dt;
     if (live && chestOpen(c) && Math.abs(c.x - s.px) < 18 && s.py > s.floorY - 30) {
       c.empty = true;
       s.rain = RAIN_SECONDS + (s.loadout.perk === "luck" ? 2 : 0);
@@ -592,8 +593,10 @@ function updateFinds(s: Sim, dt: number, live: boolean) {
     s.rain -= dt;
     s.rainCd -= dt;
     if (s.rainCd <= 0) {
-      s.rainCd = 0.11;
-      s.pickups.push({ kind: "coin", x: s.px + (rnd(s) - 0.5) * 120, y: 4, vx: 0, vy: 0, t: 0, rain: true });
+      // A downpour over the whole width of the screen.
+      s.rainCd = 0.1;
+      for (let i = 0; i < 3; i++)
+        s.pickups.push({ kind: "coin", x: ((i + rnd(s)) / 3) * s.viewW, y: 10, vx: 0, vy: 90 + rnd(s) * 70, t: 0, rain: true });
     }
   }
 }
@@ -1283,18 +1286,22 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   for (let i = s.pickups.length - 1; i >= 0; i--) {
     const c = s.pickups[i];
     c.t += dt;
-    c.vx *= 1 - Math.min(1, dt * 3);
-    c.vy *= 1 - Math.min(1, dt * 3);
-    c.x += (c.vx - (c.rain ? 0 : s.level.speed)) * dt;
-    c.y += c.vy * dt;
-    c.y = Math.max(10, Math.min(s.floorY - 4, c.y));
+    if (c.rain) {
+      // It falls in plain sight first, then makes for the fish.
+      c.y = Math.min(s.floorY - 4, c.y + c.vy * dt);
+    } else {
+      c.vx *= 1 - Math.min(1, dt * 3);
+      c.vy *= 1 - Math.min(1, dt * 3);
+      c.x += (c.vx - s.level.speed) * dt;
+      c.y = Math.max(10, Math.min(s.floorY - 4, c.y + c.vy * dt));
+    }
     const dx = s.px - c.x;
     const dy = s.py - c.y;
     const d2 = dx * dx + dy * dy;
-    const pull = c.rain ? 2000 : s.loadout.perk === "magnet" ? 90 : 34;
+    const pull = c.rain ? (c.t > 0.8 ? 2000 : 13) : s.loadout.perk === "magnet" ? 90 : 34;
     if (alive && d2 < pull * pull) {
       const d = Math.sqrt(d2) || 1;
-      const v = c.rain ? 190 : 130;
+      const v = c.rain ? 300 : 130;
       c.x += (dx / d) * v * dt;
       c.y += (dy / d) * v * dt;
     }

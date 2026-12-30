@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
-import { DEFAULT_LOADOUT, type Loadout } from "./gear";
+import { BOMBS, DEFAULT_LOADOUT, type Loadout } from "./gear";
 import { LEVELS } from "./levels";
 import type { Difficulty } from "./sim";
 
@@ -23,7 +23,7 @@ export type Progress = {
 };
 
 export type Controls = 0 | 1 | 2;
-export const CONTROL_LABELS = ["CONTROLS: SHOWN", "STICK HIDDEN", "STICK + FIRE HIDDEN"] as const;
+export const CONTROL_LABELS = ["BUTTONS: ALL", "NO STICK", "NO BUTTONS"] as const;
 
 const KEY = "reefbound.progress.v1";
 const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5, controls: 0 };
@@ -39,6 +39,7 @@ export async function loadProgress(): Promise<Progress> {
     p.unlocked = LEVELS.length;
     // The weapon shelf is gone: every fish throws pearls.
     p.loadout = { ...DEFAULT_LOADOUT, ...p.loadout, weapon: "pearl" };
+    if (!BOMBS.some((b) => b.id === p.loadout.bomb)) p.loadout.bomb = "water";
     return p;
   } catch {
     return START;

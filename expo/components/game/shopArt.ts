@@ -1,6 +1,5 @@
 // Large copies of the gear pictures, for the shop.
 export const SHOP_ART = {
-  bomb_coral: require("../../assets/game/shop/bomb_coral.png"),
   bomb_ink: require("../../assets/game/shop/bomb_ink.png"),
   bomb_urchin: require("../../assets/game/shop/bomb_urchin.png"),
   bomb_water: require("../../assets/game/shop/bomb_water.png"),

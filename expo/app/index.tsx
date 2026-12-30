@@ -175,12 +175,14 @@ export default function DiveScreen() {
   const diveButton = (
     <View className={cn("gap-stack", landscape ? "" : "mx-margin")}>
       <PixelButton label={endless ? "DIVE ENDLESS" : `DIVE ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
-      <PixelButton label="SHOP" tone="gold" onPress={() => router.push("/shop")} />
+      <View className="flex-row gap-stack">
+        <PixelButton label="SHOP" tone="gold" className="flex-1" onPress={() => router.push("/shop")} />
+        <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={8} className="flex-1" onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
+      </View>
       <View className="flex-row gap-stack">
         <PixelButton label={`MUSIC ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />
         <PixelButton label={`SOUND ${progress.sfx * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ sfx: louder(progress.sfx) })} />
       </View>
-      <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={8} onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
     </View>
   );
 
@@ -197,11 +199,11 @@ export default function DiveScreen() {
           className="flex-1 flex-row gap-group"
           style={{ paddingLeft: Math.max(insets.left, 20), paddingRight: Math.max(insets.right, 0), paddingTop: Math.max(insets.top, 16), paddingBottom: Math.max(insets.bottom, 16) }}
         >
-          <View style={{ width: Math.min(300, W * 0.36) }} className="justify-between">
+          <ScrollView style={{ width: Math.min(300, W * 0.36), flexGrow: 0 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "space-between", gap: 8 }} showsVerticalScrollIndicator={false}>
             {title}
-            <View className="items-center">{fish}</View>
+            {H >= 420 ? <View className="items-center">{fish}</View> : undefined}
             {diveButton}
-          </View>
+          </ScrollView>
           <ScrollView className="flex-1" contentContainerStyle={{ gap: 20, flexGrow: 1, justifyContent: "center", paddingRight: 0 }} showsVerticalScrollIndicator={false}>
             {levels}
             <View className="pr-margin">{difficulties}</View>

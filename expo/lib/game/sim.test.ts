@@ -264,7 +264,7 @@ test("the chest pays only while open, and rains coins for four seconds", () => {
   stay();
   step(s, 1 / 60, { mx: 0, my: 0, fire: false });
   expect(s.rain).toBe(0);
-  s.chest.t = 1.3;
+  s.chest.t = 4.3;
   s.chest.x = 90;
   stay();
   step(s, 1 / 60, { mx: 0, my: 0, fire: false });
