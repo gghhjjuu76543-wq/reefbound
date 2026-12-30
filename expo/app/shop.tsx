@@ -7,7 +7,7 @@ import { ART } from "@/components/game/art";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
 import { SHOP_ART } from "@/components/game/shopArt";
-import { BOMBS, HELPERS, HEROES, WEAPONS } from "@/lib/game/gear";
+import { BOMBS, HEROES, PERKS } from "@/lib/game/gear";
 import { useProgress } from "@/lib/game/progress";
 import { tick } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
@@ -80,22 +80,16 @@ export default function ShopScreen() {
           items={HEROES.map((h) => ({ ...h, art: h.id === "clown" ? ART.fish : SHOP_ART[`hero_${h.id}`] }))}
         />
         <Shelf
-          title="WEAPON"
-          chosen={gear.weapon}
-          onPick={(id) => wear({ weapon: id as typeof gear.weapon })}
-          items={WEAPONS.map((w) => ({ id: w.id, name: w.name, about: w.about, art: SHOP_ART[`shot_${w.id}`] }))}
-        />
-        <Shelf
           title="BOMB"
           chosen={gear.bomb}
           onPick={(id) => wear({ bomb: id as typeof gear.bomb })}
           items={BOMBS.map((b) => ({ id: b.id, name: b.name, about: b.about, art: SHOP_ART[`bomb_${b.id}`] }))}
         />
         <Shelf
-          title="COMPANION"
-          chosen={gear.helper}
-          onPick={(id) => wear({ helper: id as typeof gear.helper })}
-          items={HELPERS.map((h) => ({ id: h.id, name: h.name, about: h.about, art: h.id === "none" ? undefined : SHOP_ART[`helper_${h.id}`] }))}
+          title="UPGRADE"
+          chosen={gear.perk}
+          onPick={(id) => wear({ perk: id as typeof gear.perk })}
+          items={PERKS.map((p) => ({ id: p.id, name: p.name, about: p.about, art: p.id === "none" ? undefined : SHOP_ART[`perk_${p.id}`] }))}
         />
         <PixelButton label="BACK" tone="quiet" onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
       </ScrollView>

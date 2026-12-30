@@ -2,7 +2,7 @@
 import { RECTS, SPR } from "./atlas";
 import { FOES, SPINES, STONES, type FoeName } from "./foes";
 import { JUNK, type JunkName } from "./junk";
-import { BOMB_COOLDOWN, BOMBS, DEFAULT_LOADOUT, WEAPONS, type BombId, type Loadout, type WeaponId } from "./gear";
+import { BOMB_COOLDOWN, BOMBS, DASH_COOLDOWN, DASH_SECONDS, DASH_SPEED, DEFAULT_LOADOUT, WEAPONS, type BombId, type FriendId, type Loadout, type WeaponId } from "./gear";
 import { getLevel, isEndless, LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
 
 export type Difficulty = "easy" | "normal" | "hard";
@@ -131,12 +131,21 @@ export type Ink = { x0: number; y0: number; x1: number; y1: number; t: number };
 export const INK_SECONDS = 4.5;
 /** A drifting plastic bag; one that catches the fish turns its controls around. */
 export type Bag = { x: number; y: number; kind: 0 | 1 | 2; phase: number };
-export const DIZZY_SECONDS = 2;
-export type Pickup = { kind: "coin" | "heart"; x: number; y: number; vx: number; vy: number; t: number };
+export const DIZZY_SECONDS = 1.5;
+/** A coin of the chest's rain flies to the fish by itself. */
+export type Pickup = { kind: "coin" | "heart"; x: number; y: number; vx: number; vy: number; t: number; rain?: boolean };
+/** A friend hiding half out of sight, waiting to be found. */
+export type Hidden = { kind: FriendId; x: number; y: number };
+export type Friend = { x: number; y: number; cd: number };
+/** The treasure chest on the seabed: it opens and shuts, and pays only while open. */
+export type Chest = { x: number; t: number; empty: boolean };
+export const chestOpen = (c: Chest) => !c.empty && c.t % 2.8 >= 1.2;
+export const RAIN_SECONDS = 4;
 export type Particle = { spr: number; x: number; y: number; vx: number; vy: number; life: number; max: number; back: boolean };
 export type Column = { x: number; spr: number };
 export type Phase = "play" | "warn" | "boss" | "bossDown" | "won" | "lost";
-export type Input = { mx: number; my: number; fire: boolean; bomb?: boolean };
+/** `dash` is one tap: the game takes it and clears it. */
+export type Input = { mx: number; my: number; fire: boolean; bomb?: boolean; dash?: boolean };
 export type Fx = "coin" | "hit" | "power" | "heart" | "kill" | "won" | "lost" | "warn" | "whale";
 
 export type Sim = {
@@ -186,11 +195,18 @@ export type Sim = {
   /** Seconds the controls stay reversed, and which bag is wrapped round the fish. */
   dizzy: number;
   stuck: 0 | 1 | 2;
-  /** The companion: where it swims and how long until it next does its part. */
-  hx: number;
-  hy: number;
-  helperCd: number;
-  shield: boolean;
+  /** The friends found so far, and the one still hiding. */
+  friends: Partial<Record<FriendId, Friend>>;
+  hidden: Hidden | null;
+  nextFriend: number;
+  chest: Chest | null;
+  nextChest: number;
+  /** Seconds of coin rain left. */
+  rain: number;
+  rainCd: number;
+  /** Seconds left of the dash, and until the next. */
+  dash: number;
+  dashCd: number;
 };
 
 const TOP = 20;
@@ -220,8 +236,8 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     py: viewH * 0.45,
     pvx: 0,
     pvy: 0,
-    hearts: rules.hearts,
-    maxHearts: rules.hearts,
+    hearts: rules.hearts + (loadout.perk === "armor" ? 1 : 0),
+    maxHearts: rules.hearts + (loadout.perk === "armor" ? 1 : 0),
     inv: 0,
     power: 1,
     powerCoins: 0,
@@ -254,10 +270,15 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     bagCd: 2,
     dizzy: 0,
     stuck: 0,
-    hx: viewW * 0.22 - 22,
-    hy: viewH * 0.45 - 14,
-    helperCd: loadout.helper === "wrasse" ? 25 : 1,
-    shield: loadout.helper === "remora",
+    friends: {},
+    hidden: null,
+    nextFriend: isEndless(levelId) ? 14 : level.end * 0.25,
+    chest: null,
+    nextChest: isEndless(levelId) ? 26 : level.end * 0.45,
+    rain: 0,
+    rainCd: 0,
+    dash: 0,
+    dashCd: 0,
   };
   for (let x = viewW * 0.55; x < viewW + 200; x += (level.world === 4 ? 330 : 170) + rnd(s) * 120) s.cols.push({ x, spr: PILLARS[level.world] });
   for (let i = 0; i < 12; i++) ambient(s, rnd(s) * viewW, rnd(s) * viewH);
@@ -401,15 +422,7 @@ function ring(s: Sim, x: number, y: number, n: number, speed: number, offset = 0
 
 /** One heart lost, a short spell of safety, and one step of firepower gone. */
 export function hurt(s: Sim): boolean {
-  if (s.inv > 0 || s.phase === "won" || s.phase === "lost" || s.phase === "bossDown") return false;
-  if (s.shield) {
-    // The remora takes this one.
-    s.shield = false;
-    s.helperCd = 18;
-    s.inv = INVULNERABLE_SECONDS;
-    puff(s, s.hx, s.hy, 8, SPR.spark, 60);
-    return true;
-  }
+  if (s.inv > 0 || s.dash > 0 || s.phase === "won" || s.phase === "lost" || s.phase === "bossDown") return false;
   s.hearts -= 1;
   s.inv = INVULNERABLE_SECONDS;
   s.power = Math.max(1, s.power - 1);
@@ -499,7 +512,7 @@ function explode(s: Sim, x: number, y: number) {
 function updateGear(s: Sim, dt: number, input: Input, live: boolean) {
   s.bombCd -= dt;
   if (live && input.bomb && s.bombCd <= 0) {
-    s.bombCd = BOMB_COOLDOWN;
+    s.bombCd = BOMB_COOLDOWN / (s.loadout.perk === "fuse" ? 2 : 1);
     s.bombs.push({ x: s.px + 10, y: s.py + 4, vx: 130, vy: -30, t: 0 });
   }
   for (let i = s.bombs.length - 1; i >= 0; i--) {
@@ -517,25 +530,72 @@ function updateGear(s: Sim, dt: number, input: Input, live: boolean) {
   for (let i = s.booms.length - 1; i >= 0; i--) if ((s.booms[i].t += dt) > 0.5) s.booms.splice(i, 1);
   for (let i = s.inks.length - 1; i >= 0; i--) if ((s.inks[i].t += dt) > INK_SECONDS) s.inks.splice(i, 1);
 
-  // The companion trails just behind and above.
-  const helper = s.loadout.helper;
-  if (helper === "none") return;
+}
+
+/** The friends who hide and are found, and the chest that rains coins. */
+function updateFinds(s: Sim, dt: number, live: boolean) {
+  const endlessDive = isEndless(s.level.id);
+  // One friend at a time hides ahead: first by the sand, then up under the surface.
+  if (live && !s.hidden && s.t >= s.nextFriend) {
+    const kind: FriendId | null = !s.friends.tetra ? "tetra" : !s.friends.wrasse ? "wrasse" : null;
+    if (kind) s.hidden = { kind, x: s.viewW + 14, y: 0 };
+    s.nextFriend = s.t + (endlessDive ? 30 : s.level.end * 0.4);
+  }
+  const h = s.hidden;
+  if (h) {
+    h.x -= s.level.speed * 0.5 * dt;
+    h.y = h.kind === "tetra" ? s.floorY - 5 + Math.sin(s.t * 2.2) * 3 : 15 + Math.sin(s.t * 1.8) * 3;
+    if (live && Math.abs(h.x - s.px) < 15 && Math.abs(h.y - s.py) < 15) {
+      s.friends[h.kind] = { x: h.x, y: h.y, cd: h.kind === "tetra" ? 0.5 : 20 };
+      puff(s, h.x, h.y, 8, SPR.spark, 60);
+      s.fx.push("power");
+      s.hidden = null;
+    } else if (h.x < -16) s.hidden = null;
+  }
   const k = Math.min(1, dt * 5);
-  s.hx += (s.px - 22 - s.hx) * k;
-  s.hy += (s.py - 14 + Math.sin(s.t * 4) * 3 - s.hy) * k;
-  if (!live) return;
-  s.helperCd -= dt;
-  if (s.helperCd > 0) return;
-  if (helper === "tetra") {
-    s.helperCd = 0.8;
-    s.shots.push({ x: s.hx + 6, y: s.hy, vx: 250, vy: 0, weapon: "pearl" });
-  } else if (helper === "wrasse") {
-    if (s.hearts < s.maxHearts) {
-      s.helperCd = 25;
+  for (const kind of ["tetra", "wrasse"] as const) {
+    const f = s.friends[kind];
+    if (!f) continue;
+    const up = kind === "tetra" ? -14 : 14;
+    f.x += (s.px - 22 - f.x) * k;
+    f.y += (s.py + up + Math.sin(s.t * 4 + up) * 3 - f.y) * k;
+    if (!live) continue;
+    f.cd -= dt;
+    if (f.cd > 0) continue;
+    if (kind === "tetra") {
+      f.cd = 0.8;
+      s.shots.push({ x: f.x + 6, y: f.y, vx: 250, vy: 0, weapon: "pearl" });
+    } else if (s.hearts < s.maxHearts) {
+      f.cd = 25;
       s.hearts += 1;
       s.fx.push("heart");
     }
-  } else if (helper === "remora") s.shield = true;
+  }
+
+  if (live && !s.chest && s.t >= s.nextChest) {
+    s.chest = { x: s.viewW + 20, t: 0, empty: false };
+    s.nextChest = endlessDive ? s.t + 45 : Infinity;
+  }
+  const c = s.chest;
+  if (c) {
+    c.t += dt;
+    c.x -= s.level.speed * 0.45 * dt;
+    if (live && chestOpen(c) && Math.abs(c.x - s.px) < 18 && s.py > s.floorY - 30) {
+      c.empty = true;
+      s.rain = RAIN_SECONDS + (s.loadout.perk === "luck" ? 2 : 0);
+      s.rainCd = 0;
+      s.fx.push("power");
+      puff(s, c.x, s.floorY - 10, 14, SPR.spark, 80);
+    } else if (c.x < -30) s.chest = null;
+  }
+  if (s.rain > 0 && live) {
+    s.rain -= dt;
+    s.rainCd -= dt;
+    if (s.rainCd <= 0) {
+      s.rainCd = 0.11;
+      s.pickups.push({ kind: "coin", x: s.px + (rnd(s) - 0.5) * 120, y: 4, vx: 0, vy: 0, t: 0, rain: true });
+    }
+  }
 }
 
 function updateBoss(s: Sim, e: Enemy, dt: number) {
@@ -883,10 +943,10 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
     }
     case "cuttle": {
       // Its colours ripple, then it darts at the fish with its tentacles out.
-      e.x -= (e.mode === 2 ? 150 : e.mode === 1 ? 6 : 28) * spd * dt;
+      e.x -= (e.mode === 2 ? 200 : e.mode === 1 ? 6 : 28) * spd * dt;
       if (e.mode === 2) e.y = clampY(s, toward(e.y, s.py, 90 * dt));
       else e.y = clampY(s, toward(e.y, e.baseY + Math.sin(e.t * 1.5 + e.seed * 6) * 14, 40 * dt));
-      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 24 && e.x > s.px + 60, 0.8, 0.45, 2);
+      hunt(e, dt, rules.enemyFire, e.x < s.viewW - 24 && e.x > s.px + 60, 0.8, 0.6, 2);
       break;
     }
     case "orca": {
@@ -1063,6 +1123,18 @@ export function step(s: Sim, dtRaw: number, input: Input) {
     s.py += s.pvy * dt;
     if (s.phase !== "won") s.px = Math.max(16, Math.min(s.viewW - 18, s.px));
     s.py = Math.max(14, Math.min(s.floorY - 8, s.py));
+    // A double tap throws the fish forward, untouchable for that instant.
+    if (input.dash && s.dashCd <= 0 && s.phase !== "won") {
+      s.dash = DASH_SECONDS;
+      s.dashCd = DASH_COOLDOWN / (s.loadout.perk === "turbo" ? 2 : 1);
+      puff(s, s.px - 10, s.py, 8, SPR.bub_m, 45);
+    }
+    input.dash = false;
+    s.dashCd -= dt;
+    if (s.dash > 0) {
+      s.dash -= dt;
+      s.px = Math.min(s.viewW - 18, s.px + DASH_SPEED * dt);
+    }
     if (s.inv > 0) s.inv -= dt;
   } else {
     s.py -= 16 * dt;
@@ -1151,6 +1223,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   }
 
   updateGear(s, dt, input, live);
+  updateFinds(s, dt, live);
   updateBags(s, dt, live);
 
   // The fish's shots against enemies.
@@ -1212,17 +1285,18 @@ export function step(s: Sim, dtRaw: number, input: Input) {
     c.t += dt;
     c.vx *= 1 - Math.min(1, dt * 3);
     c.vy *= 1 - Math.min(1, dt * 3);
-    c.x += (c.vx - s.level.speed) * dt;
+    c.x += (c.vx - (c.rain ? 0 : s.level.speed)) * dt;
     c.y += c.vy * dt;
     c.y = Math.max(10, Math.min(s.floorY - 4, c.y));
     const dx = s.px - c.x;
     const dy = s.py - c.y;
     const d2 = dx * dx + dy * dy;
-    const pull = s.loadout.helper === "lantern" ? 90 : 34;
+    const pull = c.rain ? 2000 : s.loadout.perk === "magnet" ? 90 : 34;
     if (alive && d2 < pull * pull) {
       const d = Math.sqrt(d2) || 1;
-      c.x += (dx / d) * 130 * dt;
-      c.y += (dy / d) * 130 * dt;
+      const v = c.rain ? 190 : 130;
+      c.x += (dx / d) * v * dt;
+      c.y += (dy / d) * v * dt;
     }
     if (alive && d2 < 13 * 13) {
       if (c.kind === "coin") collectCoin(s);

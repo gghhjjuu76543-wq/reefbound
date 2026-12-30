@@ -2,7 +2,8 @@ import { expect, test } from "bun:test";
 
 import { WHALE_FIRST, whale } from "./scenery";
 import { COINS_PER_POWER, collectCoin, createSim, readHud, DIFFICULTIES, hurt, RULES, step } from "./sim";
-import { BOMBS, HELPERS, WEAPONS } from "./gear";
+import { BOMBS, PERKS, WEAPONS } from "./gear";
+import { LEVELS } from "./levels";
 
 test("each difficulty starts with its own number of hearts", () => {
   expect(createSim(0, "easy", 400, 180).hearts).toBe(5);
@@ -75,7 +76,7 @@ test("both city levels can be finished on every difficulty, Iron Jaw included", 
         }
       }
       expect(s.phase).toBe("won");
-      for (const kind of ["eel", "crab", "medusa", "mantis", "cuttle", "orca", "sword", "lion", "octopus", "drone", "turtle", "seahorse", "shark", "stonepuff"]) expect(seen.has(kind)).toBe(true);
+      for (const kind of ["eel", "crab", "medusa", "mantis", "orca", "lion", "drone", "turtle", "seahorse", "stonepuff", "piranha"]) expect(seen.has(kind)).toBe(true);
       if (id === 7) expect(seen.has("boss")).toBe(true);
     }
   }
@@ -104,11 +105,11 @@ test("the eel charges before it throws a bolt", () => {
   expect(bolt).toBe(true);
 });
 
-test("every weapon, bomb and companion works in the city", () => {
+test("every weapon, bomb and upgrade works in the city", () => {
   for (const w of WEAPONS)
     for (const [b, bomb] of BOMBS.entries()) {
-      const helper = HELPERS[(b + 1) % HELPERS.length].id;
-      const s = createSim(6, "normal", 390, 180, { hero: "blue", weapon: w.id, bomb: bomb.id, helper });
+      const perk = PERKS[(b + 1) % PERKS.length].id;
+      const s = createSim(6, "normal", 390, 180, { hero: "blue", weapon: w.id, bomb: bomb.id, perk });
       let boomed = false;
       for (let i = 0; i < 60 * 30; i++) {
         s.inv = 1;
@@ -124,10 +125,13 @@ test("the octopus inks the water, and spines and stones fly out every way they a
   const s = createSim(6, "normal", 390, 180);
   let inked = false;
   const arts = new Set<string>();
+  const reef = createSim(2, "normal", 390, 180);
   for (let i = 0; i < 60 * 130; i++) {
     s.inv = 1;
     step(s, 1 / 60, { mx: 0, my: 0, fire: false });
-    inked ||= s.inks.length > 0;
+    reef.inv = 1;
+    step(reef, 1 / 60, { mx: 0, my: 0, fire: false });
+    inked ||= reef.inks.length > 0;
     for (const p of s.eshots) if (p.art) arts.add(p.art);
   }
   expect(inked).toBe(true);
@@ -161,7 +165,7 @@ test("both junk levels can be finished on every difficulty, the Junk King includ
   }
 });
 
-test("a bag that catches the fish turns the controls around for two seconds", () => {
+test("a bag that catches the fish turns the controls around for a second and a half", () => {
   const s = createSim(8, "normal", 390, 180);
   const move = (my: number, seconds: number) => {
     for (let i = 0; i < seconds * 60; i++) {
@@ -171,7 +175,7 @@ test("a bag that catches the fish turns the controls around for two seconds", ()
   };
   s.bags.push({ x: s.px + 4, y: s.py, kind: 0, phase: 0 });
   move(0, 0.05);
-  expect(s.dizzy).toBeGreaterThan(1.9);
+  expect(s.dizzy).toBeGreaterThan(1.4);
   const y = s.py;
   move(1, 0.5);
   expect(s.py).toBeLessThan(y);
@@ -232,4 +236,65 @@ test("a bomb bursts in open water, and splashes when it reaches the sand", () =>
     for (let i = 0; i < 90 && !s.booms.length; i++) step(s, 1 / 60, { mx: 0, my: 0, fire: false });
     expect(s.booms[0].air).toBe(air);
   }
+});
+
+test("a double tap dashes the fish forward, unharmed, and then has to recover", () => {
+  const s = createSim(0, "normal", 390, 180);
+  const from = s.px;
+  const input = { mx: 0, my: 0, fire: false, dash: true };
+  step(s, 1 / 60, input);
+  expect(input.dash).toBe(false);
+  expect(hurt(s)).toBe(false);
+  for (let i = 0; i < 20; i++) step(s, 1 / 60, input);
+  expect(s.px - from).toBeGreaterThan(55);
+  const at = s.px;
+  step(s, 1 / 60, { ...input, dash: true });
+  expect(s.px - at).toBeLessThan(2);
+});
+
+test("the chest pays only while open, and rains coins for four seconds", () => {
+  const s = createSim(0, "normal", 390, 180);
+  const stay = () => {
+    s.inv = 1;
+    s.enemies.length = 0;
+    s.px = 90;
+    s.py = s.floorY - 10;
+  };
+  s.chest = { x: 90, t: 0, empty: false };
+  stay();
+  step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  expect(s.rain).toBe(0);
+  s.chest.t = 1.3;
+  s.chest.x = 90;
+  stay();
+  step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  expect(s.rain).toBeGreaterThan(3.5);
+  const before = s.coins;
+  for (let i = 0; i < 60 * 6; i++) {
+    stay();
+    s.pickups = s.pickups.filter((p) => p.rain);
+    step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  }
+  expect(s.coins - before).toBeGreaterThan(30);
+  expect(s.rain).toBeLessThanOrEqual(0);
+});
+
+test("both friends hide in a level and join the fish when found", () => {
+  const s = createSim(0, "normal", 390, 180);
+  for (let i = 0; i < 60 * 90; i++) {
+    s.inv = 1;
+    if (s.hidden) {
+      s.px = Math.max(16, Math.min(s.viewW - 18, s.hidden.x));
+      s.py = s.hidden.y;
+    }
+    step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  }
+  expect(Object.keys(s.friends).sort()).toEqual(["tetra", "wrasse"]);
+});
+
+test("the city keeps green fish in place of the hunters that moved", () => {
+  const kinds = (id: number) => new Set(LEVELS[id].events.map((e) => e.kind));
+  for (const id of [6, 7]) for (const gone of ["shark", "octopus", "sword", "cuttle"] as const) expect(kinds(id).has(gone)).toBe(false);
+  for (const id of [2, 3]) expect(kinds(id).has("shark") && kinds(id).has("octopus")).toBe(true);
+  for (const id of [4, 5]) expect(kinds(id).has("sword") && kinds(id).has("cuttle")).toBe(true);
 });

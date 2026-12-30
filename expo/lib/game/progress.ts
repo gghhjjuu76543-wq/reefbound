@@ -18,10 +18,15 @@ export type Progress = {
   /** Volumes from 0 to 1. */
   music: number;
   sfx: number;
+  /** Which on-screen controls are drawn: 0 all, 1 no stick, 2 no stick and no fire button. They still work unseen. */
+  controls: Controls;
 };
 
+export type Controls = 0 | 1 | 2;
+export const CONTROL_LABELS = ["CONTROLS: SHOWN", "STICK HIDDEN", "STICK + FIRE HIDDEN"] as const;
+
 const KEY = "reefbound.progress.v1";
-const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5 };
+const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5, controls: 0 };
 
 export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;
 
@@ -32,7 +37,8 @@ export async function loadProgress(): Promise<Progress> {
     const p = { ...START, ...(JSON.parse(raw) as Partial<Progress>) };
     // Every level is open.
     p.unlocked = LEVELS.length;
-    p.loadout = { ...DEFAULT_LOADOUT, ...p.loadout };
+    // The weapon shelf is gone: every fish throws pearls.
+    p.loadout = { ...DEFAULT_LOADOUT, ...p.loadout, weapon: "pearl" };
     return p;
   } catch {
     return START;

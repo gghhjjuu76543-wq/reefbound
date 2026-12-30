@@ -13,7 +13,7 @@ import { SHOP_ART } from "@/components/game/shopArt";
 import { setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
 import type { Loadout } from "@/lib/game/gear";
 import { getLevel, isEndless, LEVELS } from "@/lib/game/levels";
-import { bestKey, loadProgress, recordWin } from "@/lib/game/progress";
+import { bestKey, CONTROL_LABELS, loadProgress, recordWin, saveProgress, type Controls } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
 import { attachWebInput } from "@/lib/game/webInput";
 import { impact, success, tick } from "@/lib/haptics";
@@ -21,6 +21,9 @@ import { impact, success, tick } from "@/lib/haptics";
 const STICK = 54;
 const FIRE = 44;
 const BOMB = 28;
+/** Two taps this close in time and place are a dash. */
+const DOUBLE_MS = 300;
+const DOUBLE_PX = 70;
 
 export default function PlayScreen() {
   const params = useLocalSearchParams<{ level?: string; difficulty?: string }>();
@@ -56,16 +59,19 @@ export default function PlayScreen() {
   const bombHome = landscape ? { x: fireHome.x - 80, y: fireHome.y - 46 } : { x: fireHome.x - FIRE - BOMB - 12, y: fireHome.y + 30 };
   const [loadout, setLoadout] = useState<Loadout | null>(null);
   const [music, setMusic] = useState(0);
+  const [controls, setControls] = useState<Controls>(0);
   useEffect(() => {
     loadProgress().then((p) => {
       setLoadout(p.loadout);
       setMusic(p.music);
       setSfxVolume(p.sfx);
+      setControls(p.controls);
     });
   }, []);
 
   const input = useRef<Input>({ mx: 0, my: 0, fire: false });
   const touch = useRef({ stick: -1, ox: 0, oy: 0, sx: 0, sy: 0, fires: new Set<number>(), bombs: new Set<number>(), kx: 0, ky: 0, kf: false, kb: false });
+  const lastTap = useRef({ at: 0, x: 0, y: 0 });
   const origin = useRef({ x: 0, y: 0 });
   const baseX = useSharedValue(stickHome.x);
   const baseY = useSharedValue(stickHome.y);
@@ -96,6 +102,15 @@ export default function PlayScreen() {
     (id: number, x: number, y: number) => {
       const t = touch.current;
       const h = homes.current;
+      const onBomb = Math.hypot(x - h.bombHome.x, y - h.bombHome.y) < BOMB + 10;
+      const now = Date.now();
+      const tap = lastTap.current;
+      if (!onBomb) {
+        if (now - tap.at < DOUBLE_MS && Math.hypot(x - tap.x, y - tap.y) < DOUBLE_PX) {
+          input.current.dash = true;
+          tap.at = 0;
+        } else lastTap.current = { at: now, x, y };
+      }
       if (x < h.W / 2) {
         if (t.stick !== -1) return;
         t.stick = id;
@@ -106,7 +121,7 @@ export default function PlayScreen() {
         baseY.value = t.oy;
         drag(id, x, y);
       } else {
-        if (Math.hypot(x - h.bombHome.x, y - h.bombHome.y) < BOMB + 10) t.bombs.add(id);
+        if (onBomb) t.bombs.add(id);
         else t.fires.add(id);
         merge();
       }
@@ -292,7 +307,7 @@ export default function PlayScreen() {
         onTouchCancel={onTouch("up")}
         style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }}
       >
-        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: (STICK + 14) * 2, height: (STICK + 14) * 2 }, baseStyle]}>
+        <Animated.View pointerEvents="none" style={[{ position: "absolute", left: 0, top: 0, width: (STICK + 14) * 2, height: (STICK + 14) * 2, display: controls === 0 ? "flex" : "none" }, baseStyle]}>
           <View className="flex-1 items-center justify-center rounded-full border-2 border-foreground/50 bg-secondary/50">
             <Animated.View style={[{ width: 56, height: 56 }, knobStyle]}>
               <View className="flex-1 rounded-full border-2 border-foreground bg-sky-400 dark:bg-sky-400">
@@ -303,7 +318,7 @@ export default function PlayScreen() {
         </Animated.View>
         <Animated.View
           pointerEvents="none"
-          style={[{ position: "absolute", left: fireHome.x - FIRE - 6, top: fireHome.y - FIRE - 6, width: (FIRE + 6) * 2, height: (FIRE + 6) * 2 }, fireStyle]}
+          style={[{ position: "absolute", left: fireHome.x - FIRE - 6, top: fireHome.y - FIRE - 6, width: (FIRE + 6) * 2, height: (FIRE + 6) * 2, display: controls === 2 ? "none" : "flex" }, fireStyle]}
         >
           <View className="flex-1 items-center justify-center rounded-full border-2 border-gold/80">
             <View style={{ width: FIRE * 2, height: FIRE * 2 }} className="items-center justify-center rounded-full border-2 border-ink bg-primary">
@@ -321,7 +336,7 @@ export default function PlayScreen() {
             {loadout ? <Image source={SHOP_ART[`bomb_${loadout.bomb}`]} style={{ width: 34, height: 34 }} contentFit="contain" /> : undefined}
           </View>
         </View>
-        {!landscape ? (
+        {!landscape && controls === 0 ? (
           <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: panelMid + STICK + 30 }} className="flex-row justify-between px-margin">
             <PixelText size={8} className="text-muted-foreground">
               DRAG TO SWIM
@@ -422,6 +437,15 @@ export default function PlayScreen() {
             </PixelText>
             <PixelButton label="RESUME" onPress={() => setPaused(false)} />
             <PixelButton label="RESTART" tone="quiet" onPress={restart} />
+            <PixelButton
+              label={CONTROL_LABELS[controls]}
+              tone="quiet"
+              onPress={() => {
+                const next = ((controls + 1) % 3) as Controls;
+                setControls(next);
+                loadProgress().then((p) => saveProgress({ ...p, controls: next }));
+              }}
+            />
             <PixelButton label="LEVELS" tone="quiet" onPress={leave} />
           </View>
         </View>

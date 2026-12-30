@@ -23,34 +23,21 @@ export function whale(t: number, viewW: number): Piece | null {
   return { name: `whale${k}` as Piece["name"], x, y: 52 + Math.sin(t * 0.6) * 6 };
 }
 
-/** Repeats a layout across the view as it scrolls past. `y` is where the foot of each piece stands. */
-function repeat(layout: [Piece["name"], number][], period: number, offset: number, viewW: number, y: number): Piece[] {
-  const out: Piece[] = [];
-  for (let start = -(offset % period) - period; start < viewW + period; start += period) {
-    for (const [name, at] of layout) {
-      const x = start + at;
-      const half = CITY[name][2] / 4;
-      if (x + half > 0 && x - half < viewW) out.push({ name, x, y });
-    }
-  }
+/** The painted backdrops of the last two worlds: 16 by 9, drifting very slowly, every other copy mirrored. */
+export const BACKDROP = { speed: 0.04, ratio: 16 / 9 } as const;
+
+export function backdrops(scroll: number, viewW: number, w: number): { x: number; flip: boolean }[] {
+  const shift = scroll * BACKDROP.speed;
+  const out: { x: number; flip: boolean }[] = [];
+  for (let i = Math.floor(shift / w); i * w - shift < viewW; i++) out.push({ x: i * w - shift, flip: i % 2 !== 0 });
   return out;
 }
 
-/**
- * The city's depth: the farther a layer, the slower it passes and the closer its colour is to the water.
- * `lift` is how far above the bottom of the screen its foot stands.
- */
-export const LAYERS = [
-  { name: "far", w: 696, h: 118, gap: 0, speed: 0.1, lift: 26 },
-  { name: "mid", w: 448, h: 84, gap: 30, speed: 0.28, lift: 28 },
-  { name: "near", w: 284, h: 88, gap: 250, speed: 0.6, lift: 24 },
-] as const;
+/** How far the light of those two worlds has faded: out and back every five seconds, 0 to 1. */
+export const dimming = (t: number) => 0.5 - 0.5 * Math.cos((t / 5) * Math.PI * 2);
 
-/** The junk world's two layers in front of its foggy skyline. */
-export const JUNK_LAYERS = [
-  { name: "mid", w: 800, h: 123, gap: 0, speed: 0.16, lift: 8 },
-  { name: "near", w: 300, h: 94, gap: 90, speed: 0.42, lift: 20 },
-] as const;
+/** The junk world's near heaps, passing low in front of its backdrop. */
+export const HEAPS = { w: 300, h: 94, gap: 210, speed: 0.5, lift: -36 } as const;
 
 /** The water's surface at the top of the junk world, and the height of each rippling strip of it. */
 export const SURFACE = { w: 800, h: 46, strip: 2, speed: 0.12 } as const;
@@ -75,18 +62,20 @@ export function beams(t: number, scroll: number, viewW: number): { x: number; al
 
 /** Bags adrift behind the heaps at three distances: the farther, the smaller, fainter and slower. Scenery only. */
 export const BAG_DEPTHS = [
-  { scale: 0.35, alpha: 0.4, speed: 7, scroll: 0.1, count: 7 },
-  { scale: 0.55, alpha: 0.55, speed: 12, scroll: 0.24, count: 5 },
-  { scale: 0.8, alpha: 0.7, speed: 19, scroll: 0.36, count: 3 },
+  { scale: 0.35, alpha: 0.4, speed: 7, scroll: 0.1, count: 13 },
+  { scale: 0.55, alpha: 0.55, speed: 12, scroll: 0.24, count: 9 },
+  { scale: 0.8, alpha: 0.7, speed: 19, scroll: 0.36, count: 5 },
 ] as const;
 
 export function driftingBags(t: number, scroll: number, viewW: number, depth: number): { kind: number; x: number; y: number; phase: number }[] {
   const d = BAG_DEPTHS[depth];
   const span = viewW + 80;
   return Array.from({ length: d.count }, (_, i) => {
-    const run = (i * span) / d.count + ((i * 37 + depth * 53) % 41) + t * d.speed * (1 + (i % 3) * 0.15) + scroll * d.scroll;
-    const x = viewW + 40 - (run % span);
-    const y = 50 + ((i * 47 + depth * 29) % 76) + Math.sin(t * (0.7 + depth * 0.15) + i * 1.7) * (4 + depth * 3);
+    // Every third one is snagged: it only stirs where it is.
+    const snagged = i % 3 === 1;
+    const run = (i * span) / d.count + ((i * 37 + depth * 53) % 41) + (snagged ? 0 : t * d.speed * (1 + (i % 3) * 0.15) + scroll * d.scroll);
+    const x = viewW + 40 - (run % span) + (snagged ? Math.sin(t * 0.9 + i) * 3 : 0);
+    const y = 34 + ((i * 47 + depth * 29) % 96) + Math.sin(t * (0.7 + depth * 0.15) + i * 1.7) * (4 + depth * 3);
     return { kind: (i + depth) % 3, x, y, phase: i };
   });
 }
@@ -98,19 +87,6 @@ export function tiles(scroll: number, viewW: number, layer: { w: number; gap: nu
   for (let x = -((scroll * layer.speed) % period); x < viewW; x += period) if (x + layer.w > 0) out.push(Math.round(x));
   return out;
 }
-
-/** Wrecked submarines lying on the sand, moving with the seabed. */
-export const wrecks = (scroll: number, viewW: number, viewH: number) =>
-  repeat(
-    [
-      ["sub0", 300],
-      ["sub1", 1180],
-    ],
-    1760,
-    scroll,
-    viewW,
-    viewH - 12,
-  );
 
 type School = { kind: "blue" | "gold" | "shark"; count: number; y: number; speed: number; period: number; offset: number; right: boolean; far: boolean };
 

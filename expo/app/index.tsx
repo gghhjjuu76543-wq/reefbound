@@ -11,7 +11,7 @@ import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
 import { MENU_TRACK, setSfxVolume, useMusic } from "@/lib/game/audio";
 import { ENDLESS, getLevel, isEndless, LEVELS, WORLD_NAMES } from "@/lib/game/levels";
-import { bestKey, useProgress } from "@/lib/game/progress";
+import { bestKey, useProgress, CONTROL_LABELS, type Controls } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES } from "@/lib/game/sim";
 import { tick } from "@/lib/haptics";
 import { useReduceMotion } from "@/lib/motion";
@@ -180,6 +180,7 @@ export default function DiveScreen() {
         <PixelButton label={`MUSIC ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />
         <PixelButton label={`SOUND ${progress.sfx * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ sfx: louder(progress.sfx) })} />
       </View>
+      <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={8} onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
     </View>
   );
 

@@ -23,18 +23,26 @@ export const BOMBS = [
   { id: "coral", name: "Coral Bomb", about: "Clears enemy shots", radius: 62, damage: 5 },
 ] as const;
 
-export const HELPERS = [
-  { id: "none", name: "Alone", about: "No companion" },
-  { id: "tetra", name: "Neon Tetra", about: "Shoots beside you" },
-  { id: "wrasse", name: "Cleaner Wrasse", about: "Heals a heart in time" },
-  { id: "lantern", name: "Lanternfish", about: "Draws coins to you" },
-  { id: "remora", name: "Remora", about: "Takes a hit for you" },
+/** Upgrades: one is worn at a time. */
+export const PERKS = [
+  { id: "none", name: "Plain", about: "No upgrade" },
+  { id: "armor", name: "Shell Armor", about: "One more heart" },
+  { id: "magnet", name: "Coin Magnet", about: "Draws coins from afar" },
+  { id: "turbo", name: "Turbo Fins", about: "Dash twice as often" },
+  { id: "fuse", name: "Quick Fuse", about: "Bombs twice as often" },
+  { id: "luck", name: "Lucky Chest", about: "Longer coin rain" },
 ] as const;
+
+/** The two friends who are found hiding during a dive. */
+export type FriendId = "tetra" | "wrasse";
 
 export type HeroId = (typeof HEROES)[number]["id"];
 export type WeaponId = (typeof WEAPONS)[number]["id"];
 export type BombId = (typeof BOMBS)[number]["id"];
-export type HelperId = (typeof HELPERS)[number]["id"];
-export type Loadout = { hero: HeroId; weapon: WeaponId; bomb: BombId; helper: HelperId };
-export const DEFAULT_LOADOUT: Loadout = { hero: "clown", weapon: "pearl", bomb: "water", helper: "none" };
+export type PerkId = (typeof PERKS)[number]["id"];
+export type Loadout = { hero: HeroId; weapon: WeaponId; bomb: BombId; perk: PerkId };
+export const DEFAULT_LOADOUT: Loadout = { hero: "clown", weapon: "pearl", bomb: "water", perk: "none" };
 export const BOMB_COOLDOWN = 4;
+export const DASH_SECONDS = 0.22;
+export const DASH_SPEED = 330;
+export const DASH_COOLDOWN = 1.2;

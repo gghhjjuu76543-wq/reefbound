@@ -2,7 +2,7 @@
 export const ART = {
   /** The sprite atlas at double resolution. */
   atlas2: require("../../assets/game/atlas2.png"),
-  bg: [require("../../assets/game/bg0.png"), require("../../assets/game/bg1.png"), require("../../assets/game/bg2.png"), require("../../assets/game/bg3.png"), require("../../assets/game/bg4.png")],
+  bg: [require("../../assets/game/bg0.png"), require("../../assets/game/bg1.png"), require("../../assets/game/bg2.png"), require("../../assets/game/back3.png"), require("../../assets/game/back4.png")],
   floor: [
     require("../../assets/game/floor0.png"),
     require("../../assets/game/floor1.png"),
@@ -23,16 +23,15 @@ export const ART = {
   gear: require("../../assets/game/gear.png"),
   junk: require("../../assets/game/junk.png"),
   junkLayers: {
-    mid: require("../../assets/game/junk_mid.png"),
     near: require("../../assets/game/junk_near.png"),
     surface: require("../../assets/game/surface4.png"),
     beam: require("../../assets/game/beam4.png"),
   },
-  layers: {
-    far: require("../../assets/game/city_far.png"),
-    mid: require("../../assets/game/city_mid.png"),
-    near: require("../../assets/game/city_near.png"),
-  },
+  /** Where the light of the last two worlds goes out as it fades. */
+  light: [require("../../assets/game/light3.png"), require("../../assets/game/light4.png")],
+  jaw: require("../../assets/game/jaw.png"),
+  king: require("../../assets/game/king.png"),
+  chest: require("../../assets/game/chest.png"),
   fish: require("../../assets/game/fish.png"),
   coin: require("../../assets/game/coin.png"),
   heart: require("../../assets/game/heart.png"),
