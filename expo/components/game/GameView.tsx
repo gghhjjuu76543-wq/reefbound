@@ -26,7 +26,7 @@ import { getLevel, isEndless } from "@/lib/game/levels";
 import { BACKDROP, backdrops, BAG_DEPTHS, BEAM, beams, dimming, driftingBags, fish, HEAPS, ripple, SKYLINE, SURFACE, tiles, whale, type Piece } from "@/lib/game/scenery";
 import { FINE } from "@/lib/game/fine";
 import { CHEST, HERO, JAW, KING } from "@/lib/game/scenes";
-import { chestOpen, createSim, INK_SECONDS, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
+import { chestOpen, createSim, INK_SECONDS, WHALE, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
 
 import { ART } from "./art";
 
@@ -211,7 +211,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     const lit = e.flash > 0 || (e.kind === "boss" && e.mode === 2 && (s.t * 14) % 2 < 1);
     if (e.kind === "boss" && s.level.world === 3) {
       // The old whale, swaying as it swims.
-      const w = RECTS[SPR.boss3 * 4 + 2];
+      const w = RECTS[SPR.boss3 * 4 + 2] * WHALE;
       const h = (w * JAW.h) / JAW.w;
       c.save();
       c.translate(e.x, e.y + Math.sin(e.t * 1.6) * 2);
@@ -351,7 +351,13 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
   // The Abyss is dark: only the water around the fish is lit.
   if (world === 2) {
     const side = 2 * (s.viewW + 40);
-    smooth(c, t, painted.gloom, 0, 0, painted.gloom.width(), painted.gloom.height(), s.px - side / 2, s.py - side / 2, side, side);
+    // The light reaches less far above the fish than below it: the top half is pressed closer.
+    const gw = painted.gloom.width();
+    const half = painted.gloom.height() / 2;
+    const py = Math.round(s.py);
+    const above = (side / 2) * 0.7;
+    smooth(c, t, painted.gloom, 0, 0, gw, half, s.px - side / 2, py - above, side, above);
+    smooth(c, t, painted.gloom, 0, half, gw, half, s.px - side / 2, py, side, side / 2);
   }
 
   // The octopus's ink hides what is under it, though not completely.

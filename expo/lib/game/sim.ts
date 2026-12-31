@@ -74,6 +74,8 @@ const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: 
   crab: { spr: SPR.crab, alt: SPR.crab_b, flash: SPR.crab_f, hp: 7, score: 150 },
   medusa: { spr: SPR.medusa, alt: SPR.medusa_b, flash: SPR.medusa_f, hp: 4, score: 110 },
 };
+/** The old whale of the Drowned City is drawn, and hit, larger than its sheet. */
+export const WHALE = 1.2;
 const BOSS = [
   { spr: SPR.boss0, flash: SPR.boss0_f, hp: 70 },
   { spr: SPR.boss1, flash: SPR.boss1_f, hp: 95 },
@@ -366,6 +368,10 @@ function spawnBoss(s: Sim) {
     frame: 0,
     stun: 0,
   };
+  if (s.level.world === 3) {
+    e.hw *= WHALE;
+    e.hh *= WHALE;
+  }
   if (s.level.world === 4) {
     e.hw = JUNK.king.hw;
     e.hh = JUNK.king.hh;

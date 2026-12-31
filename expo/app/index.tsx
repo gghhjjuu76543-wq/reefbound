@@ -41,7 +41,8 @@ export default function DiveScreen() {
   );
   useMusic(MENU_TRACK, focused, progress.music);
   useEffect(() => setSfxVolume(progress.sfx), [progress.sfx]);
-  const louder = (v: number) => (v >= 1 ? 0 : v + 0.5);
+  // Off, then four degrees of loudness.
+  const louder = (v: number) => (v >= 1 ? 0 : Math.min(1, (Math.floor(v * 4) + 1) / 4));
 
   // The fish idles in the current while you choose.
   const reduce = useReduceMotion();
@@ -205,6 +206,13 @@ export default function DiveScreen() {
             {diveButton}
           </ScrollView>
           <ScrollView className="flex-1" contentContainerStyle={{ gap: 20, flexGrow: 1, justifyContent: "center", paddingRight: 0 }} showsVerticalScrollIndicator={false}>
+            {H < 420 ? (
+              <View className="items-center">
+                <Animated.View style={fishStyle}>
+                  <Image source={ART.fish} style={{ width: 70, height: 56 }} contentFit="contain" accessibilityLabel="Your clownfish" />
+                </Animated.View>
+              </View>
+            ) : undefined}
             {levels}
             <View className="pr-margin">{difficulties}</View>
           </ScrollView>
