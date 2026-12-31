@@ -2,7 +2,7 @@
   "expo": {
     "name": "Reefbound",
     "slug": "pb0d5e4aa3ed34b2da20405f5167909a7",
-    "version": "1.7.1",
+    "version": "1.7.2",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -33,7 +33,7 @@
     ],
     "android": {
       "package": "app.pb0d5e4aa3ed34b2da20405f5167909a7",
-      "versionCode": 9,
+      "versionCode": 10,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]

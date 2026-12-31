@@ -262,11 +262,11 @@ export const LEVELS: Level[] = [
     id: 7,
     world: 3,
     code: "4-2",
-    name: "Iron Jaw's Tower",
+    name: "Leviathan's Tower",
     worldName: WORLD_NAMES[3],
     speed: 52,
     boss: true,
-    bossName: "Iron Jaw",
+    bossName: "Leviathan",
     ...script((s) => {
       s.coins("arc", 0.5, 7);
       s.wave("eel", [0.25, 0.7], 1.2);

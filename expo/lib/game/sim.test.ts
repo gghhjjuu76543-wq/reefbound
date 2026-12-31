@@ -59,7 +59,7 @@ test("a boss level brings its boss after the warning", () => {
   expect(s.phase).toBe("boss");
 });
 
-test("both city levels can be finished on every difficulty, Iron Jaw included", () => {
+test("both city levels can be finished on every difficulty, Leviathan included", () => {
   for (const difficulty of DIFFICULTIES) {
     for (const id of [6, 7]) {
       const s = createSim(id, difficulty, 390, 180);
