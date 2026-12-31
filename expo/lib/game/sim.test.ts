@@ -298,3 +298,27 @@ test("the city keeps green fish in place of the hunters that moved", () => {
   for (const id of [2, 3]) expect(kinds(id).has("shark") && kinds(id).has("octopus")).toBe(true);
   for (const id of [4, 5]) expect(kinds(id).has("sword") && kinds(id).has("cuttle")).toBe(true);
 });
+
+test("every creature of the first three worlds shoots, and the clam gives back a heart", () => {
+  const kinds = ["scorpion", "shrimp", "boxjelly", "lionjelly", "trigger", "lobster", "cone", "coralfish", "crownjelly", "lantern", "viper", "dragon", "squid", "scorpcrab"] as const;
+  for (const kind of kinds) {
+    const at = LEVELS.find((l) => l.events.some((e) => e.kind === kind))!;
+    expect(at).toBeDefined();
+    const s = createSim(at.id, "normal", 400, 180);
+    s.level = { ...at, events: [{ t: 0, kind, y: 0.5 }], end: 999 };
+    let shot = false;
+    for (let i = 0; i < 60 * 20 && !shot; i++) {
+      s.inv = 1;
+      step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+      shot = s.eshots.length > 0;
+    }
+    expect(shot).toBe(true);
+  }
+  const s = createSim(0, "normal", 400, 180);
+  s.hearts = 2;
+  s.clam = { x: s.px, t: 4.2, empty: false };
+  s.py = s.floorY - 10;
+  step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  expect(s.hearts).toBe(3);
+  expect(s.clam?.empty).toBe(true);
+});

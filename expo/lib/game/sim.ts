@@ -2,6 +2,7 @@
 import { RECTS, SPR } from "./atlas";
 import { FOES, SPINES, STONES, type FoeName } from "./foes";
 import { JUNK, type JunkName } from "./junk";
+import { REEF } from "./reef";
 import { BOMB_COOLDOWN, BOMBS, DASH_COOLDOWN, DASH_SECONDS, DASH_SPEED, DEFAULT_LOADOUT, WEAPONS, type BombId, type FriendId, type Loadout, type WeaponId } from "./gear";
 import { getLevel, isEndless, LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
 
@@ -38,13 +39,17 @@ export function crabY(s: { floorY: number; scroll: number; level?: { world: numb
   const [bx, by] = SAND[i];
   return s.floorY - 28 + ay + ((by - ay) * (u - ax)) / (bx - ax);
 }
+/** Those of the first three worlds that walk the seabed. */
+export const WALKERS = new Set<string>(["lobster", "cone", "scorpcrab"]);
+/** Where a walker's centre sits so that its foot rests on the sand. */
+const walkY = (s: Sim, kind: string, x: number) => crabY(s, x) + 10 - REEF[kind].dh / 2;
 const foe = (kind: Kind) => (kind in FOES ? FOES[kind as FoeName] : kind in JUNK ? JUNK[kind as JunkName] : undefined);
 /** The line the junk world's walkers stand on. */
 const junkGround = (s: Sim) => s.floorY + 12;
 /** Where a ground creature's centre sits so that its foot rests on the sand. */
 const standY = (s: Sim, x: number) => crabY(s, x) + 10 - FOES.mantis.foot;
 /** The height the pearls and the fish meet: low walkers stay reachable. */
-const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" || e.kind === "mantis" || e.kind === "hermit" ? Math.min(e.y, s.floorY - 4) : e.y);
+const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" || e.kind === "mantis" || e.kind === "hermit" || WALKERS.has(e.kind) ? Math.min(e.y, s.floorY - 4) : e.y);
 const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number }> = {
   // Creatures with spr -1 are drawn from foes.png.
   archer: { spr: -1, flash: -1, hp: 5, score: 170 },
@@ -55,6 +60,21 @@ const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: 
   stonefish: { spr: -1, flash: -1, hp: 10, score: 240 },
   hermit: { spr: -1, flash: -1, hp: 9, score: 220 },
   mantis: { spr: -1, flash: -1, hp: 8, score: 220 },
+  // Drawn from reef.png.
+  scorpion: { spr: -1, flash: -1, hp: 7, score: 180 },
+  shrimp: { spr: -1, flash: -1, hp: 5, score: 150 },
+  boxjelly: { spr: -1, flash: -1, hp: 5, score: 160 },
+  lionjelly: { spr: -1, flash: -1, hp: 8, score: 200 },
+  trigger: { spr: -1, flash: -1, hp: 8, score: 200 },
+  lobster: { spr: -1, flash: -1, hp: 9, score: 210 },
+  cone: { spr: -1, flash: -1, hp: 10, score: 220 },
+  coralfish: { spr: -1, flash: -1, hp: 7, score: 180 },
+  crownjelly: { spr: -1, flash: -1, hp: 8, score: 220 },
+  lantern: { spr: -1, flash: -1, hp: 10, score: 240 },
+  viper: { spr: -1, flash: -1, hp: 8, score: 230 },
+  dragon: { spr: -1, flash: -1, hp: 10, score: 250 },
+  squid: { spr: -1, flash: -1, hp: 7, score: 210 },
+  scorpcrab: { spr: -1, flash: -1, hp: 12, score: 260 },
   cuttle: { spr: -1, flash: -1, hp: 6, score: 190 },
   turtle: { spr: -1, flash: -1, hp: 16, score: 320 },
   seahorse: { spr: -1, flash: -1, hp: 5, score: 170 },
@@ -73,6 +93,23 @@ const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: 
   eel: { spr: -1, flash: -1, hp: 5, score: 160 },
   crab: { spr: SPR.crab, alt: SPR.crab_b, flash: SPR.crab_f, hp: 7, score: 150 },
   medusa: { spr: SPR.medusa, alt: SPR.medusa_b, flash: SPR.medusa_f, hp: 4, score: 110 },
+};
+/** How each creature of reef.png swims and shoots. A shot without art is the plain one. */
+const GUNS: Record<string, { speed: number; sway: number; rest: number; v: number; spread: number[]; art?: NonNullable<Shot["art"]>; pulse?: boolean }> = {
+  scorpion: { speed: 22, sway: 12, rest: 2.4, v: 80, spread: [0] },
+  shrimp: { speed: 34, sway: 20, rest: 2.6, v: 74, spread: [-0.18, 0.18] },
+  boxjelly: { speed: 0, sway: 26, rest: 2.8, v: 62, spread: [0], art: "goldorb", pulse: true },
+  lionjelly: { speed: 0, sway: 28, rest: 2.6, v: 66, spread: [0], art: "lionorb", pulse: true },
+  trigger: { speed: 38, sway: 18, rest: 2.2, v: 92, spread: [0] },
+  lobster: { speed: 0, sway: 0, rest: 2.4, v: 72, spread: [0] },
+  cone: { speed: 0, sway: 0, rest: 2.6, v: 125, spread: [0], art: "harpoon" },
+  coralfish: { speed: 28, sway: 22, rest: 2.3, v: 84, spread: [-0.16, 0.16], art: "chunk" },
+  crownjelly: { speed: 0, sway: 26, rest: 2.5, v: 68, spread: [0], art: "crownorb", pulse: true },
+  lantern: { speed: 20, sway: 14, rest: 2.4, v: 70, spread: [0], art: "lamp" },
+  viper: { speed: 46, sway: 16, rest: 2.2, v: 140, spread: [0], art: "blade" },
+  dragon: { speed: 26, sway: 18, rest: 2.5, v: 120, spread: [0], art: "redbolt" },
+  squid: { speed: 30, sway: 30, rest: 1.9, v: 90, spread: [0], art: "blueorb" },
+  scorpcrab: { speed: 0, sway: 0, rest: 2.2, v: 76, spread: [0] },
 };
 /** The old whale of the Drowned City is drawn, and hit, larger than its sheet. */
 export const WHALE = 1.2;
@@ -120,7 +157,7 @@ export type Shot = {
   vy: number;
   bolt?: boolean;
   /** Enemy shot: which picture it wears, and which of that picture's variants. */
-  art?: "spine" | "pebble" | "bullet" | "glob" | "bigglob" | "urchinball" | "rock" | "scale" | "sting" | "crumb" | "tyre";
+  art?: "goldorb" | "lionorb" | "crownorb" | "lamp" | "blueorb" | "harpoon" | "chunk" | "blade" | "redbolt" | "spine" | "pebble" | "bullet" | "glob" | "bigglob" | "urchinball" | "rock" | "scale" | "sting" | "crumb" | "tyre";
   i?: number;
   /** The fish's shot: its weapon, and whom it has already passed through. */
   weapon?: WeaponId;
@@ -131,6 +168,7 @@ export type Boom = { kind: BombId; x: number; y: number; t: number; air: boolean
 /** A cloud of the octopus's ink, travelling from its mouth to where the fish was. */
 export type Ink = { x0: number; y0: number; x1: number; y1: number; t: number };
 export const INK_SECONDS = 4.5;
+export const BOOM_SECONDS = 0.6;
 /** A drifting plastic bag; one that catches the fish turns its controls around. */
 export type Bag = { x: number; y: number; kind: 0 | 1 | 2; phase: number };
 export const DIZZY_SECONDS = 1.5;
@@ -204,6 +242,8 @@ export type Sim = {
   nextFriend: number;
   chest: Chest | null;
   nextChest: number;
+  clam: Chest | null;
+  nextClam: number;
   /** Seconds of coin rain left. */
   rain: number;
   rainCd: number;
@@ -278,6 +318,8 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     nextFriend: isEndless(levelId) ? 14 : level.end * 0.25,
     chest: null,
     nextChest: isEndless(levelId) ? 26 : level.end * 0.45,
+    clam: null,
+    nextClam: isEndless(levelId) ? 48 : level.end * 0.72,
     rain: 0,
     rainCd: 0,
     dash: 0,
@@ -315,7 +357,7 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
   const def = KINDS[kind];
   const hp = Math.max(1, Math.ceil(def.hp * RULES[s.difficulty].enemyHp));
   // Crabs walk the sand, whatever lane the script names.
-  const ly = kind === "crab" ? crabY(s, x) : kind === "mantis" ? standY(s, x) : kind === "hermit" ? junkGround(s) - JUNK.hermit.foot : laneY(s, y);
+  const ly = kind === "crab" ? crabY(s, x) : kind === "mantis" ? standY(s, x) : kind === "hermit" ? junkGround(s) - JUNK.hermit.foot : WALKERS.has(kind) ? walkY(s, kind, x) : laneY(s, y);
   const e: Enemy = {
     kind,
     spr: def.spr,
@@ -327,8 +369,8 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
     hp,
     maxHp: hp,
     score: def.score,
-    hw: foe(kind)?.hw ?? sw(def.spr) * 0.36,
-    hh: foe(kind)?.hh ?? sh(def.spr) * 0.34,
+    hw: REEF[kind] ? REEF[kind].dw * 0.34 : (foe(kind)?.hw ?? sw(def.spr) * 0.36),
+    hh: REEF[kind] ? REEF[kind].dh * 0.32 : (foe(kind)?.hh ?? sh(def.spr) * 0.34),
     frame: 0,
     stun: 0,
     t: 0,
@@ -533,7 +575,7 @@ function updateGear(s: Sim, dt: number, input: Input, live: boolean) {
       explode(s, b.x, Math.min(b.y, s.floorY));
     }
   }
-  for (let i = s.booms.length - 1; i >= 0; i--) if ((s.booms[i].t += dt) > 0.5) s.booms.splice(i, 1);
+  for (let i = s.booms.length - 1; i >= 0; i--) if ((s.booms[i].t += dt) > BOOM_SECONDS) s.booms.splice(i, 1);
   for (let i = s.inks.length - 1; i >= 0; i--) if ((s.inks[i].t += dt) > INK_SECONDS) s.inks.splice(i, 1);
 
 }
@@ -594,6 +636,23 @@ function updateFinds(s: Sim, dt: number, live: boolean) {
       s.fx.push("power");
       puff(s, c.x, s.floorY - 10, 14, SPR.spark, 80);
     } else if (c.x < -30) s.chest = null;
+  }
+  if (live && !s.clam && s.t >= s.nextClam) {
+    s.clam = { x: s.viewW + 20, t: 1, empty: false };
+    s.nextClam = endlessDive ? s.t + 50 : Infinity;
+  }
+  const m = s.clam;
+  if (m) {
+    m.t += dt;
+    m.x -= s.level.speed * dt;
+    if (live && chestOpen(m) && Math.abs(m.x - s.px) < 18 && s.py > s.floorY - 30) {
+      // The pearl gives back a heart, or points when none is missing.
+      m.empty = true;
+      if (s.hearts < s.maxHearts) s.hearts += 1;
+      else s.score += 300;
+      s.fx.push("heart");
+      puff(s, m.x, s.floorY - 10, 12, SPR.spark, 70);
+    } else if (m.x < -30) s.clam = null;
   }
   if (s.rain > 0 && live) {
     s.rain -= dt;
@@ -1077,6 +1136,44 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
         s.eshots[s.eshots.length - 1].art = "bullet";
       });
       break;
+    }
+    case "scorpion":
+    case "shrimp":
+    case "trigger":
+    case "coralfish":
+    case "lantern":
+    case "viper":
+    case "dragon":
+    case "squid":
+    case "boxjelly":
+    case "lionjelly":
+    case "crownjelly":
+    case "lobster":
+    case "cone":
+    case "scorpcrab": {
+      const g = GUNS[e.kind];
+      if (WALKERS.has(e.kind)) {
+        e.x -= (s.level.speed + 4 + 4 * Math.sin(e.t * 3)) * dt;
+        e.y = walkY(s, e.kind, e.x);
+      } else {
+        // Jellyfish move in pulses, the rest cruise.
+        e.x -= (g.pulse ? 10 + 30 * Math.max(0, Math.sin(e.t * 3)) : g.speed) * spd * dt;
+        e.y = clampY(s, e.baseY + Math.sin(e.t * (g.pulse ? 1.3 : 1.8) + e.seed * 6) * g.sway);
+      }
+      e.cd -= dt * rules.enemyFire;
+      if (e.cd <= 0 && e.x < s.viewW - 16 && e.x > s.px + 30) {
+        e.cd = g.rest;
+        const x = e.x - REEF[e.kind].dw * 0.4;
+        const y = WALKERS.has(e.kind) ? e.y - 4 : e.y;
+        for (const d of g.spread) {
+          aim(s, x, y, g.v, d);
+          if (g.art) s.eshots[s.eshots.length - 1].art = g.art;
+        }
+        e.flash = 0.1;
+      }
+      // The jellyfish's three shapes, out and back.
+      e.frame = g.pulse ? [0, 1, 2, 1][Math.floor(e.t * 5 + e.seed * 4) % 4] : 0;
+      return;
     }
     case "crab": {
       // It scuttles with the seabed and lobs shot up at the fish.

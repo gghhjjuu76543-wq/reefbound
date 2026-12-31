@@ -25,8 +25,9 @@ import { JUNK, type JunkName } from "@/lib/game/junk";
 import { getLevel, isEndless } from "@/lib/game/levels";
 import { BACKDROP, backdrops, BAG_DEPTHS, BEAM, beams, dimming, driftingBags, fish, HEAPS, ripple, SKYLINE, SURFACE, tiles, whale, type Piece } from "@/lib/game/scenery";
 import { FINE } from "@/lib/game/fine";
-import { CHEST, HERO, JAW, KING } from "@/lib/game/scenes";
-import { chestOpen, createSim, INK_SECONDS, WHALE, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
+import { BOOMS, FINDS, REEF } from "@/lib/game/reef";
+import { HERO, JAW, KING } from "@/lib/game/scenes";
+import { chestOpen, createSim, BOOM_SECONDS, INK_SECONDS, WALKERS, WHALE, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
 
 import { ART } from "./art";
 
@@ -45,7 +46,7 @@ type Props = {
 type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint; shade: SkPaint };
 
 type Dump = { sheet: SkImage; near: SkImage; surface: SkImage; beam: SkImage };
-type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage; skyline: SkImage; heroes: SkImage; ruins: SkImage; gloom: SkImage; fine: SkImage };
+type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage; skyline: SkImage; heroes: SkImage; ruins: SkImage; gloom: SkImage; fine: SkImage; reef: SkImage; booms: SkImage };
 
 const BG_W = 640;
 const BG_H = 180;
@@ -241,6 +242,16 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       blit(c, t, foes, sx, sy, w, h, Math.round(e.x - w / HD / 2), Math.round(e.y - h / HD / 2), w / HD, h / HD);
       return;
     }
+    const reef = REEF[e.kind];
+    if (reef) {
+      const [sx, sy, w, h] = reef.frames[e.frame] ?? reef.frames[0];
+      smooth(c, t, painted.reef, sx, sy, w, h, e.x - reef.dw / 2, e.y - reef.dh / 2, reef.dw, reef.dh);
+      if (e.flash > 0) {
+        t.flash.setAlphaf(0.8);
+        smooth(c, t, painted.reef, sx, sy, w, h, e.x - reef.dw / 2, e.y - reef.dh / 2, reef.dw, reef.dh, t.flash);
+      }
+      return;
+    }
     // World five's creatures come from their own finer sheet.
     const hd = FINE[e.kind];
     if (hd) {
@@ -262,10 +273,20 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     const frame = e.alt !== undefined && Math.floor(e.t * 5) % 2 === 1 ? e.alt : e.spr;
     sprite(c, t, atlas, lit ? e.flashSpr : frame, e.x, e.y, 2 - squish, squish);
   };
-  const grounded = (k: string) => k === "crab" || k === "mantis" || k === "hermit" || (k === "boss" && s.level.world === 4);
+  const grounded = (k: string) => k === "crab" || k === "mantis" || k === "hermit" || WALKERS.has(k) || (k === "boss" && s.level.world === 4);
   for (const e of s.enemies) if (!grounded(e.kind)) creature(e);
+  const enemyShots = () => {
   for (const p of s.eshots) {
-    if (p.bolt) flying(c, t, foes, FOES.bolt.frames[Math.floor(s.t * 16) % 4], p.x, p.y, p.vx, p.vy);
+    const own = p.art ? REEF[p.art] : undefined;
+    if (own) {
+      const [sx, sy, w, h] = own.frames[0];
+      c.save();
+      c.translate(p.x, p.y);
+      // Darts, blades and lightning point where they fly (drawn heading left).
+      if (p.art === "harpoon" || p.art === "blade" || p.art === "redbolt") c.rotate((Math.atan2(-p.vy, -p.vx) * 180) / Math.PI + (p.art === "harpoon" ? 28 : p.art === "blade" ? -48 : p.art === "redbolt" ? 45 : 0), 0, 0);
+      smooth(c, t, painted.reef, sx, sy, w, h, -own.dw / 2, -own.dh / 2, own.dw, own.dh);
+      c.restore();
+    } else if (p.bolt) flying(c, t, foes, FOES.bolt.frames[Math.floor(s.t * 16) % 4], p.x, p.y, p.vx, p.vy);
     else if (p.art === "bullet") flying(c, t, foes, FOES.bullet.frames[Math.floor(s.t * 16) % 4], p.x, p.y, p.vx, p.vy);
     else if (p.art === "spine" || p.art === "pebble") {
       // Spines and stones are already drawn pointing their own way.
@@ -280,6 +301,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       else blit(c, t, dump.sheet, r[0], r[1], r[2], r[3], Math.round(p.x - r[2] / HD / 2), Math.round(p.y - r[3] / HD / 2), r[2] / HD, r[3] / HD);
     } else sprite(c, t, atlas, SPR.shot, p.x, p.y);
   }
+  };
+  if (world !== 2) enemyShots();
   const bag = (kind: number, x: number, y: number, phase: number) => {
     const frames = JUNK[`bag${kind}` as JunkName].frames;
     const [sx, sy, w, h] = frames[Math.floor(s.t * 4 + phase) % frames.length];
@@ -311,8 +334,14 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     c.restore();
   }
   if (s.dizzy > 0) bag(s.stuck, s.px + 3, s.py - 3, 0);
-  const grow = (b: Sim["booms"][number]) => 0.5 + Math.min(1, b.t * 5) * (b.kind === "coral" ? 1.3 : 1);
-  for (const b of s.booms) if (b.air) gearPiece(c, t, gear, `burst_${b.kind}`, b.x, b.y, grow(b) * 0.85);
+  const boom = (b: Sim["booms"][number]) => {
+    const set = BOOMS[`${b.kind === "water" ? "powder" : b.kind}_${b.air ? "air" : "ground"}`];
+    if (!set) return;
+    const [sx, sy, w, h] = set.frames[Math.min(set.frames.length - 1, Math.floor((b.t / BOOM_SECONDS) * set.frames.length))];
+    // A burst on the sand stands on it; one in open water is centred where the bomb was.
+    smooth(c, t, painted.booms, sx, sy, w, h, b.x - set.ax, (b.air ? b.y : s.floorY + 8) - set.ay, set.dw, set.dh);
+  };
+  for (const b of s.booms) if (b.air) boom(b);
 
   for (const p of s.parts) {
     if (p.back) continue;
@@ -335,16 +364,17 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     if (fineFloor) smooth(c, t, floor, 0, 0, floor.width(), floor.height(), x, Math.round(s.viewH - FLOOR_H + 8), fw + 0.4, FLOOR_H);
     else blit(c, t, floor, 0, 0, fw * sk, FLOOR_H * sk, Math.floor(x), Math.round(s.viewH - FLOOR_H + 8), fw, FLOOR_H);
   }
-  if (s.chest) {
-    const [sx, sy, w, h] = chestOpen(s.chest) ? CHEST.open : CHEST.shut;
-    blit(c, t, painted.chest, sx, sy, w, h, Math.round(s.chest.x - w * 0.34), Math.round(s.floorY + (world === 4 ? 16 : 7) - h * 0.68), w * 0.68, h * 0.68, s.chest.empty ? t.soft : t.paint);
-  }
-  // A bomb that reached the sand throws its splash up from it.
-  for (const b of s.booms) {
-    if (b.air) continue;
-    const k = grow(b);
-    gearPiece(c, t, gear, `boom_${b.kind}`, b.x, s.floorY + 8 - (GEAR[`boom_${b.kind}`][3] / HD / 2) * k, k);
-  }
+  const find = (f: NonNullable<Sim["chest"]>, art: (typeof FINDS)[keyof typeof FINDS]) => {
+    // Shut for four seconds, then open for two; the lid passes through the two steps between.
+    const p = f.t % 6;
+    const step = f.empty || p < 3.7 ? 0 : p < 3.85 ? 1 : p < 4 ? 2 : p < 5.7 ? 3 : p < 5.85 ? 2 : 1;
+    const [sx, sy, w, h] = art.frames[step];
+    smooth(c, t, painted.chest, sx, sy, w, h, f.x - art.dw / 2, s.floorY + (world === 4 ? 18 : 10) - art.dh, art.dw, art.dh, f.empty ? t.soft : t.paint);
+  };
+  if (s.chest) find(s.chest, FINDS.chest);
+  if (s.clam) find(s.clam, FINDS.clam);
+  // A bomb that reached the sand throws its blast up from it.
+  for (const b of s.booms) if (!b.air) boom(b);
   // Creatures of the sand are drawn over it.
   for (const e of s.enemies) if (grounded(e.kind)) creature(e);
 
@@ -358,6 +388,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     const above = (side / 2) * 0.7;
     smooth(c, t, painted.gloom, 0, 0, gw, half, s.px - side / 2, py - above, side, above);
     smooth(c, t, painted.gloom, 0, half, gw, half, s.px - side / 2, py, side, side / 2);
+    // Their shots glow in the dark.
+    enemyShots();
   }
 
   // The octopus's ink hides what is under it, though not completely.
@@ -393,6 +425,8 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const heroes = useImage(ART.heroes);
   const ruins = useImage(ART.ruins);
   const gloom = useImage(ART.gloom);
+  const reef = useImage(ART.reef);
+  const booms = useImage(ART.booms);
   const fine = useImage(ART.fine);
   const junk = useImage(ART.junk);
   const junkNear = useImage(ART.junkLayers.near);
@@ -441,7 +475,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const lastHud = useRef<Hud | null>(null);
 
   useEffect(() => {
-    if (!atlas || !bg || !floor || !city || !foes || !gear || !light || !jaw || !king || !chest || !skyline || !heroes || !ruins || !gloom || !fine || !junk || !junkNear || !surface || !beam) return;
+    if (!atlas || !bg || !floor || !city || !foes || !gear || !light || !jaw || !king || !chest || !skyline || !heroes || !ruins || !gloom || !fine || !reef || !booms || !junk || !junkNear || !surface || !beam) return;
     const s = sim.current;
     if (!s) return;
     let raf = 0;
@@ -457,7 +491,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
       if (!v.paused) step(s, dt, input.current ?? { mx: 0, my: 0, fire: false });
       const rec = Skia.PictureRecorder();
       const c = rec.beginRecording(Skia.XYWHRect(0, 0, v.width, v.height));
-      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { light, jaw, king, chest, skyline, heroes, ruins, gloom, fine }, { sheet: junk, near: junkNear, surface, beam }, v.scale);
+      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { light, jaw, king, chest, skyline, heroes, ruins, gloom, fine, reef, booms }, { sheet: junk, near: junkNear, surface, beam }, v.scale);
       picture.value = rec.finishRecordingAsPicture();
       // The city's whale calls as it swims into view, and every ten seconds while it is there.
       const seen = s.level.world === 3 && whale(s.t, v.viewW) !== null;
@@ -478,7 +512,7 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     };
     raf = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(raf);
-  }, [atlas, bg, floor, city, foes, gear, light, jaw, king, chest, skyline, heroes, ruins, gloom, fine, junk, junkNear, surface, beam, input, picture, tools]);
+  }, [atlas, bg, floor, city, foes, gear, light, jaw, king, chest, skyline, heroes, ruins, gloom, fine, reef, booms, junk, junkNear, surface, beam, input, picture, tools]);
 
   return (
     <Canvas style={{ width, height }} accessible accessibilityLabel="The fish swimming through the level">

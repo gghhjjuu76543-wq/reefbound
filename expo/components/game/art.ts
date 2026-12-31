@@ -37,6 +37,8 @@ export const ART = {
   ruins: require("../../assets/game/ruins3.png"),
   gloom: require("../../assets/game/gloom.png"),
   fine: require("../../assets/game/junkfine.png"),
+  reef: require("../../assets/game/reef.png"),
+  booms: require("../../assets/game/booms.png"),
   fish: require("../../assets/game/fish.png"),
   coin: require("../../assets/game/coin.png"),
   heart: require("../../assets/game/heart.png"),

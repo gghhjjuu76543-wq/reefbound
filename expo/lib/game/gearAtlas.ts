@@ -1,9 +1,9 @@
 // Sprite rectangles [x, y, w, h] inside assets/game/gear.png.
 export const GEAR = {
   bomb_coral: [1, 237, 28, 22],
-  bomb_ink: [443, 186, 26, 28],
+  bomb_ink: [470, 186, 28, 26],
   bomb_urchin: [415, 186, 27, 28],
-  bomb_water: [470, 186, 28, 26],
+  bomb_water: [443, 186, 26, 28],
   boom_coral: [376, 106, 124, 76],
   boom_ink: [251, 106, 124, 79],
   boom_urchin: [126, 106, 124, 79],
