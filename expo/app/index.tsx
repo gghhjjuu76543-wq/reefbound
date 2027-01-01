@@ -84,9 +84,16 @@ export default function DiveScreen() {
       <Image source={ART.fish} style={{ width: landscape ? 120 : 150, height: landscape ? 96 : 120 }} contentFit="contain" accessibilityLabel="Your clownfish" />
     </Animated.View>
   );
+  // Language, and the advert choice where the law asks for it. Landscape keeps them beside the tabs.
+  const corner = (
+    <>
+      {privacy ? <PixelButton label="AD PRIVACY" tone="quiet" size={7} onPress={privacyOptions} /> : undefined}
+      <PixelButton label={language === "ar" ? "English" : "عربي"} tone="quiet" size={10} onPress={() => setLanguage(language === "ar" ? "en" : "ar")} />
+    </>
+  );
   const levels = (
     <View className="gap-stack">
-      <View className={cn("flex-row gap-stack", landscape ? "" : "px-margin")}>
+      <View className={cn("flex-row items-center gap-stack", landscape ? "pr-inset" : "px-margin")}>
         {[false, true].map((tab) => (
           <Pressable
             key={String(tab)}
@@ -104,6 +111,7 @@ export default function DiveScreen() {
             </PixelText>
           </Pressable>
         ))}
+        {landscape ? corner : undefined}
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: landscape ? 0 : 20, paddingRight: 20 }}>
         {(endless ? WORLD_NAMES.map((_, w) => getLevel(ENDLESS + w)) : LEVELS).map((l) => {
@@ -231,10 +239,11 @@ export default function DiveScreen() {
           </View>
         </ScrollView>
       )}
-      <View style={{ position: "absolute", top: Math.max(insets.top, 8), right: Math.max(insets.right, 12) }} className="flex-row gap-stack">
-        {privacy ? <PixelButton label="AD PRIVACY" tone="quiet" size={7} onPress={privacyOptions} /> : undefined}
-        <PixelButton label={language === "ar" ? "English" : "عربي"} tone="gold" size={8} onPress={() => setLanguage(language === "ar" ? "en" : "ar")} />
-      </View>
+      {landscape ? undefined : (
+        <View style={{ position: "absolute", top: Math.max(insets.top, 8), right: Math.max(insets.right, 12) }} className="flex-row gap-stack">
+          {corner}
+        </View>
+      )}
     </View>
   );
 }
