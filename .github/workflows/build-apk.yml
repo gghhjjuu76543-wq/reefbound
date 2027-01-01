@@ -23,9 +23,33 @@ jobs:
       - run: bun install
       - run: bun test ./lib/game/sim.test.ts
       - run: npx expo prebuild --platform android --no-install
-      - run: cd android && ./gradlew assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
+      - run: cd android && ./gradlew assembleRelease bundleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
       - uses: actions/upload-artifact@v4
         with:
-          name: reefbound-apk
+          name: reef-frenzy-apk
           path: expo/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+      - name: Sign the Play bundle with the upload key
+        env:
+          KEY_B64: ${{ secrets.UPLOAD_KEYSTORE_B64 }}
+          KEY_PASS: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p play
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          if [ -z "$KEY_B64" ] || [ -z "$KEY_PASS" ]; then
+            cp "$AAB" play/reef-frenzy-NOT-FOR-PLAY-debug-signed.aab
+            echo "::warning::Upload key secrets are missing, so this bundle cannot be uploaded to Google Play."
+            exit 0
+          fi
+          printf '%s' "$KEY_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          OUT=play/reef-frenzy-play-signed.aab
+          cp "$AAB" "$OUT"
+          zip -q -d "$OUT" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/MANIFEST.MF' || true
+          jarsigner -sigalg SHA256withRSA -digestalg SHA-256 -keystore "$RUNNER_TEMP/upload.jks" -storepass:env KEY_PASS -keypass:env KEY_PASS "$OUT" upload
+          jarsigner -verify "$OUT"
+          rm "$RUNNER_TEMP/upload.jks"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reef-frenzy-play-aab
+          path: expo/play/*.aab
           if-no-files-found: error

@@ -1,12 +1,12 @@
 {
   "expo": {
-    "name": "Reefbound",
-    "slug": "pb0d5e4aa3ed34b2da20405f5167909a7",
-    "version": "1.8.0",
+    "name": "Reef Frenzy",
+    "slug": "reef-frenzy",
+    "version": "2.0.0",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "scheme": "pb0d5e4aa3ed34b2da20405f5167909a7",
+    "scheme": "reeffrenzy",
     "platforms": [
       "ios",
       "android",
@@ -15,25 +15,32 @@
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
-      "bundleIdentifier": "app.pb0d5e4aa3ed34b2da20405f5167909a7"
+      "bundleIdentifier": "com.marwan.reeffrenzy"
     },
     "web": {
       "bundler": "metro",
       "output": "single"
     },
     "plugins": [
-      "./plugins/lovable-android-min-sdk",
+      "./plugins/android-min-sdk",
       "./plugins/no-rtl",
       "expo-router",
       "expo-asset",
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-3940256099942544~3347511713",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511"
+        }
+      ]
     ],
     "android": {
-      "package": "app.pb0d5e4aa3ed34b2da20405f5167909a7",
-      "versionCode": 12,
+      "package": "com.marwan.reeffrenzy",
+      "versionCode": 13,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]

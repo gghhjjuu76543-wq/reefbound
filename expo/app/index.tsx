@@ -14,12 +14,20 @@ import { ENDLESS, getLevel, isEndless, LEVELS, WORLD_NAMES } from "@/lib/game/le
 import { bestKey, useProgress, CONTROL_LABELS, type Controls } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES } from "@/lib/game/sim";
 import { tick } from "@/lib/haptics";
+import { privacyOptions, privacyRequired } from "@/lib/ads";
+import { setLanguage, useLanguage, useT } from "@/lib/i18n";
 import { useReduceMotion } from "@/lib/motion";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 export default function DiveScreen() {
   const router = useRouter();
+  const t = useT();
+  const language = useLanguage();
+  const [privacy, setPrivacy] = useState(false);
+  useEffect(() => {
+    privacyRequired().then(setPrivacy);
+  }, []);
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
   const { width: W, height: H } = useWindowDimensions();
@@ -63,11 +71,11 @@ export default function DiveScreen() {
 
   const title = (
     <View className={landscape ? "gap-stack" : "items-center gap-stack"}>
-      <PixelText size={landscape ? 26 : 28} className="text-gold" accessibilityRole="header">
-        REEFBOUND
+      <PixelText size={landscape ? 22 : 24} className="text-gold" accessibilityRole="header">
+        {t("REEF FRENZY")}
       </PixelText>
       <PixelText size={8} className="text-muted-foreground">
-        {level.worldName.toUpperCase()} · {level.code} {level.name.toUpperCase()}
+        {t(level.worldName).toUpperCase()} · {level.code} {t(level.name).toUpperCase()}
       </PixelText>
     </View>
   );
@@ -92,7 +100,7 @@ export default function DiveScreen() {
             className={cn("min-h-[40px] flex-1 items-center justify-center rounded-control border-2 border-ink active:opacity-80", tab === endless ? "bg-gold" : "bg-card")}
           >
             <PixelText size={9} outline={false} className={tab === endless ? "text-primary-foreground" : "text-foreground"}>
-              {tab ? "ENDLESS" : "LEVELS"}
+              {t(tab ? "ENDLESS" : "LEVELS")}
             </PixelText>
           </Pressable>
         ))}
@@ -127,10 +135,10 @@ export default function DiveScreen() {
               </View>
               <View className="gap-inline p-stack">
                 <PixelText size={7} outline={false} numberOfLines={1}>
-                  {(isEndless(l.id) ? l.worldName : l.name).toUpperCase()}
+                  {t(isEndless(l.id) ? l.worldName : l.name).toUpperCase()}
                 </PixelText>
                 <PixelText size={7} outline={false} className="text-muted-foreground" numberOfLines={1}>
-                  {!open ? "LOCKED" : best ? `BEST ${best}` : l.boss ? "BOSS" : "NEW"}
+                  {!open ? t("LOCKED") : best ? `${t("BEST")} ${best}` : t(l.boss ? "BOSS" : "NEW")}
                 </PixelText>
               </View>
             </Pressable>
@@ -142,7 +150,7 @@ export default function DiveScreen() {
   const difficulties = (
     <View className={cn("gap-stack", landscape ? "" : "px-margin")}>
       <PixelText size={8} className="text-muted-foreground">
-        DIFFICULTY
+        {t("DIFFICULTY")}
       </PixelText>
       <View className="flex-row gap-stack">
         {DIFFICULTIES.map((d) => {
@@ -160,7 +168,7 @@ export default function DiveScreen() {
               className={cn("min-h-[52px] flex-1 items-center justify-center gap-inline rounded-control border-2 px-inline py-stack active:opacity-80", on ? "border-ink bg-gold" : "border-ink bg-card")}
             >
               <PixelText size={9} outline={false} className={on ? "text-primary-foreground" : "text-foreground"}>
-                {RULES[d].label.toUpperCase()}
+                {t(RULES[d].label).toUpperCase()}
               </PixelText>
               <View className="flex-row gap-[2px]">
                 {Array.from({ length: RULES[d].hearts }, (_, i) => (
@@ -175,14 +183,14 @@ export default function DiveScreen() {
   );
   const diveButton = (
     <View className={cn("gap-stack", landscape ? "" : "mx-margin")}>
-      <PixelButton label={endless ? "DIVE ENDLESS" : `DIVE ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
+      <PixelButton label={endless ? "DIVE ENDLESS" : `${t("DIVE")} ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
       <View className="flex-row gap-stack">
         <PixelButton label="SHOP" tone="gold" className="flex-1" onPress={() => router.push("/shop")} />
         <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={8} className="flex-1" onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
       </View>
       <View className="flex-row gap-stack">
-        <PixelButton label={`MUSIC ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />
-        <PixelButton label={`SOUND ${progress.sfx * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ sfx: louder(progress.sfx) })} />
+        <PixelButton label={`${t("MUSIC")} ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />
+        <PixelButton label={`${t("SOUND")} ${progress.sfx * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ sfx: louder(progress.sfx) })} />
       </View>
     </View>
   );
@@ -202,17 +210,10 @@ export default function DiveScreen() {
         >
           <ScrollView style={{ width: Math.min(300, W * 0.36), flexGrow: 0 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "space-between", gap: 8 }} showsVerticalScrollIndicator={false}>
             {title}
-            {H >= 420 ? <View className="items-center">{fish}</View> : undefined}
+            <View className="items-center">{fish}</View>
             {diveButton}
           </ScrollView>
           <ScrollView className="flex-1" contentContainerStyle={{ gap: 20, flexGrow: 1, justifyContent: "center", paddingRight: 0 }} showsVerticalScrollIndicator={false}>
-            {H < 420 ? (
-              <View className="items-center">
-                <Animated.View style={fishStyle}>
-                  <Image source={ART.fish} style={{ width: 70, height: 56 }} contentFit="contain" accessibilityLabel="Your clownfish" />
-                </Animated.View>
-              </View>
-            ) : undefined}
             {levels}
             <View className="pr-margin">{difficulties}</View>
           </ScrollView>
@@ -230,6 +231,10 @@ export default function DiveScreen() {
           </View>
         </ScrollView>
       )}
+      <View style={{ position: "absolute", top: Math.max(insets.top, 8), right: Math.max(insets.right, 12) }} className="flex-row gap-stack">
+        {privacy ? <PixelButton label="AD PRIVACY" tone="quiet" size={7} onPress={privacyOptions} /> : undefined}
+        <PixelButton label={language === "ar" ? "English" : "عربي"} tone="gold" size={8} onPress={() => setLanguage(language === "ar" ? "en" : "ar")} />
+      </View>
     </View>
   );
 }

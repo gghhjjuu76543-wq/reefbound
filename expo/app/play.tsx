@@ -10,11 +10,13 @@ import { GameView } from "@/components/game/GameView";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
 import { SHOP_ART } from "@/components/game/shopArt";
+import { betweenRuns } from "@/lib/ads";
+import { useLanguage, useT } from "@/lib/i18n";
 import { setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
 import type { Loadout } from "@/lib/game/gear";
 import { getLevel, isEndless, LEVELS } from "@/lib/game/levels";
 import { bestKey, CONTROL_LABELS, loadProgress, recordWin, saveProgress, type Controls } from "@/lib/game/progress";
-import { DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
+import { BOOST_LABELS, DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
 import { attachWebInput } from "@/lib/game/webInput";
 import { impact, success, tick } from "@/lib/haptics";
 
@@ -28,6 +30,8 @@ const DOUBLE_PX = 70;
 export default function PlayScreen() {
   const params = useLocalSearchParams<{ level?: string; difficulty?: string }>();
   const router = useRouter();
+  const t = useT();
+  const language = useLanguage();
   const insets = useSafeAreaInsets();
   const { width: W, height: H } = useWindowDimensions();
 
@@ -142,8 +146,10 @@ export default function PlayScreen() {
       }
       knobX.value = dx;
       knobY.value = dy;
-      t.sx = Math.abs(dx) < STICK * 0.12 ? 0 : dx / STICK;
-      t.sy = Math.abs(dy) < STICK * 0.12 ? 0 : dy / STICK;
+      // Full speed is reached before the rim, so small thumbs move a lively fish.
+      const lean = (v: number) => (Math.abs(v) < STICK * 0.08 ? 0 : Math.max(-1, Math.min(1, v / (STICK * 0.65))));
+      t.sx = lean(dx);
+      t.sy = lean(dy);
       merge();
     },
     [knobX, knobY, merge],
@@ -339,10 +345,10 @@ export default function PlayScreen() {
         {!landscape && controls === 0 ? (
           <View pointerEvents="none" style={{ position: "absolute", left: 0, right: 0, top: panelMid + STICK + 30 }} className="flex-row justify-between px-margin">
             <PixelText size={8} className="text-muted-foreground">
-              DRAG TO SWIM
+              {t("DRAG TO SWIM")}
             </PixelText>
             <PixelText size={8} className="text-muted-foreground">
-              HOLD TO FIRE
+              {t("HOLD TO FIRE")}
             </PixelText>
           </View>
         ) : undefined}
@@ -387,7 +393,7 @@ export default function PlayScreen() {
             </PixelText>
             {endless ? (
               <PixelText size={8} className="text-foreground">
-                {hud?.dist ?? 0} M
+                {hud?.dist ?? 0} {t("M")}
               </PixelText>
             ) : undefined}
           </View>
@@ -396,7 +402,7 @@ export default function PlayScreen() {
         {hud && hud.boss >= 0 && hud.phase !== "won" ? (
           <View pointerEvents="none" className="mt-stack items-center gap-inline">
             <PixelText size={8} className="text-destructive">
-              {(level.bossName ?? "BOSS").toUpperCase()}
+              {t(level.bossName ?? "BOSS").toUpperCase()}
             </PixelText>
             <View style={{ width: Math.min(260, stageW * 0.5), height: 10 }} className="rounded-control border-2 border-ink bg-ink/70">
               <View style={{ width: `${(hud.boss / 40) * 100}%`, height: "100%" }} className="bg-destructive" />
@@ -407,24 +413,33 @@ export default function PlayScreen() {
         {hud?.banner && !ended ? (
           <View pointerEvents="none" className="flex-1 items-center justify-center gap-stack pb-group">
             <PixelText size={10} className="text-gold">
-              {level.worldName.toUpperCase()} {level.code}
+              {t(level.worldName).toUpperCase()} {level.code}
             </PixelText>
-            <PixelText size={16}>{level.name.toUpperCase()}</PixelText>
+            <PixelText size={16}>{t(level.name).toUpperCase()}</PixelText>
+          </View>
+        ) : undefined}
+        {hud?.boost && !ended ? (
+          <View pointerEvents="none" className="mt-stack items-center">
+            <PixelText size={9} className="text-gold">
+              {t(BOOST_LABELS[hud.boost])} {hud.boostLeft}
+            </PixelText>
           </View>
         ) : undefined}
         {hud?.dizzy && !ended ? (
           <View pointerEvents="none" className="mt-stack items-center">
             <PixelText size={10} className="text-gold">
-              CONTROLS REVERSED!
+              {t("CONTROLS REVERSED!")}
             </PixelText>
           </View>
         ) : undefined}
         {hud?.phase === "warn" ? (
           <View pointerEvents="none" className="flex-1 items-center justify-center gap-stack pb-group">
             <PixelText size={18} className="text-destructive">
-              WARNING
+              {t("WARNING")}
             </PixelText>
-            <PixelText size={9}>{(level.bossName ?? "").toUpperCase()} APPROACHES</PixelText>
+            <PixelText size={9}>
+              {language === "ar" ? `${t(level.bossName ?? "")} ${t("APPROACHES")}` : `${(level.bossName ?? "").toUpperCase()} APPROACHES`}
+            </PixelText>
           </View>
         ) : undefined}
       </View>
@@ -433,7 +448,7 @@ export default function PlayScreen() {
         <View style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0, paddingTop: insets.top, paddingBottom: insets.bottom }} className="items-center justify-center bg-background/80">
           <View style={{ width: Math.min(300, W - 40) }} className="gap-item">
             <PixelText size={20} className="mb-stack text-center text-gold">
-              PAUSED
+              {t("PAUSED")}
             </PixelText>
             <PixelButton label="RESUME" onPress={() => setPaused(false)} />
             <PixelButton label="RESTART" tone="quiet" onPress={restart} />
@@ -456,40 +471,42 @@ export default function PlayScreen() {
           <View style={{ width: Math.min(landscape ? 520 : 320, W - 40) }} className={landscape ? "flex-row items-center gap-group" : "gap-margin"}>
             <View className={landscape ? "flex-1 gap-stack" : "items-center gap-stack"}>
               <PixelText size={9} className="text-muted-foreground">
-                {level.worldName.toUpperCase()} {level.code}
+                {t(level.worldName).toUpperCase()} {level.code}
               </PixelText>
               <PixelText size={landscape ? 20 : 18} className={won ? "text-gold" : "text-destructive"}>
-                {won ? (next ? "CLEARED!" : "REEF SAVED!") : "SWALLOWED"}
+                {t(won ? (next ? "CLEARED!" : "REEF SAVED!") : "SWALLOWED")}
               </PixelText>
               <View className="mt-stack flex-row items-center gap-stack">
                 <Image source={won ? ART.fish : ART.boss[level.world]} style={{ width: won ? 60 : 84, height: won ? 48 : 64 }} contentFit="contain" />
                 <View className="gap-inline">
                   <PixelText size={16}>{String(hud.score).padStart(6, "0")}</PixelText>
                   <PixelText size={8} className="text-muted-foreground">
-                    {record ? "NEW BEST!" : `BEST ${String(best).padStart(6, "0")}`}
+                    {record ? t("NEW BEST!") : `${t("BEST")} ${String(best).padStart(6, "0")}`}
                   </PixelText>
                 </View>
               </View>
               <View className="mt-inline flex-row items-center gap-stack">
                 <Image source={ART.coin} style={{ width: 16, height: 16 }} contentFit="contain" />
                 <PixelText size={9}>
-                  {endless ? `${hud.dist} M · ` : ""}
-                  {hud.coins} COINS · {RULES[difficulty].label.toUpperCase()}
+                  {endless ? `${hud.dist} ${t("M")} · ` : ""}
+                  {hud.coins} {t("COINS")} · {t(RULES[difficulty].label).toUpperCase()}
                 </PixelText>
               </View>
             </View>
             <View className={landscape ? "w-[200px] gap-item" : "gap-item"}>
               {won && next ? (
                 <PixelButton
-                  label={`NEXT ${next.code}`}
-                  onPress={() => {
-                    setLevelId(next.id);
-                    restart();
-                  }}
+                  label={`${t("NEXT")} ${next.code}`}
+                  onPress={() =>
+                    betweenRuns(() => {
+                      setLevelId(next.id);
+                      restart();
+                    })
+                  }
                 />
               ) : undefined}
-              <PixelButton label={won ? "DIVE AGAIN" : "TRY AGAIN"} tone={won && next ? "quiet" : "primary"} onPress={restart} />
-              <PixelButton label="LEVELS" tone="quiet" onPress={leave} />
+              <PixelButton label={won ? "DIVE AGAIN" : "TRY AGAIN"} tone={won && next ? "quiet" : "primary"} onPress={() => betweenRuns(restart)} />
+              <PixelButton label="LEVELS" tone="quiet" onPress={() => betweenRuns(leave)} />
             </View>
           </View>
         </View>

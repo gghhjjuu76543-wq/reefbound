@@ -299,7 +299,7 @@ test("the city keeps green fish in place of the hunters that moved", () => {
   for (const id of [4, 5]) expect(kinds(id).has("sword") && kinds(id).has("cuttle")).toBe(true);
 });
 
-test("every creature of the first three worlds shoots, and the clam gives back a heart", () => {
+test("every creature of the first three worlds shoots, and the clam lends a power", () => {
   const kinds = ["scorpion", "shrimp", "boxjelly", "lionjelly", "trigger", "lobster", "cone", "coralfish", "crownjelly", "lantern", "viper", "dragon", "squid", "scorpcrab"] as const;
   for (const kind of kinds) {
     const at = LEVELS.find((l) => l.events.some((e) => e.kind === kind))!;
@@ -319,6 +319,30 @@ test("every creature of the first three worlds shoots, and the clam gives back a
   s.clam = { x: s.px, t: 4.2, empty: false };
   s.py = s.floorY - 10;
   step(s, 1 / 60, { mx: 0, my: 0, fire: false });
-  expect(s.hearts).toBe(3);
+  expect(s.boost?.t).toBeGreaterThan(9.9);
   expect(s.clam?.empty).toBe(true);
+});
+
+test("a clam's power lasts ten seconds", () => {
+  const s = createSim(0, "normal", 400, 180);
+  s.boost = { id: "shield", t: 10 };
+  s.inv = 0;
+  for (let i = 0; i < 590; i++) step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  expect(s.boost).not.toBeNull();
+  for (let i = 0; i < 20; i++) step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+  expect(s.boost).toBeNull();
+});
+
+test("the old whale sends five of its young", () => {
+  const s = createSim(7, "normal", 400, 180);
+  s.next = s.level.events.length;
+  s.t = s.level.end + 1;
+  let most = 0;
+  for (let i = 0; i < 60 * 20; i++) {
+    s.inv = 5;
+    step(s, 1 / 60, { mx: 0, my: 0, fire: false });
+    most = Math.max(most, s.enemies.filter((e) => e.kind === "calf").length);
+    for (const e of s.enemies) expect(Number.isFinite(e.x + e.y + e.hw)).toBe(true);
+  }
+  expect(most).toBe(5);
 });

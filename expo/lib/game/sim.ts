@@ -51,6 +51,8 @@ const standY = (s: Sim, x: number) => crabY(s, x) + 10 - FOES.mantis.foot;
 /** The height the pearls and the fish meet: low walkers stay reachable. */
 const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" || e.kind === "mantis" || e.kind === "hermit" || WALKERS.has(e.kind) ? Math.min(e.y, s.floorY - 4) : e.y);
 const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number }> = {
+  // The old whale's young, drawn as it is, small.
+  calf: { spr: -1, flash: -1, hp: 3, score: 90 },
   // Creatures with spr -1 are drawn from foes.png.
   archer: { spr: -1, flash: -1, hp: 5, score: 170 },
   hagfish: { spr: -1, flash: -1, hp: 7, score: 200 },
@@ -107,7 +109,7 @@ const GUNS: Record<string, { speed: number; sway: number; rest: number; v: numbe
   crownjelly: { speed: 0, sway: 26, rest: 2.5, v: 68, spread: [0], art: "crownorb", pulse: true },
   lantern: { speed: 20, sway: 14, rest: 2.4, v: 70, spread: [0], art: "lamp" },
   viper: { speed: 46, sway: 16, rest: 2.2, v: 140, spread: [0], art: "blade" },
-  dragon: { speed: 26, sway: 18, rest: 2.5, v: 120, spread: [0], art: "redbolt" },
+  dragon: { speed: 26, sway: 18, rest: 2.5, v: 190, spread: [0], art: "redbolt" },
   squid: { speed: 30, sway: 30, rest: 1.9, v: 90, spread: [0], art: "blueorb" },
   scorpcrab: { speed: 0, sway: 0, rest: 2.2, v: 76, spread: [0] },
 };
@@ -182,6 +184,12 @@ export type Chest = { x: number; t: number; empty: boolean };
 /** Shut for four seconds, open for two. */
 export const chestOpen = (c: Chest) => !c.empty && c.t % 6 >= 4;
 export const RAIN_SECONDS = 4;
+export const FISH_SPEED = 145;
+/** The gifts of the clam's pearl: one at a time, for ten seconds. */
+export const BOOSTS = ["speed", "spread", "magnet", "rapid", "shield"] as const;
+export type BoostId = (typeof BOOSTS)[number];
+export const BOOST_LABELS: Record<BoostId, string> = { speed: "SUPER SPEED", spread: "SPREAD SHOT", magnet: "COIN MAGNET", rapid: "RAPID FIRE", shield: "SHIELD" };
+export const BOOST_SECONDS = 10;
 export type Particle = { spr: number; x: number; y: number; vx: number; vy: number; life: number; max: number; back: boolean };
 export type Column = { x: number; spr: number };
 export type Phase = "play" | "warn" | "boss" | "bossDown" | "won" | "lost";
@@ -244,6 +252,9 @@ export type Sim = {
   nextChest: number;
   clam: Chest | null;
   nextClam: number;
+  boost: { id: BoostId; t: number } | null;
+  /** Seconds until the old whale sends its young again. */
+  calfCd: number;
   /** Seconds of coin rain left. */
   rain: number;
   rainCd: number;
@@ -319,7 +330,9 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     chest: null,
     nextChest: isEndless(levelId) ? 26 : level.end * 0.45,
     clam: null,
-    nextClam: isEndless(levelId) ? 48 : level.end * 0.72,
+    nextClam: isEndless(levelId) ? 30 : level.end * 0.28,
+    boost: null,
+    calfCd: 4,
     rain: 0,
     rainCd: 0,
     dash: 0,
@@ -369,8 +382,8 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
     hp,
     maxHp: hp,
     score: def.score,
-    hw: REEF[kind] ? REEF[kind].dw * 0.34 : (foe(kind)?.hw ?? sw(def.spr) * 0.36),
-    hh: REEF[kind] ? REEF[kind].dh * 0.32 : (foe(kind)?.hh ?? sh(def.spr) * 0.34),
+    hw: kind === "calf" ? 12 : REEF[kind] ? REEF[kind].dw * 0.34 : (foe(kind)?.hw ?? sw(def.spr) * 0.36),
+    hh: kind === "calf" ? 7 : REEF[kind] ? REEF[kind].dh * 0.32 : (foe(kind)?.hh ?? sh(def.spr) * 0.34),
     frame: 0,
     stun: 0,
     t: 0,
@@ -471,7 +484,7 @@ function ring(s: Sim, x: number, y: number, n: number, speed: number, offset = 0
 
 /** One heart lost, a short spell of safety, and one step of firepower gone. */
 export function hurt(s: Sim): boolean {
-  if (s.inv > 0 || s.dash > 0 || s.phase === "won" || s.phase === "lost" || s.phase === "bossDown") return false;
+  if (s.inv > 0 || s.dash > 0 || s.boost?.id === "shield" || s.phase === "won" || s.phase === "lost" || s.phase === "bossDown") return false;
   s.hearts -= 1;
   s.inv = INVULNERABLE_SECONDS;
   s.power = Math.max(1, s.power - 1);
@@ -639,18 +652,18 @@ function updateFinds(s: Sim, dt: number, live: boolean) {
   }
   if (live && !s.clam && s.t >= s.nextClam) {
     s.clam = { x: s.viewW + 20, t: 1, empty: false };
-    s.nextClam = endlessDive ? s.t + 50 : Infinity;
+    const late = s.level.end * 0.72;
+    s.nextClam = endlessDive ? s.t + 40 : s.t < late ? late : Infinity;
   }
   const m = s.clam;
   if (m) {
     m.t += dt;
     m.x -= s.level.speed * dt;
     if (live && chestOpen(m) && Math.abs(m.x - s.px) < 18 && s.py > s.floorY - 30) {
-      // The pearl gives back a heart, or points when none is missing.
+      // The pearl lends one of the shop's powers for a short while.
       m.empty = true;
-      if (s.hearts < s.maxHearts) s.hearts += 1;
-      else s.score += 300;
-      s.fx.push("heart");
+      s.boost = { id: BOOSTS[Math.floor(rnd(s) * BOOSTS.length)], t: BOOST_SECONDS };
+      s.fx.push("power");
       puff(s, m.x, s.floorY - 10, 12, SPR.spark, 70);
     } else if (m.x < -30) s.clam = null;
   }
@@ -680,6 +693,19 @@ function updateBoss(s: Sim, e: Enemy, dt: number) {
     return;
   }
   const span = (s.floorY - TOP) * 0.3;
+  // The old whale also sends out five of its young, which rush the fish.
+  if (world === 3 && e.mode === 1) {
+    s.calfCd -= dt * rules.enemyFire;
+    if (s.calfCd <= 0 && !s.enemies.some((o) => o.kind === "calf")) {
+      s.calfCd = 8;
+      for (let i = 0; i < 5; i++) {
+        const calf = spawnEnemy(s, "calf", 0.08 + i * 0.21, 0, e.x - 20);
+        calf.y = e.y;
+        calf.cd = 0.8 + i * 0.22;
+      }
+      s.fx.push("whale");
+    }
+  }
   if (e.mode === 1) {
     const sway = e.baseY + Math.sin(e.t * 0.9) * span;
     // The shark glides back from wherever its lunge left it; the others keep their steady swing.
@@ -954,6 +980,17 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
     case "boss":
       updateBoss(s, e, dt);
       break;
+    case "calf":
+      e.cd -= dt;
+      if (e.cd > 0) {
+        // Fanning out ahead of its mother before the rush.
+        e.y += (e.baseY - e.y) * Math.min(1, dt * 4);
+        e.x -= 24 * dt;
+      } else {
+        e.x -= 185 * spd * dt;
+        e.y += Math.max(-30, Math.min(30, s.py - e.y)) * dt * 0.8;
+      }
+      break;
     case "piranha":
       e.x -= (72 + e.seed * 20) * spd * dt;
       if (e.mode === 1) e.baseY += Math.sign(s.py - e.baseY) * Math.min(Math.abs(s.py - e.baseY), 34 * spd * dt);
@@ -1220,10 +1257,12 @@ export function step(s: Sim, dtRaw: number, input: Input) {
 
   // The fish.
   if (alive) {
-    const k = Math.min(1, dt * 10);
+    // Quick to answer the stick: nearly full speed within a tenth of a second.
+    const k = Math.min(1, dt * 22);
     const way = s.dizzy > 0 ? -1 : 1;
-    s.pvx += (input.mx * way * 120 - s.pvx) * k;
-    s.pvy += (input.my * way * 120 - s.pvy) * k;
+    const top = FISH_SPEED * (s.boost?.id === "speed" ? 1.6 : 1);
+    s.pvx += (input.mx * way * top - s.pvx) * k;
+    s.pvy += (input.my * way * top - s.pvy) * k;
     if (s.phase === "won") s.pvx += (140 - s.pvx) * k;
     s.px += s.pvx * dt;
     s.py += s.pvy * dt;
@@ -1242,7 +1281,9 @@ export function step(s: Sim, dtRaw: number, input: Input) {
       s.px = Math.min(s.viewW - 18, s.px + DASH_SPEED * dt);
     }
     if (s.inv > 0) s.inv -= dt;
+    if (s.boost && (s.boost.t -= dt) <= 0) s.boost = null;
   } else {
+    s.boost = null;
     s.py -= 16 * dt;
     s.px -= 6 * dt;
   }
@@ -1271,9 +1312,10 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   s.fireCd -= dt;
   if (live && input.fire && s.fireCd <= 0) {
     const w = WEAPONS.find((v) => v.id === s.loadout.weapon)!;
-    s.fireCd = w.cooldown;
+    s.fireCd = w.cooldown * (s.boost?.id === "rapid" ? 0.45 : 1);
     const x = s.px + 14;
     const volley = s.power === 1 ? [[0, 0]] : s.power === 2 ? [[-4, 0], [4, 0]] : [[0, 0], [-3, -52], [3, 52]];
+    if (s.boost?.id === "spread") for (const vy of [-90, -45, 45, 90]) s.shots.push({ x, y: s.py, vx: w.speed - 16, vy, weapon: w.id });
     for (const [dy, vy] of volley) s.shots.push({ x, y: s.py + dy, vx: vy ? w.speed - 8 : w.speed, vy, weapon: w.id });
   }
 
@@ -1401,10 +1443,11 @@ export function step(s: Sim, dtRaw: number, input: Input) {
     const dx = s.px - c.x;
     const dy = s.py - c.y;
     const d2 = dx * dx + dy * dy;
-    const pull = c.rain ? (c.t > 0.8 ? 2000 : 13) : s.loadout.perk === "magnet" ? 90 : 34;
+    const magnet = s.boost?.id === "magnet";
+    const pull = c.rain ? (c.t > 0.8 ? 2000 : 13) : magnet ? 170 : s.loadout.perk === "magnet" ? 90 : 34;
     if (alive && d2 < pull * pull) {
       const d = Math.sqrt(d2) || 1;
-      const v = c.rain ? 300 : 130;
+      const v = c.rain ? 300 : magnet ? 260 : 130;
       c.x += (dx / d) * v * dt;
       c.y += (dy / d) * v * dt;
     }
@@ -1458,6 +1501,8 @@ export type Hud = {
   score: number;
   power: number;
   bombReady: boolean;
+  boost: BoostId | null;
+  boostLeft: number;
   dizzy: boolean;
   phase: Phase;
   /** Boss health in 40 steps, or -1 with no boss in the water. */
@@ -1475,6 +1520,8 @@ export function readHud(s: Sim): Hud {
     score: s.score,
     power: s.power,
     bombReady: s.bombCd <= 0,
+    boost: s.boost?.id ?? null,
+    boostLeft: s.boost ? Math.ceil(s.boost.t) : 0,
     dizzy: s.dizzy > 0,
     phase: s.phase,
     boss: s.boss ? Math.max(0, Math.ceil((s.boss.hp / s.boss.maxHp) * 40)) : -1,
@@ -1490,6 +1537,8 @@ export function sameHud(a: Hud, b: Hud): boolean {
     a.score === b.score &&
     a.power === b.power &&
     a.bombReady === b.bombReady &&
+    a.boost === b.boost &&
+    a.boostLeft === b.boostLeft &&
     a.dizzy === b.dizzy &&
     a.phase === b.phase &&
     a.boss === b.boss &&

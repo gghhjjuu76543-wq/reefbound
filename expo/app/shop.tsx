@@ -8,6 +8,7 @@ import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
 import { SHOP_ART } from "@/components/game/shopArt";
 import { BOMBS, HEROES, PERKS } from "@/lib/game/gear";
+import { useT } from "@/lib/i18n";
 import { useProgress } from "@/lib/game/progress";
 import { tick } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
@@ -15,10 +16,11 @@ import { cn } from "@/lib/utils";
 type Item = { id: string; name: string; about?: string; art?: ImageSource | number };
 
 function Shelf({ title, items, chosen, onPick }: { title: string; items: Item[]; chosen: string; onPick: (id: string) => void }) {
+  const t = useT();
   return (
     <View className="gap-stack">
       <PixelText size={9} className="text-gold">
-        {title}
+        {t(title)}
       </PixelText>
       <View className="flex-row flex-wrap gap-stack">
         {items.map((item) => {
@@ -40,15 +42,15 @@ function Shelf({ title, items, chosen, onPick }: { title: string; items: Item[];
                 {item.art ? <Image source={item.art} style={{ width: 72, height: 46 }} contentFit="contain" /> : undefined}
               </View>
               <PixelText size={7} outline={false} className="text-center">
-                {item.name.toUpperCase()}
+                {t(item.name).toUpperCase()}
               </PixelText>
               {item.about ? (
                 <PixelText size={6} outline={false} className="text-center text-muted-foreground">
-                  {item.about.toUpperCase()}
+                  {t(item.about).toUpperCase()}
                 </PixelText>
               ) : undefined}
               <PixelText size={6} outline={false} className={on ? "text-gold" : "text-muted-foreground"}>
-                {on ? "IN USE" : "FREE"}
+                {t(on ? "IN USE" : "FREE")}
               </PixelText>
             </Pressable>
           );
@@ -60,6 +62,7 @@ function Shelf({ title, items, chosen, onPick }: { title: string; items: Item[];
 
 export default function ShopScreen() {
   const router = useRouter();
+  const t = useT();
   const insets = useSafeAreaInsets();
   const [progress, update] = useProgress();
   const gear = progress.loadout;
@@ -71,7 +74,7 @@ export default function ShopScreen() {
         contentContainerStyle={{ gap: 24, paddingTop: insets.top + 20, paddingBottom: insets.bottom + 24, paddingLeft: Math.max(insets.left, 20), paddingRight: Math.max(insets.right, 20) }}
       >
         <PixelText size={22} className="text-gold" accessibilityRole="header">
-          REEF SHOP
+          {t("REEF SHOP")}
         </PixelText>
         <Shelf
           title="FISH"

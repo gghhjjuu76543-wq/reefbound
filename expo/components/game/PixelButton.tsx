@@ -1,6 +1,7 @@
 import { Pressable, View } from "react-native";
 
 import { tick } from "@/lib/haptics";
+import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { PixelText } from "./PixelText";
@@ -23,10 +24,11 @@ const tones = {
 /** A chunky cartridge button: a face sitting on a dark lip. */
 export function PixelButton({ label, onPress, tone = "primary", size = 12, className, disabled }: Props) {
   const t = tones[tone];
+  const tr = useT();
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={tr(label)}
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={() => {
@@ -37,7 +39,7 @@ export function PixelButton({ label, onPress, tone = "primary", size = 12, class
     >
       <View className={cn("min-h-[43px] flex-1 items-center justify-center rounded-control border-2 border-ink px-inset", t.face)}>
         <PixelText size={size} outline={false} className={t.text} numberOfLines={1}>
-          {label}
+          {tr(label)}
         </PixelText>
       </View>
     </Pressable>

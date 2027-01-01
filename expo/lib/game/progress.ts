@@ -25,7 +25,7 @@ export type Progress = {
 export type Controls = 0 | 1 | 2;
 export const CONTROL_LABELS = ["BUTTONS: ALL", "NO STICK", "NO BUTTONS"] as const;
 
-const KEY = "reefbound.progress.v1";
+const KEY = "reeffrenzy.progress.v1";
 const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5, controls: 0 };
 
 export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;

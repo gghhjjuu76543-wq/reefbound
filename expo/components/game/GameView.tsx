@@ -11,7 +11,7 @@ import {
   type SkPaint,
   type SkPicture,
 } from "@shopify/react-native-skia";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { memo, useEffect, useMemo, useRef, type RefObject } from "react";
 import { PixelRatio } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
 
@@ -43,7 +43,7 @@ type Props = {
   onFx: (fx: Fx) => void;
 };
 
-type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint; shade: SkPaint };
+type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint; shade: SkPaint; shadow: SkPaint; ring: SkPaint };
 
 type Dump = { sheet: SkImage; near: SkImage; surface: SkImage; beam: SkImage };
 type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage; skyline: SkImage; heroes: SkImage; ruins: SkImage; gloom: SkImage; fine: SkImage; reef: SkImage; booms: SkImage };
@@ -51,6 +51,8 @@ type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage; sk
 const BG_W = 640;
 const BG_H = 180;
 const FLOOR_H = 64;
+/** How far above the screen's lower edge a chest or clam stands, per world. */
+const FIND_BASE = [6, 6, 6, 11, 8];
 
 function blit(c: SkCanvas, t: Tools, img: SkImage, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number, paint: SkPaint = t.paint) {
   t.src.setXYWH(sx, sy, sw, sh);
@@ -125,7 +127,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       c.translate(b.flip ? b.x + w : b.x, world === 3 ? -20 : -4);
       if (b.flip) c.scale(-1, 1);
       smooth(c, t, bg, 0, 0, bg.width(), bg.height(), 0, 0, w + 0.6, h);
-      smooth(c, t, painted.light, 0, 0, painted.light.width(), painted.light.height(), 0, 0, w + 0.6, h, t.glow);
+      if (fade > 0.03) smooth(c, t, painted.light, 0, 0, painted.light.width(), painted.light.height(), 0, 0, w + 0.6, h, t.glow);
       c.restore();
     }
   } else {
@@ -210,6 +212,20 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
 
   const creature = (e: Sim["enemies"][number]) => {
     const lit = e.flash > 0 || (e.kind === "boss" && e.mode === 2 && (s.t * 14) % 2 < 1);
+    if (e.kind === "calf") {
+      const w = 34;
+      const h = (w * JAW.h) / JAW.w;
+      c.save();
+      c.translate(e.x, e.y);
+      c.rotate(Math.sin(e.t * 9 + e.seed * 6) * 6, 0, 0);
+      smooth(c, t, painted.jaw, 0, 0, JAW.w, JAW.h, -w / 2, -h / 2, w, h);
+      if (e.flash > 0) {
+        t.flash.setAlphaf(0.8);
+        smooth(c, t, painted.jaw, 0, 0, JAW.w, JAW.h, -w / 2, -h / 2, w, h, t.flash);
+      }
+      c.restore();
+      return;
+    }
     if (e.kind === "boss" && s.level.world === 3) {
       // The old whale, swaying as it swims.
       const w = RECTS[SPR.boss3 * 4 + 2] * WHALE;
@@ -332,6 +348,10 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       smooth(c, t, painted.heroes, sx, sy, w, h, -gw / HD / 2, -gh / HD / 2, gw / HD, gh / HD);
     }
     c.restore();
+    if (s.boost?.id === "shield" && (s.boost.t > 2 || (s.t * 8) % 2 < 1)) {
+      t.dst.setXYWH(s.px - 19, s.py - 15, 38, 30);
+      c.drawOval(t.dst, t.ring);
+    }
   }
   if (s.dizzy > 0) bag(s.stuck, s.px + 3, s.py - 3, 0);
   const boom = (b: Sim["booms"][number]) => {
@@ -369,7 +389,11 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     const p = f.t % 6;
     const step = f.empty || p < 3.7 ? 0 : p < 3.85 ? 1 : p < 4 ? 2 : p < 5.7 ? 3 : p < 5.85 ? 2 : 1;
     const [sx, sy, w, h] = art.frames[step];
-    smooth(c, t, painted.chest, sx, sy, w, h, f.x - art.dw / 2, s.floorY + (world === 4 ? 18 : 10) - art.dh, art.dw, art.dh, f.empty ? t.soft : t.paint);
+    // It rests low on each world's ground, with its own shadow under it.
+    const base = s.viewH - FIND_BASE[world];
+    t.dst.setXYWH(f.x - art.dw * 0.5, base - 4, art.dw, 7);
+    c.drawOval(t.dst, t.shadow);
+    smooth(c, t, painted.chest, sx, sy, w, h, f.x - art.dw / 2, base - art.dh, art.dw, art.dh, f.empty ? t.soft : t.paint);
   };
   if (s.chest) find(s.chest, FINDS.chest);
   if (s.clam) find(s.clam, FINDS.clam);
@@ -411,27 +435,29 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
 }
 
 /** The living scene: the simulation runs once per frame and is painted on the pixel grid. */
-export function GameView({ level, difficulty, loadout, width, height, paused, input, onHud, onFx }: Props) {
+function Scene({ level, difficulty, loadout, width, height, paused, input, onHud, onFx }: Props) {
   const atlas = useImage(ART.atlas2);
   const world = getLevel(level).world;
-  const city = useImage(ART.city);
+  // Only this world's pictures are decoded: loading all five made every dive slow to start and heavy to run.
+  const only = (need: boolean, source: number) => (need ? source : null);
+  const city = useImage(only(world === 3, ART.city));
   const foes = useImage(ART.foes);
   const gear = useImage(ART.gear);
-  const light = useImage(ART.light[world === 4 ? 1 : 0]);
-  const jaw = useImage(ART.jaw);
-  const king = useImage(ART.king);
+  const light = useImage(only(world >= 3, ART.light[world === 4 ? 1 : 0]));
+  const jaw = useImage(only(world === 3, ART.jaw));
+  const king = useImage(only(world === 4, ART.king));
   const chest = useImage(ART.chest);
-  const skyline = useImage(ART.skyline);
+  const skyline = useImage(only(world === 3, ART.skyline));
   const heroes = useImage(ART.heroes);
-  const ruins = useImage(ART.ruins);
-  const gloom = useImage(ART.gloom);
+  const ruins = useImage(only(world === 3, ART.ruins));
+  const gloom = useImage(only(world === 2, ART.gloom));
   const reef = useImage(ART.reef);
   const booms = useImage(ART.booms);
-  const fine = useImage(ART.fine);
-  const junk = useImage(ART.junk);
-  const junkNear = useImage(ART.junkLayers.near);
-  const surface = useImage(ART.junkLayers.surface);
-  const beam = useImage(ART.junkLayers.beam);
+  const fine = useImage(only(world === 4, ART.fine));
+  const junk = useImage(only(world === 4, ART.junk));
+  const junkNear = useImage(only(world === 4, ART.junkLayers.near));
+  const surface = useImage(only(world === 4, ART.junkLayers.surface));
+  const beam = useImage(only(world === 4, ART.junkLayers.beam));
   const bg = useImage(ART.bg[world]);
   const floor = useImage(ART.floor[world]);
 
@@ -455,7 +481,11 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     flash.setColorFilter(Skia.ColorFilter.MakeBlend(Skia.Color("white"), BlendMode.SrcIn));
     const shade = Skia.Paint();
     shade.setColorFilter(Skia.ColorFilter.MakeBlend(Skia.Color("black"), BlendMode.SrcIn));
-    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow, flash, shade };
+    const shadow = Skia.Paint();
+    shadow.setColor(Skia.Color("rgba(0, 0, 0, 0.45)"));
+    const ring = Skia.Paint();
+    ring.setColor(Skia.Color("rgba(150, 230, 255, 0.45)"));
+    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow, flash, shade, shadow, ring };
   }, []);
   const blank = useMemo<SkPicture>(() => {
     const rec = Skia.PictureRecorder();
@@ -475,7 +505,17 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
   const lastHud = useRef<Hud | null>(null);
 
   useEffect(() => {
-    if (!atlas || !bg || !floor || !city || !foes || !gear || !light || !jaw || !king || !chest || !skyline || !heroes || !ruins || !gloom || !fine || !reef || !booms || !junk || !junkNear || !surface || !beam) return;
+    if (!atlas || !bg || !floor || !foes || !gear || !chest || !heroes || !reef || !booms) return;
+    if (world === 2 && !gloom) return;
+    if (world >= 3 && !light) return;
+    if (world === 3 && (!city || !jaw || !skyline || !ruins)) return;
+    if (world === 4 && (!king || !fine || !junk || !junkNear || !surface || !beam)) return;
+    // A picture this world never draws is stood in for by the atlas.
+    const or = (img: SkImage | null) => img ?? atlas;
+    const painted: Painted = { light: or(light), jaw: or(jaw), king: or(king), chest, skyline: or(skyline), heroes, ruins: or(ruins), gloom: or(gloom), fine: or(fine), reef, booms };
+    const dump: Dump = { sheet: or(junk), near: or(junkNear), surface: or(surface), beam: or(beam) };
+    // Pictures already replaced on screen are freed by hand: left to the collector they pile up and the game stutters.
+    const old: SkPicture[] = [];
     const s = sim.current;
     if (!s) return;
     let raf = 0;
@@ -484,15 +524,21 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     let called = 0;
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+      // Real time, in small steps: a phone that drops frames must not play in slow motion.
+      let left = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
       last = now;
       const v = live.current;
       resize(s, v.viewW, v.viewH);
-      if (!v.paused) step(s, dt, input.current ?? { mx: 0, my: 0, fire: false });
+      for (; !v.paused && left > 0.001; left -= 1 / 40) step(s, Math.min(left, 1 / 40), input.current ?? { mx: 0, my: 0, fire: false });
       const rec = Skia.PictureRecorder();
       const c = rec.beginRecording(Skia.XYWHRect(0, 0, v.width, v.height));
-      paintScene(c, tools, s, atlas, bg, floor, city, foes, gear, { light, jaw, king, chest, skyline, heroes, ruins, gloom, fine, reef, booms }, { sheet: junk, near: junkNear, surface, beam }, v.scale);
-      picture.value = rec.finishRecordingAsPicture();
+      paintScene(c, tools, s, atlas, bg, floor, or(city), foes, gear, painted, dump, v.scale);
+      const next = rec.finishRecordingAsPicture();
+      picture.value = next;
+      rec.dispose();
+      old.push(next);
+      // The last few may still be on their way to the screen.
+      while (old.length > 4) old.shift()!.dispose();
       // The city's whale calls as it swims into view, and every ten seconds while it is there.
       const seen = s.level.world === 3 && whale(s.t, v.viewW) !== null;
       if (seen && (!passing || s.t - called >= 10)) {
@@ -520,3 +566,6 @@ export function GameView({ level, difficulty, loadout, width, height, paused, in
     </Canvas>
   );
 }
+
+/** Redrawn by React only when its own settings change, not each time a coin changes the score. */
+export const GameView = memo(Scene);

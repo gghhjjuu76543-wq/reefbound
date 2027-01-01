@@ -1,30 +1,23 @@
-# Pixel Fish Quest
+# Reef Frenzy
 
-Build me Android app for a game: fish in pixel in same way in picture with creative beautiful levels and enemy to shoot and fight and different difficulty 
+A pixel-art underwater shooter for Android by Marwan, built with Expo (React Native) and Skia.
+Five worlds, bosses, a shop, treasure chests, English and Arabic.
 
-i need from you to be creative in making the game ,build the pixel environment  in beautiful way  as you see in picture 
+## Build
 
-give me the development copy of app zip
+Every push to `main` runs GitHub Actions (`.github/workflows/build-apk.yml`) and produces two downloads:
 
-and install copy apk
+- `reef-frenzy-apk`: install it directly on a phone.
+- `reef-frenzy-play-aab`: upload it to Google Play (needs the two upload-key secrets).
 
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b0d5e4aa-3ed3-4b2d-a204-05f5167909a7).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Develop
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+cd expo
+bun install
+bun test ./lib/game/sim.test.ts
+bunx expo run:android
 ```
+
+- Developer guide (Arabic): [DEVELOPMENT_AR.md](DEVELOPMENT_AR.md)
+- Privacy policy: [PRIVACY.md](PRIVACY.md)

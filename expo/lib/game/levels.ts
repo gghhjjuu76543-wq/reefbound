@@ -1,5 +1,5 @@
 // Level scripts: what swims in, and when. Pure data, no React Native imports.
-export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "orca" | "sword" | "lion" | "octopus" | "drone" | "turtle" | "seahorse" | "shark" | "stonepuff" | "archer" | "hagfish" | "scalefish" | "sponge" | "porcupine" | "stonefish" | "hermit" | "scorpion" | "shrimp" | "boxjelly" | "lionjelly" | "trigger" | "lobster" | "cone" | "coralfish" | "crownjelly" | "lantern" | "viper" | "dragon" | "squid" | "scorpcrab";
+export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "orca" | "sword" | "lion" | "octopus" | "drone" | "turtle" | "seahorse" | "shark" | "stonepuff" | "archer" | "hagfish" | "scalefish" | "sponge" | "porcupine" | "stonefish" | "hermit" | "scorpion" | "shrimp" | "boxjelly" | "lionjelly" | "trigger" | "lobster" | "cone" | "coralfish" | "crownjelly" | "lantern" | "viper" | "dragon" | "squid" | "scorpcrab" | "calf";
 export type CoinShape = "line" | "arc" | "dip" | "wave" | "diamond";
 
 export type LevelEvent = {

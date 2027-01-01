@@ -1,6 +1,6 @@
 const { withGradleProperties } = require("expo/config-plugins");
 
-// react-native-webgpu declares Android API level 26; Expo builds for 24 unless this property is set.
+// The ads library and Play both want a reasonably recent Android: build for API 26 and up.
 const MIN_SDK_VERSION = 26;
 const KEY = "android.minSdkVersion";
 
