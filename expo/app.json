@@ -2,7 +2,7 @@
   "expo": {
     "name": "Reef Frenzy",
     "slug": "reef-frenzy",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -24,6 +24,7 @@
     "plugins": [
       "./plugins/android-min-sdk",
       "./plugins/no-rtl",
+      "./plugins/keep-room",
       "expo-router",
       "expo-asset",
       "expo-status-bar",
@@ -40,7 +41,7 @@
     ],
     "android": {
       "package": "com.marwan.reeffrenzy",
-      "versionCode": 13,
+      "versionCode": 14,
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO"
       ]
