@@ -107,6 +107,17 @@ const AR: Record<string, string> = {
   "COIN MAGNET": "مغناطيس العملات",
   "RAPID FIRE": "إطلاق سريع",
   SHIELD: "درع واق",
+  "DAILY GIFT": "هدية اليوم",
+  "COME BACK TOMORROW": "عد غداً",
+  "COIN UPGRADES": "تطويرات بالعملات",
+  "Coins come from further away": "يجذب العملات من أبعد",
+  "Quick Fins": "زعانف سريعة",
+  "Pearls fire faster": "إطلاق أسرع",
+  "Tough Scales": "حراشف صلبة",
+  "One more heart on every dive": "قلب إضافي دائم",
+  "Twin Pearls": "لؤلؤتان",
+  "Start with two pearls": "ابدأ بلؤلؤتين",
+  MAX: "مكتمل",
 };
 
 /** Level, world and boss names. */

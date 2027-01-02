@@ -25,8 +25,6 @@ export const BOMBS = [
 /** Upgrades: one is worn at a time. */
 export const PERKS = [
   { id: "none", name: "Plain", about: "No upgrade" },
-  { id: "armor", name: "Shell Armor", about: "One more heart" },
-  { id: "magnet", name: "Coin Magnet", about: "Draws coins from afar" },
   { id: "turbo", name: "Turbo Fins", about: "Dash twice as often" },
   { id: "fuse", name: "Quick Fuse", about: "Bombs twice as often" },
   { id: "luck", name: "Lucky Chest", about: "Longer coin rain" },
@@ -41,6 +39,15 @@ export type BombId = (typeof BOMBS)[number]["id"];
 export type PerkId = (typeof PERKS)[number]["id"];
 export type Loadout = { hero: HeroId; weapon: WeaponId; bomb: BombId; perk: PerkId };
 export const DEFAULT_LOADOUT: Loadout = { hero: "clown", weapon: "pearl", bomb: "water", perk: "none" };
+/** Bought with the coins of past dives, level by level, and always worn. */
+export type Upgrades = { magnet: number; rapid: number; hearts: number; power: number };
+export const NO_UPGRADES: Upgrades = { magnet: 0, rapid: 0, hearts: 0, power: 0 };
+export const UPGRADES: { id: keyof Upgrades; name: string; about: string; prices: number[] }[] = [
+  { id: "magnet", name: "Coin Magnet", about: "Coins come from further away", prices: [100, 300, 700] },
+  { id: "rapid", name: "Quick Fins", about: "Pearls fire faster", prices: [150, 400, 900] },
+  { id: "hearts", name: "Tough Scales", about: "One more heart on every dive", prices: [300, 800] },
+  { id: "power", name: "Twin Pearls", about: "Start with two pearls", prices: [600] },
+];
 export const BOMB_COOLDOWN = 4;
 export const DASH_SECONDS = 0.22;
 export const DASH_SPEED = 330;

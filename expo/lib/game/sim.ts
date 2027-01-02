@@ -3,7 +3,7 @@ import { RECTS, SPR } from "./atlas";
 import { FOES, SPINES, STONES, type FoeName } from "./foes";
 import { JUNK, type JunkName } from "./junk";
 import { REEF } from "./reef";
-import { BOMB_COOLDOWN, BOMBS, DASH_COOLDOWN, DASH_SECONDS, DASH_SPEED, DEFAULT_LOADOUT, WEAPONS, type BombId, type FriendId, type Loadout, type WeaponId } from "./gear";
+import { BOMB_COOLDOWN, BOMBS, DASH_COOLDOWN, DASH_SECONDS, DASH_SPEED, DEFAULT_LOADOUT, WEAPONS, type BombId, type FriendId, type Loadout, type Upgrades, type WeaponId, NO_UPGRADES } from "./gear";
 import { getLevel, isEndless, LEVELS, type CoinShape, type EnemyKind, type Level } from "./levels";
 
 export type Difficulty = "easy" | "normal" | "hard";
@@ -42,7 +42,7 @@ export function crabY(s: { floorY: number; scroll: number; level?: { world: numb
 /** Those of the first three worlds that walk the seabed. */
 export const WALKERS = new Set<string>(["lobster", "cone", "scorpcrab"]);
 /** Where a walker's centre sits so that its foot rests on the sand. */
-const walkY = (s: Sim, kind: string, x: number) => crabY(s, x) + 10 - REEF[kind].dh / 2;
+const walkY = (s: Sim, kind: string, _x: number) => s.floorY + 30 - REEF[kind].dh / 2;
 const foe = (kind: Kind) => (kind in FOES ? FOES[kind as FoeName] : kind in JUNK ? JUNK[kind as JunkName] : undefined);
 /** The line the junk world's walkers stand on. */
 const junkGround = (s: Sim) => s.floorY + 12;
@@ -50,9 +50,14 @@ const junkGround = (s: Sim) => s.floorY + 12;
 const standY = (s: Sim, x: number) => crabY(s, x) + 10 - FOES.mantis.foot;
 /** The height the pearls and the fish meet: low walkers stay reachable. */
 const hitY = (s: Sim, e: Enemy) => (e.kind === "crab" || e.kind === "mantis" || e.kind === "hermit" || WALKERS.has(e.kind) ? Math.min(e.y, s.floorY - 4) : e.y);
-const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number }> = {
-  // The old whale's young, drawn as it is, small.
-  calf: { spr: -1, flash: -1, hp: 3, score: 90 },
+export type Tint = "blue" | "green" | "teal" | "red";
+const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: number; alt?: number; tint?: Tint; size?: number }> = {
+  // Fish of the atlas, wearing other colours.
+  dart: { spr: SPR.piranha, flash: SPR.piranha_f, hp: 2, score: 90, tint: "blue" },
+  stalker: { spr: SPR.angler, flash: SPR.angler_f, hp: 5, score: 260, tint: "green" },
+  splitter: { spr: SPR.jelly, flash: SPR.jelly_f, hp: 3, score: 150, tint: "teal", size: 1.35 },
+  jellet: { spr: SPR.jelly, flash: SPR.jelly_f, hp: 1, score: 40, tint: "teal", size: 0.75 },
+  tracker: { spr: SPR.mine, flash: SPR.mine_f, hp: 3, score: 120, tint: "red" },
   // Creatures with spr -1 are drawn from foes.png.
   archer: { spr: -1, flash: -1, hp: 5, score: 170 },
   hagfish: { spr: -1, flash: -1, hp: 7, score: 200 },
@@ -74,7 +79,6 @@ const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: 
   crownjelly: { spr: -1, flash: -1, hp: 8, score: 220 },
   lantern: { spr: -1, flash: -1, hp: 10, score: 240 },
   viper: { spr: -1, flash: -1, hp: 8, score: 230 },
-  dragon: { spr: -1, flash: -1, hp: 10, score: 250 },
   squid: { spr: -1, flash: -1, hp: 7, score: 210 },
   scorpcrab: { spr: -1, flash: -1, hp: 12, score: 260 },
   cuttle: { spr: -1, flash: -1, hp: 6, score: 190 },
@@ -83,7 +87,7 @@ const KINDS: Record<EnemyKind, { spr: number; flash: number; hp: number; score: 
   shark: { spr: -1, flash: -1, hp: 22, score: 300 },
   stonepuff: { spr: -1, flash: -1, hp: 6, score: 190 },
   orca: { spr: -1, flash: -1, hp: 14, score: 400 },
-  sword: { spr: -1, flash: -1, hp: 5, score: 170 },
+  sword: { spr: -1, flash: -1, hp: 14, score: 260 },
   lion: { spr: -1, flash: -1, hp: 6, score: 180 },
   octopus: { spr: -1, flash: -1, hp: 18, score: 210 },
   drone: { spr: -1, flash: -1, hp: 6, score: 190 },
@@ -106,12 +110,11 @@ const GUNS: Record<string, { speed: number; sway: number; rest: number; v: numbe
   lobster: { speed: 0, sway: 0, rest: 2.4, v: 72, spread: [0] },
   cone: { speed: 0, sway: 0, rest: 2.6, v: 125, spread: [0], art: "harpoon" },
   coralfish: { speed: 28, sway: 22, rest: 2.3, v: 84, spread: [-0.16, 0.16], art: "chunk" },
-  crownjelly: { speed: 0, sway: 26, rest: 2.5, v: 68, spread: [0], art: "crownorb", pulse: true },
-  lantern: { speed: 20, sway: 14, rest: 2.4, v: 70, spread: [0], art: "lamp" },
-  viper: { speed: 46, sway: 16, rest: 2.2, v: 140, spread: [0], art: "blade" },
-  dragon: { speed: 26, sway: 18, rest: 2.5, v: 190, spread: [0], art: "redbolt" },
-  squid: { speed: 30, sway: 30, rest: 1.9, v: 90, spread: [0], art: "blueorb" },
-  scorpcrab: { speed: 0, sway: 0, rest: 2.2, v: 76, spread: [0] },
+  crownjelly: { speed: 0, sway: 26, rest: 2.5, v: 102, spread: [0], art: "crownorb", pulse: true },
+  lantern: { speed: 20, sway: 14, rest: 2.4, v: 105, spread: [0], art: "lamp" },
+  viper: { speed: 46, sway: 16, rest: 2.2, v: 210, spread: [0], art: "blade" },
+  squid: { speed: 30, sway: 30, rest: 1.9, v: 135, spread: [0], art: "blueorb" },
+  scorpcrab: { speed: 0, sway: 0, rest: 2.2, v: 114, spread: [0] },
 };
 /** The old whale of the Drowned City is drawn, and hit, larger than its sheet. */
 export const WHALE = 1.2;
@@ -149,6 +152,8 @@ export type Enemy = {
   frame: number;
   /** Seconds an ink bomb still keeps it from attacking. */
   stun: number;
+  tint?: Tint;
+  size?: number;
   /** The Junk King once its junk has fallen off. */
   bare?: boolean;
 };
@@ -159,7 +164,7 @@ export type Shot = {
   vy: number;
   bolt?: boolean;
   /** Enemy shot: which picture it wears, and which of that picture's variants. */
-  art?: "goldorb" | "lionorb" | "crownorb" | "lamp" | "blueorb" | "harpoon" | "chunk" | "blade" | "redbolt" | "spine" | "pebble" | "bullet" | "glob" | "bigglob" | "urchinball" | "rock" | "scale" | "sting" | "crumb" | "tyre";
+  art?: "goldorb" | "lionorb" | "crownorb" | "lamp" | "blueorb" | "harpoon" | "chunk" | "blade" | "spine" | "pebble" | "bullet" | "glob" | "bigglob" | "urchinball" | "rock" | "scale" | "sting" | "crumb" | "tyre";
   i?: number;
   /** The fish's shot: its weapon, and whom it has already passed through. */
   weapon?: WeaponId;
@@ -175,7 +180,7 @@ export const BOOM_SECONDS = 0.6;
 export type Bag = { x: number; y: number; kind: 0 | 1 | 2; phase: number };
 export const DIZZY_SECONDS = 1.5;
 /** A coin of the chest's rain flies to the fish by itself. */
-export type Pickup = { kind: "coin" | "heart"; x: number; y: number; vx: number; vy: number; t: number; rain?: boolean };
+export type Pickup = { kind: "coin" | "heart" | "shield"; x: number; y: number; vx: number; vy: number; t: number; rain?: boolean };
 /** A friend hiding half out of sight, waiting to be found. */
 export type Hidden = { kind: FriendId; x: number; y: number };
 export type Friend = { x: number; y: number; cd: number };
@@ -192,10 +197,15 @@ export const BOOST_LABELS: Record<BoostId, string> = { speed: "SUPER SPEED", spr
 export const BOOST_SECONDS = 10;
 export type Particle = { spr: number; x: number; y: number; vx: number; vy: number; life: number; max: number; back: boolean };
 export type Column = { x: number; spr: number };
+/** A letter adrift: 0 swims across, 1 sinks from the surface. */
+export type Letter = { i: number; x: number; y: number; mode: 0 | 1 };
+export const WORDS = ["REEF", "STONE", "CORAL", "KRAKEN", "WRECK", "ABYSS", "CITY", "TOWER", "WASTE", "CLEAN"];
+export const ENDLESS_WORD = "PEARL";
+export const wordDone = (s: { word: string; held: number[] }) => s.held.length >= s.word.length;
 export type Phase = "play" | "warn" | "boss" | "bossDown" | "won" | "lost";
 /** `dash` is one tap: the game takes it and clears it. */
 export type Input = { mx: number; my: number; fire: boolean; bomb?: boolean; dash?: boolean };
-export type Fx = "coin" | "hit" | "power" | "heart" | "kill" | "won" | "lost" | "warn" | "whale";
+export type Fx = "coin" | "hit" | "power" | "heart" | "kill" | "won" | "lost" | "warn" | "whale" | "shoot" | "shield" | "block" | "bossDown" | "dash" | "letter" | "word";
 
 export type Sim = {
   level: Level;
@@ -235,6 +245,17 @@ export type Sim = {
   fx: Fx[];
   rng: number;
   loadout: Loadout;
+  /** Levels of the upgrades bought with coins. */
+  up: Upgrades;
+  /** The bubble shield: it takes one blow and bursts. */
+  shield: boolean;
+  /** The word to spell before the dive may end, and which letters are held, oldest first. */
+  word: string;
+  held: number[];
+  letters: Letter[];
+  due: { i: number; at: number }[];
+  wordPaid: boolean;
+  fillerCd: number;
   bombCd: number;
   bombs: Bomb[];
   booms: Boom[];
@@ -253,8 +274,8 @@ export type Sim = {
   clam: Chest | null;
   nextClam: number;
   boost: { id: BoostId; t: number } | null;
-  /** Seconds until the old whale sends its young again. */
-  calfCd: number;
+  /** Seconds until the old whale calls its pod again. */
+  podCd: number;
   /** Seconds of coin rain left. */
   rain: number;
   rainCd: number;
@@ -275,7 +296,7 @@ function rnd(s: Sim): number {
   return s.rng / 4294967296;
 }
 
-export function createSim(levelId: number, difficulty: Difficulty, viewW: number, viewH: number, loadout: Loadout = DEFAULT_LOADOUT): Sim {
+export function createSim(levelId: number, difficulty: Difficulty, viewW: number, viewH: number, loadout: Loadout = DEFAULT_LOADOUT, up: Upgrades = NO_UPGRADES): Sim {
   const level = getLevel(levelId);
   const rules = RULES[difficulty];
   const s: Sim = {
@@ -290,10 +311,10 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     py: viewH * 0.45,
     pvx: 0,
     pvy: 0,
-    hearts: rules.hearts + (loadout.perk === "armor" ? 1 : 0),
-    maxHearts: rules.hearts + (loadout.perk === "armor" ? 1 : 0),
+    hearts: rules.hearts + up.hearts,
+    maxHearts: rules.hearts + up.hearts,
     inv: 0,
-    power: 1,
+    power: Math.min(MAX_POWER, 1 + up.power),
     powerCoins: 0,
     coins: 0,
     score: 0,
@@ -316,6 +337,14 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     fx: [],
     rng: 7919 + levelId * 104729,
     loadout,
+    up,
+    shield: false,
+    word: isEndless(levelId) ? ENDLESS_WORD : WORDS[level.id],
+    held: [],
+    letters: [],
+    due: [],
+    wordPaid: false,
+    fillerCd: 0,
     bombCd: 0,
     bombs: [],
     booms: [],
@@ -332,7 +361,7 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
     clam: null,
     nextClam: isEndless(levelId) ? 30 : level.end * 0.28,
     boost: null,
-    calfCd: 4,
+    podCd: 4,
     rain: 0,
     rainCd: 0,
     dash: 0,
@@ -340,6 +369,7 @@ export function createSim(levelId: number, difficulty: Difficulty, viewW: number
   };
   for (let x = viewW * 0.55; x < viewW + 200; x += (level.world === 4 ? 330 : 170) + rnd(s) * 120) s.cols.push({ x, spr: PILLARS[level.world] });
   for (let i = 0; i < 12; i++) ambient(s, rnd(s) * viewW, rnd(s) * viewH);
+  planLetters(s, 5);
   return s;
 }
 
@@ -376,14 +406,16 @@ function spawnEnemy(s: Sim, kind: EnemyKind, y: number, mode = 0, x = s.viewW + 
     spr: def.spr,
     flashSpr: def.flash,
     alt: def.alt,
+    tint: def.tint,
+    size: def.size,
     x,
     y: ly,
     baseY: ly,
     hp,
     maxHp: hp,
     score: def.score,
-    hw: kind === "calf" ? 12 : REEF[kind] ? REEF[kind].dw * 0.34 : (foe(kind)?.hw ?? sw(def.spr) * 0.36),
-    hh: kind === "calf" ? 7 : REEF[kind] ? REEF[kind].dh * 0.32 : (foe(kind)?.hh ?? sh(def.spr) * 0.34),
+    hw: REEF[kind] ? REEF[kind].dw * 0.34 : (foe(kind)?.hw ?? sw(def.spr) * 0.36 * (def.size ?? 1)),
+    hh: REEF[kind] ? REEF[kind].dh * 0.32 : (foe(kind)?.hh ?? sh(def.spr) * 0.34 * (def.size ?? 1)),
     frame: 0,
     stun: 0,
     t: 0,
@@ -482,9 +514,72 @@ function ring(s: Sim, x: number, y: number, n: number, speed: number, offset = 0
   }
 }
 
+/** Spreads the letters of the word along what is left of the level. */
+function planLetters(s: Sim, from: number) {
+  const n = s.word.length;
+  const span = isEndless(s.level.id) ? n * 8 : s.level.end - 6 - from;
+  const gap = Math.max(3, span / n);
+  s.due = Array.from({ length: n }, (_, i) => ({ i, at: s.t + from + i * gap }));
+}
+
+function loseLetter(s: Sim) {
+  if (s.phase !== "play") return;
+  const i = s.held.pop();
+  if (i !== undefined) s.due.push({ i, at: s.t + 2.5 });
+}
+
+function updateLetters(s: Sim, dt: number) {
+  if (s.phase !== "play") {
+    s.letters.length = 0;
+    return;
+  }
+  for (let k = s.due.length - 1; k >= 0; k--) {
+    const d = s.due[k];
+    // Once the level has run out, the missing letters do not keep the fish waiting.
+    if (s.t < d.at && !(s.t > s.level.end && s.letters.length === 0)) continue;
+    const mode = (d.i % 2) as 0 | 1;
+    const y = mode === 1 ? -8 : laneY(s, 0.15 + rnd(s) * 0.7);
+    s.letters.push({ i: d.i, x: mode === 1 ? s.viewW * (0.55 + rnd(s) * 0.35) : s.viewW + 12, y, mode });
+    s.due.splice(k, 1);
+  }
+  for (let k = s.letters.length - 1; k >= 0; k--) {
+    const l = s.letters[k];
+    l.x -= s.level.speed * (l.mode === 1 ? 0.5 : 0.8) * dt;
+    if (l.mode === 1) l.y = Math.min(s.floorY - 16, l.y + 30 * dt);
+    if (Math.abs(l.x - s.px) < 16 && Math.abs(l.y - s.py) < 15) {
+      s.letters.splice(k, 1);
+      s.held.push(l.i);
+      s.score += 50;
+      puff(s, l.x, l.y, 6, SPR.spark, 55);
+      if (!wordDone(s)) s.fx.push("letter");
+      else {
+        s.fx.push("word");
+        if (!s.wordPaid) {
+          s.wordPaid = true;
+          s.coins += 20;
+          s.score += 500;
+          if (s.hearts < s.maxHearts) s.hearts += 1;
+        }
+      }
+    } else if (l.x < -16) {
+      s.letters.splice(k, 1);
+      s.due.push({ i: l.i, at: s.t + 4 });
+    }
+  }
+}
+
 /** One heart lost, a short spell of safety, and one step of firepower gone. */
 export function hurt(s: Sim): boolean {
   if (s.inv > 0 || s.dash > 0 || s.boost?.id === "shield" || s.phase === "won" || s.phase === "lost" || s.phase === "bossDown") return false;
+  if (s.shield) {
+    // The bubble takes the blow and bursts.
+    s.shield = false;
+    s.inv = 0.8;
+    s.fx.push("block");
+    puff(s, s.px, s.py, 10, SPR.bub_m, 80);
+    return true;
+  }
+  loseLetter(s);
   s.hearts -= 1;
   s.inv = INVULNERABLE_SECONDS;
   s.power = Math.max(1, s.power - 1);
@@ -525,10 +620,16 @@ function kill(s: Sim, e: Enemy) {
   if (e.kind === "boss") return;
   // A sponge bursts, and its crumbs fly every way.
   if (e.kind === "sponge") burst(s, e, "crumb", 10, 72);
-  const drops = e.kind === "piranha" ? 1 : 2;
+  if (e.kind === "splitter")
+    for (const d of [-14, 14]) {
+      const child = spawnEnemy(s, "jellet", 0.5, 0, e.x + 4);
+      child.y = child.baseY = Math.max(TOP, Math.min(s.floorY - 18, e.y + d));
+    }
+  const drops = e.kind === "piranha" || e.kind === "jellet" ? 1 : 2;
   for (let i = 0; i < drops; i++)
     s.pickups.push({ kind: "coin", x: e.x, y: e.y, vx: 20 + rnd(s) * 30, vy: -30 + rnd(s) * 60, t: 0 });
   if (s.hearts < s.maxHearts && rnd(s) < rules.heartDrop) s.pickups.push({ kind: "heart", x: e.x, y: e.y, vx: 0, vy: 0, t: 0 });
+  else if (!s.shield && e.kind !== "piranha" && rnd(s) < 0.14) s.pickups.push({ kind: "shield", x: e.x, y: e.y, vx: 0, vy: 0, t: 0 });
 }
 
 function damage(s: Sim, e: Enemy, n: number) {
@@ -540,6 +641,7 @@ function damage(s: Sim, e: Enemy, n: number) {
   if (e.kind === "boss") {
     if (s.level.world === 4) e.frame = 11;
     s.phase = "bossDown";
+    s.fx.push("bossDown");
     s.phaseT = 0;
     s.eshots.length = 0;
     s.shake = 0.6;
@@ -693,15 +795,15 @@ function updateBoss(s: Sim, e: Enemy, dt: number) {
     return;
   }
   const span = (s.floorY - TOP) * 0.3;
-  // The old whale also sends out five of its young, which rush the fish.
+  // The old whale also calls five of the charging whales of its streets.
   if (world === 3 && e.mode === 1) {
-    s.calfCd -= dt * rules.enemyFire;
-    if (s.calfCd <= 0 && !s.enemies.some((o) => o.kind === "calf")) {
-      s.calfCd = 8;
+    s.podCd -= dt * rules.enemyFire;
+    if (s.podCd <= 0 && !s.enemies.some((o) => o.kind === "orca")) {
+      s.podCd = 10;
       for (let i = 0; i < 5; i++) {
-        const calf = spawnEnemy(s, "calf", 0.08 + i * 0.21, 0, e.x - 20);
-        calf.y = e.y;
-        calf.cd = 0.8 + i * 0.22;
+        const orca = spawnEnemy(s, "orca", 0.08 + i * 0.21, 0, e.x - 20);
+        orca.hp = orca.maxHp = Math.max(1, Math.ceil(4 * rules.enemyHp));
+        orca.cd = 0.8 + i * 0.4;
       }
       s.fx.push("whale");
     }
@@ -980,17 +1082,6 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
     case "boss":
       updateBoss(s, e, dt);
       break;
-    case "calf":
-      e.cd -= dt;
-      if (e.cd > 0) {
-        // Fanning out ahead of its mother before the rush.
-        e.y += (e.baseY - e.y) * Math.min(1, dt * 4);
-        e.x -= 24 * dt;
-      } else {
-        e.x -= 185 * spd * dt;
-        e.y += Math.max(-30, Math.min(30, s.py - e.y)) * dt * 0.8;
-      }
-      break;
     case "piranha":
       e.x -= (72 + e.seed * 20) * spd * dt;
       if (e.mode === 1) e.baseY += Math.sign(s.py - e.baseY) * Math.min(Math.abs(s.py - e.baseY), 34 * spd * dt);
@@ -1180,7 +1271,6 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
     case "coralfish":
     case "lantern":
     case "viper":
-    case "dragon":
     case "squid":
     case "boxjelly":
     case "lionjelly":
@@ -1195,7 +1285,7 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
       } else {
         // Jellyfish move in pulses, the rest cruise.
         e.x -= (g.pulse ? 10 + 30 * Math.max(0, Math.sin(e.t * 3)) : g.speed) * spd * dt;
-        e.y = clampY(s, e.baseY + Math.sin(e.t * (g.pulse ? 1.3 : 1.8) + e.seed * 6) * g.sway);
+        e.y = Math.min(clampY(s, e.baseY + Math.sin(e.t * (g.pulse ? 1.3 : 1.8) + e.seed * 6) * g.sway), s.floorY - REEF[e.kind].dh * 0.4);
       }
       e.cd -= dt * rules.enemyFire;
       if (e.cd <= 0 && e.x < s.viewW - 16 && e.x > s.px + 30) {
@@ -1233,6 +1323,60 @@ function updateEnemy(s: Sim, e: Enemy, dt: number) {
         e.cd = 2.7;
         ring(s, e.x, e.y, 4, 46, Math.PI / 4);
       }
+      break;
+    case "tracker":
+      // A mine that steers itself after the fish.
+      e.x -= s.level.speed * 1.15 * dt;
+      e.baseY = toward(e.baseY, s.py, 22 * spd * dt);
+      e.y = e.baseY + Math.sin(e.t * 2 + e.seed * 6) * 3;
+      break;
+    case "dart": {
+      // It lines up, blinks, and shoots itself across the screen.
+      const hold = s.viewW - 44 - e.seed * 30;
+      if (e.mode === 0) {
+        e.x -= 90 * dt;
+        e.baseY = toward(e.baseY, s.py, 60 * spd * dt);
+        if (e.x <= hold && e.t > 1.1) {
+          e.mode = 1;
+          e.cd = 0.45 / spd;
+        }
+      } else if (e.mode === 1) {
+        e.x += 10 * dt;
+        e.cd -= dt;
+        e.flash = (e.t * 12) % 2 < 1 ? 0.04 : 0;
+        if (e.cd <= 0) e.mode = 2;
+      } else e.x -= 280 * spd * dt;
+      e.y = e.baseY;
+      break;
+    }
+    case "stalker": {
+      // It keeps its distance, dodges pearls and aims where the fish is going.
+      const hold = s.viewW - 54 - e.seed * 40;
+      if (e.t < 9 && e.x > hold) e.x -= 60 * dt;
+      else if (e.t >= 9) e.x -= 70 * spd * dt;
+      const danger = s.shots.find((p) => p.x < e.x && e.x - p.x < 80 && Math.abs(p.y - e.y) < e.hh + 8);
+      if (danger) e.baseY += (e.y >= danger.y ? 70 : -70) * spd * dt;
+      else e.baseY = toward(e.baseY, s.py, 12 * spd * dt);
+      e.baseY = Math.max(TOP + 10, Math.min(s.floorY - 24, e.baseY));
+      e.y = e.baseY + Math.sin(e.t * 1.2 + e.seed * 6) * 6;
+      e.cd -= dt * rules.enemyFire;
+      if (e.cd <= 0 && e.t < 9 && e.x <= hold + 4) {
+        e.cd = 1.5;
+        const x = e.x - 14;
+        const time = Math.hypot(s.px - x, s.py - e.y) / 92;
+        const a = Math.atan2(s.py + s.pvy * time * 0.5 - e.y, s.px + s.pvx * time * 0.5 - x);
+        s.eshots.push({ x, y: e.y, vx: Math.cos(a) * 92, vy: Math.sin(a) * 92 });
+      }
+      break;
+    }
+    case "splitter":
+      e.x -= 22 * spd * dt;
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 1.3 + e.seed * 6) * 22);
+      break;
+    case "jellet":
+      e.x -= 52 * spd * dt;
+      e.baseY = toward(e.baseY, s.py, 26 * spd * dt);
+      e.y = clampY(s, e.baseY + Math.sin(e.t * 4 + e.seed * 6) * 8);
       break;
     case "mine":
       e.x -= s.level.speed * dt;
@@ -1273,6 +1417,7 @@ export function step(s: Sim, dtRaw: number, input: Input) {
       s.dash = DASH_SECONDS;
       s.dashCd = DASH_COOLDOWN / (s.loadout.perk === "turbo" ? 2 : 1);
       puff(s, s.px - 10, s.py, 8, SPR.bub_m, 45);
+      s.fx.push("dash");
     }
     input.dash = false;
     s.dashCd -= dt;
@@ -1312,7 +1457,8 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   s.fireCd -= dt;
   if (live && input.fire && s.fireCd <= 0) {
     const w = WEAPONS.find((v) => v.id === s.loadout.weapon)!;
-    s.fireCd = w.cooldown * (s.boost?.id === "rapid" ? 0.45 : 1);
+    s.fireCd = w.cooldown * (1 - 0.12 * s.up.rapid) * (s.boost?.id === "rapid" ? 0.45 : 1);
+    s.fx.push("shoot");
     const x = s.px + 14;
     const volley = s.power === 1 ? [[0, 0]] : s.power === 2 ? [[-4, 0], [4, 0]] : [[0, 0], [-3, -52], [3, 52]];
     if (s.boost?.id === "spread") for (const vy of [-90, -45, 45, 90]) s.shots.push({ x, y: s.py, vx: w.speed - 16, vy, weapon: w.id });
@@ -1335,7 +1481,17 @@ export function step(s: Sim, dtRaw: number, input: Input) {
         if (s.hearts < s.maxHearts) s.pickups.push({ kind: "heart", x: s.viewW + 16, y: laneY(s, e.y), vx: 0, vy: 0, t: 0 });
       } else spawnEnemy(s, e.kind, e.y, e.mode ?? 0);
     }
-    if (s.next >= ev.length && s.t > s.level.end) {
+    if (s.next >= ev.length && s.t > s.level.end && !wordDone(s)) {
+      // The word is not spelled yet: the water stays busy until it is.
+      s.fillerCd -= dt;
+      if (s.fillerCd <= 0) {
+        s.fillerCd = 5;
+        const kind: EnemyKind = s.level.world === 4 ? "sponge" : "piranha";
+        spawnEnemy(s, kind, 0.25);
+        spawnEnemy(s, kind, 0.7);
+        for (let i = 0; i < 5; i++) s.pickups.push({ kind: "coin", x: s.viewW + 16 + i * 16, y: laneY(s, 0.5), vx: 0, vy: 0, t: i * 0.12 });
+      }
+    } else if (s.next >= ev.length && s.t > s.level.end) {
       if (s.level.boss) {
         s.phase = "warn";
         s.phaseT = 0;
@@ -1373,6 +1529,17 @@ export function step(s: Sim, dtRaw: number, input: Input) {
   updateGear(s, dt, input, live);
   updateFinds(s, dt, live);
   updateBags(s, dt, live);
+  updateLetters(s, dt);
+  // An endless dive starts the word again a while after it is spelled.
+  if (isEndless(s.level.id) && wordDone(s)) {
+    s.fillerCd += dt;
+    if (s.fillerCd > 20) {
+      s.fillerCd = 0;
+      s.held.length = 0;
+      s.wordPaid = false;
+      planLetters(s, 2);
+    }
+  }
 
   // The fish's shots against enemies.
   for (let i = s.shots.length - 1; i >= 0; i--) {
@@ -1444,16 +1611,19 @@ export function step(s: Sim, dtRaw: number, input: Input) {
     const dy = s.py - c.y;
     const d2 = dx * dx + dy * dy;
     const magnet = s.boost?.id === "magnet";
-    const pull = c.rain ? (c.t > 0.8 ? 2000 : 13) : magnet ? 170 : s.loadout.perk === "magnet" ? 90 : 34;
+    const pull = c.rain ? (c.t > 0.8 ? 2000 : 13) : magnet ? 170 : 34 * (1 + 0.45 * s.up.magnet);
     if (alive && d2 < pull * pull) {
       const d = Math.sqrt(d2) || 1;
-      const v = c.rain ? 300 : magnet ? 260 : 130;
+      const v = c.rain ? 300 : magnet ? 260 : 130 + 40 * s.up.magnet;
       c.x += (dx / d) * v * dt;
       c.y += (dy / d) * v * dt;
     }
     if (alive && d2 < 13 * 13) {
       if (c.kind === "coin") collectCoin(s);
-      else {
+      else if (c.kind === "shield") {
+        s.shield = true;
+        s.fx.push("shield");
+      } else {
         if (s.hearts < s.maxHearts) s.hearts += 1;
         else s.score += 100;
         s.fx.push("heart");
@@ -1504,6 +1674,10 @@ export type Hud = {
   boost: BoostId | null;
   boostLeft: number;
   dizzy: boolean;
+  shield: boolean;
+  word: string;
+  /** One mark per letter: "1" held, "0" missing. */
+  got: string;
   phase: Phase;
   /** Boss health in 40 steps, or -1 with no boss in the water. */
   boss: number;
@@ -1523,6 +1697,9 @@ export function readHud(s: Sim): Hud {
     boost: s.boost?.id ?? null,
     boostLeft: s.boost ? Math.ceil(s.boost.t) : 0,
     dizzy: s.dizzy > 0,
+    shield: s.shield,
+    word: s.word,
+    got: Array.from(s.word, (_, i) => (s.held.includes(i) ? "1" : "0")).join(""),
     phase: s.phase,
     boss: s.boss ? Math.max(0, Math.ceil((s.boss.hp / s.boss.maxHp) * 40)) : -1,
     banner: s.t < 2.4,
@@ -1540,6 +1717,8 @@ export function sameHud(a: Hud, b: Hud): boolean {
     a.boost === b.boost &&
     a.boostLeft === b.boostLeft &&
     a.dizzy === b.dizzy &&
+    a.shield === b.shield &&
+    a.got === b.got &&
     a.phase === b.phase &&
     a.boss === b.boss &&
     a.banner === b.banner &&

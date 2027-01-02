@@ -1,5 +1,5 @@
 // Level scripts: what swims in, and when. Pure data, no React Native imports.
-export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "orca" | "sword" | "lion" | "octopus" | "drone" | "turtle" | "seahorse" | "shark" | "stonepuff" | "archer" | "hagfish" | "scalefish" | "sponge" | "porcupine" | "stonefish" | "hermit" | "scorpion" | "shrimp" | "boxjelly" | "lionjelly" | "trigger" | "lobster" | "cone" | "coralfish" | "crownjelly" | "lantern" | "viper" | "dragon" | "squid" | "scorpcrab" | "calf";
+export type EnemyKind = "piranha" | "puffer" | "jelly" | "angler" | "mine" | "eel" | "crab" | "medusa" | "mantis" | "cuttle" | "orca" | "sword" | "lion" | "octopus" | "drone" | "turtle" | "seahorse" | "shark" | "stonepuff" | "archer" | "hagfish" | "scalefish" | "sponge" | "porcupine" | "stonefish" | "hermit" | "scorpion" | "shrimp" | "boxjelly" | "lionjelly" | "trigger" | "lobster" | "cone" | "coralfish" | "crownjelly" | "lantern" | "viper" | "squid" | "scorpcrab" | "dart" | "stalker" | "splitter" | "jellet" | "tracker";
 export type CoinShape = "line" | "arc" | "dip" | "wave" | "diamond";
 
 export type LevelEvent = {
@@ -87,6 +87,7 @@ export const LEVELS: Level[] = [
       s.coins("dip", 0.3, 7);
       s.wave("puffer", [0.5]);
       s.wave("piranha", [0.25, 0.75, 0.25, 0.75], 0.4, 1);
+      s.wave("dart", [0.35, 0.65], 0.8);
       s.coins("diamond", 0.5, 8);
       s.rest(1.5);
     }),
@@ -114,6 +115,8 @@ export const LEVELS: Level[] = [
       s.coins("line", 0.7, 6);
       s.wave("puffer", [0.5]);
       s.wave("piranha", [0.2, 0.8, 0.35, 0.65], 0.4);
+      s.wave("dart", [0.3, 0.7, 0.5], 0.6);
+      s.wave("tracker", [0.5], 1);
       s.coins("diamond", 0.45, 8);
       s.rest(1);
     }),
@@ -146,6 +149,9 @@ export const LEVELS: Level[] = [
       s.also("heart", 0.5, 1);
       s.coins("diamond", 0.55, 8);
       s.wave("piranha", [0.4, 0.5, 0.6, 0.5, 0.4, 0.3], 0.3, 1);
+      s.wave("splitter", [0.35, 0.65], 1.4);
+      s.wave("tracker", [0.3, 0.6], 1.2);
+      s.wave("dart", [0.2, 0.5, 0.8], 0.6);
       s.coins("line", 0.4, 6);
       s.wave("shark", [0.35], 1);
       s.wave("octopus", [0.6], 1);
@@ -178,6 +184,10 @@ export const LEVELS: Level[] = [
       s.wave("mine", [0.25, 0.5, 0.75], 0.7);
       s.wave("trigger", [0.3], 1);
       s.wave("lobster", [0.68], 1);
+      s.wave("splitter", [0.3, 0.7], 1.4);
+      s.wave("stalker", [0.5], 1);
+      s.wave("dart", [0.25, 0.75, 0.5], 0.6);
+      s.wave("tracker", [0.25, 0.5, 0.75], 1);
       s.coins("diamond", 0.45, 8);
       s.rest(1);
     }),
@@ -203,7 +213,6 @@ export const LEVELS: Level[] = [
       s.also("angler", 0.5, 1);
       s.wave("cuttle", [0.35, 0.65], 1.6);
       s.wave("sword", [0.3, 0.7, 0.5], 1.6);
-      s.wave("dragon", [0.3], 1);
       s.wave("squid", [0.68], 1);
       s.wave("scorpcrab", [0.3], 1);
       s.coins("arc", 0.4, 7);
@@ -212,6 +221,10 @@ export const LEVELS: Level[] = [
       s.wave("mine", [0.3, 0.7, 0.5], 0.5);
       s.wave("angler", [0.25, 0.75, 0.5], 1.1);
       s.wave("piranha", [0.5, 0.2, 0.8, 0.5, 0.2, 0.8], 0.3, 1);
+      s.wave("tracker", [0.4], 1);
+      s.wave("stalker", [0.3, 0.7], 1.6);
+      s.wave("dart", [0.2, 0.4, 0.6, 0.8], 0.5);
+      s.wave("splitter", [0.5], 1);
       s.coins("diamond", 0.5, 8);
       s.rest(1.5);
     }),
@@ -233,7 +246,6 @@ export const LEVELS: Level[] = [
       s.wave("sword", [0.2, 0.8], 1.6);
       s.wave("cuttle", [0.4, 0.6], 1.6);
       s.wave("squid", [0.3], 1);
-      s.wave("dragon", [0.68], 1);
       s.wave("scorpcrab", [0.3], 1);
       s.coins("arc", 0.55, 7);
       s.wave("jelly", [0.25, 0.5, 0.75, 0.4, 0.6], 0.5);
@@ -244,6 +256,10 @@ export const LEVELS: Level[] = [
       s.wave("crownjelly", [0.3], 1);
       s.wave("viper", [0.68], 1);
       s.wave("lantern", [0.3], 1);
+      s.wave("stalker", [0.25, 0.75, 0.5], 1.6);
+      s.wave("dart", [0.2, 0.35, 0.5, 0.65, 0.8], 0.45);
+      s.wave("splitter", [0.45], 1);
+      s.wave("tracker", [0.3, 0.7], 1.2);
       s.coins("diamond", 0.5, 8);
       s.rest(1);
     }),
@@ -282,6 +298,7 @@ export const LEVELS: Level[] = [
       s.wave("eel", [0.2, 0.55, 0.8], 1.2);
       s.also("mantis", 1, 1);
       s.also("heart", 0.6, 2);
+      s.wave("mine", [0.3, 0.65], 1.1);
       s.coins("wave", 0.5, 9);
       s.rest(1.5);
     }),
@@ -315,6 +332,7 @@ export const LEVELS: Level[] = [
       s.rest(2);
       s.wave("drone", [0.3, 0.7], 1.2);
       s.wave("medusa", [0.3, 0.7], 0.8);
+      s.wave("mine", [0.2, 0.5, 0.8], 0.8);
       s.coins("line", 0.45, 8);
       s.also("heart", 0.6, 1);
       s.rest(1);
@@ -352,6 +370,7 @@ export const LEVELS: Level[] = [
       s.wave("porcupine", [0.25, 0.75], 1);
       s.wave("stonefish", [0.5], 1);
       s.also("heart", 0.6, 2);
+      s.wave("mine", [0.25, 0.7], 1.1);
       s.coins("wave", 0.5, 9);
       s.rest(1.5);
     }),
@@ -380,6 +399,7 @@ export const LEVELS: Level[] = [
       s.wave("archer", [0.3, 0.7], 1);
       s.also("heart", 0.5, 2);
       s.wave("sponge", [0.25, 0.75], 1);
+      s.wave("mine", [0.2, 0.5, 0.8], 0.8);
       s.coins("line", 0.45, 8);
       s.also("heart", 0.6, 1);
       s.rest(1.5);
