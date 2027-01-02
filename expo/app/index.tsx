@@ -97,7 +97,6 @@ export default function DiveScreen() {
   const corner = (
     <>
       {gift ? <PixelButton label="DAILY GIFT" tone="gold" size={8} onPress={takeGift} /> : undefined}
-      {privacy ? <PixelButton label="AD PRIVACY" tone="quiet" size={7} onPress={privacyOptions} /> : undefined}
       <PixelButton label={language === "ar" ? "English" : "عربي"} tone="quiet" size={10} onPress={() => setLanguage(language === "ar" ? "en" : "ar")} />
     </>
   );
@@ -167,9 +166,19 @@ export default function DiveScreen() {
   );
   const difficulties = (
     <View className={cn("gap-stack", landscape ? "" : "px-margin")}>
-      <PixelText size={8} className="text-muted-foreground">
-        {t("DIFFICULTY")}
-      </PixelText>
+      <View className="flex-row items-center justify-between">
+        <PixelText size={8} className="text-muted-foreground">
+          {t("DIFFICULTY")}
+        </PixelText>
+        {/* Down here so it never squeezes the level tabs. */}
+        {privacy ? (
+          <Pressable accessibilityRole="button" onPress={privacyOptions} hitSlop={12} className="active:opacity-80">
+            <PixelText size={7} className="text-muted-foreground">
+              {t("AD PRIVACY")}
+            </PixelText>
+          </Pressable>
+        ) : undefined}
+      </View>
       <View className="flex-row gap-stack">
         {DIFFICULTIES.map((d) => {
           const on = d === difficulty;
@@ -204,7 +213,7 @@ export default function DiveScreen() {
       <PixelButton label={endless ? "DIVE ENDLESS" : `${t("DIVE")} ${level.code}`} size={14} onPress={dive} className={landscape ? "min-h-[48px]" : "min-h-[56px]"} />
       <View className="flex-row gap-stack">
         <PixelButton label="SHOP" tone="gold" className="flex-1" onPress={() => router.push("/shop")} />
-        <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={8} className="flex-1" onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
+        <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={7} className="flex-1" onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
       </View>
       <View className="flex-row gap-stack">
         <PixelButton label={`${t("MUSIC")} ${progress.music * 100}%`} tone="quiet" size={8} className="flex-1" onPress={() => update({ music: louder(progress.music) })} />
