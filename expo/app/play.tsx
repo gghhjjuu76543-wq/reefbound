@@ -12,10 +12,11 @@ import { PixelText } from "@/components/game/PixelText";
 import { SHOP_ART } from "@/components/game/shopArt";
 import { betweenRuns } from "@/lib/ads";
 import { useLanguage, useT } from "@/lib/i18n";
-import { setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
+import { bossTrack, levelTrack, setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
+import { NO_UPGRADES, type Upgrades } from "@/lib/game/gear";
 import type { Loadout } from "@/lib/game/gear";
 import { getLevel, isEndless, LEVELS } from "@/lib/game/levels";
-import { bestKey, CONTROL_LABELS, loadProgress, recordWin, saveProgress, type Controls } from "@/lib/game/progress";
+import { bankCoins, bestKey, CONTROL_LABELS, loadProgress, recordWin, saveProgress, type Controls } from "@/lib/game/progress";
 import { BOOST_LABELS, DIFFICULTIES, RULES, type Difficulty, type Fx, type Hud, type Input } from "@/lib/game/sim";
 import { attachWebInput } from "@/lib/game/webInput";
 import { impact, success, tick } from "@/lib/haptics";
@@ -63,9 +64,11 @@ export default function PlayScreen() {
   const bombHome = landscape ? { x: fireHome.x - 80, y: fireHome.y - 46 } : { x: fireHome.x - FIRE - BOMB - 12, y: fireHome.y + 30 };
   const [loadout, setLoadout] = useState<Loadout | null>(null);
   const [music, setMusic] = useState(0);
+  const [upgrades, setUpgrades] = useState<Upgrades>(NO_UPGRADES);
   const [controls, setControls] = useState<Controls>(0);
   useEffect(() => {
     loadProgress().then((p) => {
+      setUpgrades(p.upgrades);
       setLoadout(p.loadout);
       setMusic(p.music);
       setSfxVolume(p.sfx);
@@ -232,8 +235,7 @@ export default function PlayScreen() {
 
   const lastCoin = useRef(0);
   const onFx = useCallback((fx: Fx) => {
-    if (fx === "hit" || fx === "won" || fx === "kill" || fx === "whale") sfx(fx);
-    else if (fx === "power" || fx === "heart") sfx("grow");
+    if (fx !== "coin") sfx(fx);
     if (fx === "coin") {
       const now = Date.now();
       if (now - lastCoin.current > 90) {
@@ -241,12 +243,13 @@ export default function PlayScreen() {
         sfx("coin");
         tick();
       }
-    } else if (fx === "hit" || fx === "lost" || fx === "warn") impact();
-    else if (fx === "power" || fx === "won" || fx === "heart") success();
+    } else if (fx === "hit" || fx === "block" || fx === "lost" || fx === "warn") impact();
+    else if (fx === "power" || fx === "won" || fx === "heart" || fx === "word") success();
   }, []);
 
   const won = hud?.phase === "won";
-  useMusic(level.world, !paused && !ended, music);
+  const atBoss = hud?.phase === "warn" || hud?.phase === "boss" || hud?.phase === "bossDown";
+  useMusic(atBoss ? bossTrack(level.world) : levelTrack(levelId), !paused && !ended, music);
   const finalScore = hud?.score ?? 0;
   // An endless dive can only be lost, so its score counts then.
   const counts = won || (endless && hud?.phase === "lost");
@@ -259,6 +262,7 @@ export default function PlayScreen() {
   }, [counts, levelId, difficulty, finalScore]);
 
   const restart = () => {
+    keep();
     touch.current.fires.clear();
     touch.current.bombs.clear();
     touch.current.stick = -1;
@@ -270,6 +274,24 @@ export default function PlayScreen() {
     setRun((r) => r + 1);
   };
   const leave = () => (router.canGoBack() ? router.back() : router.replace("/"));
+  // The coins of a finished dive go to the bank, with a bonus for clearing it. Each dive pays once.
+  const paid = useRef(-1);
+  const coins = hud?.coins ?? 0;
+  useEffect(() => {
+    if (!ended || paid.current === run) return;
+    paid.current = run;
+    bankCoins(coins + (won ? 40 : 0));
+  }, [ended, run, coins, won]);
+  // Leaving or restarting part way keeps what was picked up.
+  const keep = () => {
+    if (paid.current === run || !coins) return;
+    paid.current = run;
+    bankCoins(coins);
+  };
+  // The system's back button leaves too: nothing picked up is lost.
+  const keepRef = useRef(keep);
+  keepRef.current = keep;
+  useEffect(() => () => keepRef.current(), []);
   const next = !endless && levelId + 1 < LEVELS.length ? LEVELS[levelId + 1] : null;
 
   const baseStyle = useAnimatedStyle(() => ({ transform: [{ translateX: baseX.value - STICK - 14 }, { translateY: baseY.value - STICK - 14 }] }));
@@ -286,6 +308,7 @@ export default function PlayScreen() {
         {loadout ? (
           <GameView
           loadout={loadout}
+          upgrades={upgrades}
           key={`${levelId}-${run}`}
           level={levelId}
           difficulty={difficulty}
@@ -418,6 +441,17 @@ export default function PlayScreen() {
             <PixelText size={16}>{t(level.name).toUpperCase()}</PixelText>
           </View>
         ) : undefined}
+        {hud && !ended ? (
+          <View pointerEvents="none" className="mt-stack flex-row items-center justify-center gap-inline" accessible accessibilityLabel={`Letters of ${hud.word}`}>
+            {Array.from(hud.word, (ch, i) => (
+              <View key={i} style={{ width: 16, height: 20 }} className="items-center justify-center rounded-control bg-ink/70">
+                <PixelText size={9} outline={false} className={hud.got[i] === "1" ? "text-gold" : "text-muted-foreground/40"}>
+                  {ch}
+                </PixelText>
+              </View>
+            ))}
+          </View>
+        ) : undefined}
         {hud?.boost && !ended ? (
           <View pointerEvents="none" className="mt-stack items-center">
             <PixelText size={9} className="text-gold">
@@ -461,7 +495,14 @@ export default function PlayScreen() {
                 loadProgress().then((p) => saveProgress({ ...p, controls: next }));
               }}
             />
-            <PixelButton label="LEVELS" tone="quiet" onPress={leave} />
+            <PixelButton
+              label="LEVELS"
+              tone="quiet"
+              onPress={() => {
+                keep();
+                leave();
+              }}
+            />
           </View>
         </View>
       ) : undefined}

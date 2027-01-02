@@ -2,7 +2,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 
-import { BOMBS, DEFAULT_LOADOUT, type Loadout } from "./gear";
+import { BOMBS, DEFAULT_LOADOUT, NO_UPGRADES, PERKS, UPGRADES, type Loadout, type Upgrades } from "./gear";
+import { claimDaily, type Daily } from "./wallet";
 import { LEVELS } from "./levels";
 import type { Difficulty } from "./sim";
 
@@ -20,13 +21,17 @@ export type Progress = {
   sfx: number;
   /** Which on-screen controls are drawn: 0 all, 1 no stick, 2 no stick and no fire button. They still work unseen. */
   controls: Controls;
+  /** Coins kept from past dives, and what they have bought. */
+  bank: number;
+  upgrades: Upgrades;
+  daily: Daily;
 };
 
 export type Controls = 0 | 1 | 2;
 export const CONTROL_LABELS = ["BUTTONS: ALL", "NO STICK", "NO BUTTONS"] as const;
 
 const KEY = "reeffrenzy.progress.v1";
-const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5, controls: 0 };
+const START: Progress = { unlocked: LEVELS.length, best: {}, difficulty: "normal", lastLevel: 0, loadout: DEFAULT_LOADOUT, music: 0.5, sfx: 0.5, controls: 0, bank: 0, upgrades: NO_UPGRADES, daily: { day: "", streak: 0 } };
 
 export const bestKey = (level: number, difficulty: Difficulty) => `${level}:${difficulty}`;
 
@@ -40,6 +45,9 @@ export async function loadProgress(): Promise<Progress> {
     // The weapon shelf is gone: every fish throws pearls.
     p.loadout = { ...DEFAULT_LOADOUT, ...p.loadout, weapon: "pearl" };
     if (!BOMBS.some((b) => b.id === p.loadout.bomb)) p.loadout.bomb = "water";
+    // Shell armour and the coin magnet are bought with coins now.
+    if (!PERKS.some((k) => k.id === p.loadout.perk)) p.loadout.perk = "none";
+    p.upgrades = { ...NO_UPGRADES, ...p.upgrades };
     return p;
   } catch {
     return START;
@@ -65,6 +73,25 @@ export async function recordWin(level: number, difficulty: Difficulty, score: nu
     best: { ...p.best, [key]: Math.max(before, score) },
   });
   return before;
+}
+
+/** Adds the coins of a finished dive to the bank. */
+export async function bankCoins(coins: number): Promise<void> {
+  const p = await loadProgress();
+  await saveProgress({ ...p, bank: p.bank + coins });
+}
+
+/** Buys the next level of an upgrade if the bank covers it; returns what changed, or null. */
+export function buyUpgrade(p: Progress, id: keyof Upgrades): Partial<Progress> | null {
+  const price = UPGRADES.find((u) => u.id === id)?.prices[p.upgrades[id]];
+  if (price === undefined || p.bank < price) return null;
+  return { bank: p.bank - price, upgrades: { ...p.upgrades, [id]: p.upgrades[id] + 1 } };
+}
+
+/** Today's gift, if it has not been taken yet. */
+export function takeDaily(p: Progress): { change: Partial<Progress>; reward: number } | null {
+  const got = claimDaily(p.daily, new Date());
+  return got && { change: { bank: p.bank + got.reward, daily: got.daily }, reward: got.reward };
 }
 
 /** The saved progress, read again each time the screen comes back into view. Starts from the defaults. */

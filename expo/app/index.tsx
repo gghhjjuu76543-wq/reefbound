@@ -9,10 +9,11 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ART } from "@/components/game/art";
 import { PixelButton } from "@/components/game/PixelButton";
 import { PixelText } from "@/components/game/PixelText";
-import { MENU_TRACK, setSfxVolume, useMusic } from "@/lib/game/audio";
+import { setSfxVolume, sfx, useMusic } from "@/lib/game/audio";
 import { ENDLESS, getLevel, isEndless, LEVELS, WORLD_NAMES } from "@/lib/game/levels";
-import { bestKey, useProgress, CONTROL_LABELS, type Controls } from "@/lib/game/progress";
+import { bestKey, takeDaily, useProgress, CONTROL_LABELS, type Controls } from "@/lib/game/progress";
 import { DIFFICULTIES, RULES } from "@/lib/game/sim";
+import { dayKey } from "@/lib/game/wallet";
 import { tick } from "@/lib/haptics";
 import { privacyOptions, privacyRequired } from "@/lib/ads";
 import { setLanguage, useLanguage, useT } from "@/lib/i18n";
@@ -47,7 +48,7 @@ export default function DiveScreen() {
       return () => setFocused(false);
     }, []),
   );
-  useMusic(MENU_TRACK, focused, progress.music);
+  useMusic("menu", focused, progress.music);
   useEffect(() => setSfxVolume(progress.sfx), [progress.sfx]);
   // Off, then four degrees of loudness.
   const louder = (v: number) => (v >= 1 ? 0 : Math.min(1, (Math.floor(v * 4) + 1) / 4));
@@ -64,6 +65,14 @@ export default function DiveScreen() {
   }, [bob, reduce]);
   const fishStyle = useAnimatedStyle(() => ({ transform: [{ translateY: -6 + bob.value * 12 }, { rotate: `${-4 + bob.value * 8}deg` }] }));
 
+  const gift = progress.daily.day < dayKey(new Date());
+  const takeGift = () => {
+    const got = takeDaily(progress);
+    if (!got) return;
+    sfx("star");
+    update(got.change);
+  };
+
   const dive = () => {
     update({ lastLevel: selected });
     router.push({ pathname: "/play", params: { level: String(selected), difficulty } });
@@ -71,7 +80,7 @@ export default function DiveScreen() {
 
   const title = (
     <View className={landscape ? "gap-stack" : "items-center gap-stack"}>
-      <PixelText size={landscape ? 22 : 24} className="text-gold" accessibilityRole="header">
+      <PixelText size={landscape ? 20 : 24} className="text-gold" accessibilityRole="header">
         {t("REEF FRENZY")}
       </PixelText>
       <PixelText size={8} className="text-muted-foreground">
@@ -81,12 +90,13 @@ export default function DiveScreen() {
   );
   const fish = (
     <Animated.View style={fishStyle}>
-      <Image source={ART.fish} style={{ width: landscape ? 120 : 150, height: landscape ? 96 : 120 }} contentFit="contain" accessibilityLabel="Your clownfish" />
+      <Image source={ART.fish} style={{ width: landscape ? 120 : 150, height: landscape ? Math.max(40, Math.min(96, H - 272)) : 120 }} contentFit="contain" accessibilityLabel="Your clownfish" />
     </Animated.View>
   );
   // Language, and the advert choice where the law asks for it. Landscape keeps them beside the tabs.
   const corner = (
     <>
+      {gift ? <PixelButton label="DAILY GIFT" tone="gold" size={8} onPress={takeGift} /> : undefined}
       {privacy ? <PixelButton label="AD PRIVACY" tone="quiet" size={7} onPress={privacyOptions} /> : undefined}
       <PixelButton label={language === "ar" ? "English" : "عربي"} tone="quiet" size={10} onPress={() => setLanguage(language === "ar" ? "en" : "ar")} />
     </>
@@ -191,7 +201,7 @@ export default function DiveScreen() {
   );
   const diveButton = (
     <View className={cn("gap-stack", landscape ? "" : "mx-margin")}>
-      <PixelButton label={endless ? "DIVE ENDLESS" : `${t("DIVE")} ${level.code}`} size={14} onPress={dive} className="min-h-[56px]" />
+      <PixelButton label={endless ? "DIVE ENDLESS" : `${t("DIVE")} ${level.code}`} size={14} onPress={dive} className={landscape ? "min-h-[48px]" : "min-h-[56px]"} />
       <View className="flex-row gap-stack">
         <PixelButton label="SHOP" tone="gold" className="flex-1" onPress={() => router.push("/shop")} />
         <PixelButton label={CONTROL_LABELS[progress.controls]} tone="quiet" size={8} className="flex-1" onPress={() => update({ controls: ((progress.controls + 1) % 3) as Controls })} />
@@ -216,15 +226,15 @@ export default function DiveScreen() {
           className="flex-1 flex-row gap-group"
           style={{ paddingLeft: Math.max(insets.left, 20), paddingRight: Math.max(insets.right, 0), paddingTop: Math.max(insets.top, 16), paddingBottom: Math.max(insets.bottom, 16) }}
         >
-          <ScrollView style={{ width: Math.min(300, W * 0.36), flexGrow: 0 }} contentContainerStyle={{ flexGrow: 1, justifyContent: "space-between", gap: 8 }} showsVerticalScrollIndicator={false}>
+          <View style={{ width: Math.min(300, W * 0.36) }} className="justify-between gap-inline">
             {title}
             <View className="items-center">{fish}</View>
             {diveButton}
-          </ScrollView>
-          <ScrollView className="flex-1" contentContainerStyle={{ gap: 20, flexGrow: 1, justifyContent: "center", paddingRight: 0 }} showsVerticalScrollIndicator={false}>
+          </View>
+          <View className="flex-1 justify-center gap-margin">
             {levels}
             <View className="pr-margin">{difficulties}</View>
-          </ScrollView>
+          </View>
         </View>
       ) : (
         <ScrollView contentContainerStyle={{ paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32, gap: 32, flexGrow: 1, justifyContent: "space-between" }} showsVerticalScrollIndicator={false}>

@@ -4,6 +4,12 @@ import { WHALE_FIRST, whale } from "./scenery";
 import { COINS_PER_POWER, collectCoin, createSim, readHud, DIFFICULTIES, hurt, RULES, step } from "./sim";
 import { BOMBS, PERKS, WEAPONS } from "./gear";
 import { LEVELS } from "./levels";
+import { claimDaily, dailyReward } from "./wallet";
+
+const gather = (s: ReturnType<typeof createSim>) => {
+  s.held = [...s.word].map((_, i) => i);
+  s.letters.length = 0;
+};
 
 test("each difficulty starts with its own number of hearts", () => {
   expect(createSim(0, "easy", 400, 180).hearts).toBe(5);
@@ -44,6 +50,7 @@ test("a level with no boss is cleared once everything has swum past", () => {
   // Keep the fish safe and firing so the script runs to its end.
   for (let i = 0; i < 60 * 150 && s.phase !== "won"; i++) {
     s.inv = 1;
+    gather(s);
     step(s, 1 / 60, { mx: 0, my: Math.sin(i / 40), fire: true });
   }
   expect(s.phase).toBe("won");
@@ -53,6 +60,7 @@ test("a boss level brings its boss after the warning", () => {
   const s = createSim(1, "easy", 400, 180);
   for (let i = 0; i < 60 * 120 && !s.boss; i++) {
     s.inv = 1;
+    gather(s);
     step(s, 1 / 60, { mx: 0, my: Math.sin(i / 40), fire: true });
   }
   expect(s.boss).not.toBeNull();
@@ -69,6 +77,7 @@ test("both city levels can be finished on every difficulty, Leviathan included",
         // Follow whatever is nearest ahead, so the pearls find their mark.
         const goal = s.boss ?? s.enemies.find((e) => e.x > s.px + 20);
         const my = goal ? Math.max(-1, Math.min(1, (goal.y - s.py) / 12)) : Math.sin(i / 40);
+        gather(s);
         step(s, 1 / 60, { mx: 0, my, fire: true });
         for (const e of s.enemies) {
           seen.add(e.kind);
@@ -150,6 +159,7 @@ test("both junk levels can be finished on every difficulty, the Junk King includ
         s.dizzy = 0;
         const goal = s.boss ?? s.enemies.find((e) => e.x > s.px + 20);
         const my = goal ? Math.max(-1, Math.min(1, (Math.min(goal.y, s.floorY - 10) - s.py) / 12)) : Math.sin(i / 40);
+        gather(s);
         step(s, 1 / 60, { mx: 0, my, fire: true });
         for (const e of s.enemies) {
           seen.add(e.kind);
@@ -300,7 +310,7 @@ test("the city keeps green fish in place of the hunters that moved", () => {
 });
 
 test("every creature of the first three worlds shoots, and the clam lends a power", () => {
-  const kinds = ["scorpion", "shrimp", "boxjelly", "lionjelly", "trigger", "lobster", "cone", "coralfish", "crownjelly", "lantern", "viper", "dragon", "squid", "scorpcrab"] as const;
+  const kinds = ["scorpion", "shrimp", "boxjelly", "lionjelly", "trigger", "lobster", "cone", "coralfish", "crownjelly", "lantern", "viper", "squid", "scorpcrab"] as const;
   for (const kind of kinds) {
     const at = LEVELS.find((l) => l.events.some((e) => e.kind === kind))!;
     expect(at).toBeDefined();
@@ -333,16 +343,61 @@ test("a clam's power lasts ten seconds", () => {
   expect(s.boost).toBeNull();
 });
 
-test("the old whale sends five of its young", () => {
+test("the old whale calls five charging whales", () => {
   const s = createSim(7, "normal", 400, 180);
   s.next = s.level.events.length;
   s.t = s.level.end + 1;
   let most = 0;
   for (let i = 0; i < 60 * 20; i++) {
     s.inv = 5;
+    gather(s);
     step(s, 1 / 60, { mx: 0, my: 0, fire: false });
-    most = Math.max(most, s.enemies.filter((e) => e.kind === "calf").length);
+    most = Math.max(most, s.enemies.filter((e) => e.kind === "orca").length);
     for (const e of s.enemies) expect(Number.isFinite(e.x + e.y + e.hw)).toBe(true);
   }
   expect(most).toBe(5);
+});
+
+test("a real hit loses one letter, which comes back to be caught again", () => {
+  const s = createSim(0, "normal", 400, 180);
+  gather(s);
+  const n = s.held.length;
+  hurt(s);
+  expect(s.held.length).toBe(n - 1);
+});
+
+test("a level waits for its whole word before it is cleared", () => {
+  const s = createSim(0, "easy", 400, 180);
+  for (let i = 0; i < 60 * 150; i++) {
+    s.inv = 1;
+    s.held = [];
+    s.letters.length = 0;
+    step(s, 1 / 60, { mx: 0, my: 0, fire: true });
+  }
+  expect(s.phase).toBe("play");
+});
+
+test("the bubble shield takes the next hit", () => {
+  const s = createSim(0, "normal", 400, 180);
+  s.shield = true;
+  hurt(s);
+  expect(s.hearts).toBe(4);
+  hurt(s);
+  expect(s.hearts).toBe(4);
+  s.inv = 0;
+  hurt(s);
+  expect(s.hearts).toBe(3);
+});
+
+test("bought upgrades give more hearts and a stronger volley", () => {
+  const s = createSim(0, "normal", 400, 180, undefined, { magnet: 3, rapid: 3, hearts: 2, power: 1 });
+  expect(s.hearts).toBe(6);
+  expect(s.power).toBe(2);
+});
+
+test("the daily gift is given once a day", () => {
+  const a = claimDaily({ day: "", streak: 0 }, new Date(2027, 0, 1))!;
+  expect(a.reward).toBe(dailyReward(1));
+  expect(claimDaily(a.daily, new Date(2027, 0, 1))).toBeNull();
+  expect(claimDaily(a.daily, new Date(2027, 0, 2))!.daily.streak).toBe(2);
 });

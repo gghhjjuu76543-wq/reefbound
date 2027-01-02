@@ -18,16 +18,17 @@ import { useSharedValue } from "react-native-reanimated";
 import { RECTS, SPR } from "@/lib/game/atlas";
 import { CITY } from "@/lib/game/cityAtlas";
 import { FOES, type FoeName } from "@/lib/game/foes";
-import type { Loadout } from "@/lib/game/gear";
+import type { Loadout, Upgrades } from "@/lib/game/gear";
 import { GEAR, type GearName } from "@/lib/game/gearAtlas";
 import { HD } from "@/lib/game/hd";
 import { JUNK, type JunkName } from "@/lib/game/junk";
 import { getLevel, isEndless } from "@/lib/game/levels";
 import { BACKDROP, backdrops, BAG_DEPTHS, BEAM, beams, dimming, driftingBags, fish, HEAPS, ripple, SKYLINE, SURFACE, tiles, whale, type Piece } from "@/lib/game/scenery";
 import { FINE } from "@/lib/game/fine";
+import { GLYPHS } from "@/lib/game/glyphs";
 import { BOOMS, FINDS, REEF } from "@/lib/game/reef";
 import { HERO, JAW, KING } from "@/lib/game/scenes";
-import { chestOpen, createSim, BOOM_SECONDS, INK_SECONDS, WALKERS, WHALE, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim } from "@/lib/game/sim";
+import { chestOpen, createSim, BOOM_SECONDS, INK_SECONDS, WALKERS, WHALE, readHud, resize, sameHud, step, type Difficulty, type Fx, type Hud, type Input, type Sim, type Tint } from "@/lib/game/sim";
 
 import { ART } from "./art";
 
@@ -35,6 +36,7 @@ type Props = {
   level: number;
   difficulty: Difficulty;
   loadout: Loadout;
+  upgrades: Upgrades;
   width: number;
   height: number;
   paused: boolean;
@@ -43,10 +45,23 @@ type Props = {
   onFx: (fx: Fx) => void;
 };
 
-type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint; shade: SkPaint; shadow: SkPaint; ring: SkPaint };
+type Tools = { src: ReturnType<typeof Skia.XYWHRect>; dst: ReturnType<typeof Skia.XYWHRect>; paint: SkPaint; soft: SkPaint; faint: SkPaint; wash: SkPaint; ink: SkPaint; glow: SkPaint; flash: SkPaint; shade: SkPaint; shadow: SkPaint; tile: SkPaint; gold: SkPaint; tints: Record<Tint, SkPaint> };
 
 type Dump = { sheet: SkImage; near: SkImage; surface: SkImage; beam: SkImage };
 type Painted = { light: SkImage; jaw: SkImage; king: SkImage; chest: SkImage; skyline: SkImage; heroes: SkImage; ruins: SkImage; gloom: SkImage; fine: SkImage; reef: SkImage; booms: SkImage };
+
+/** A colour matrix that turns every hue by `deg` degrees. */
+function turn(deg: number): number[] {
+  const a = (deg * Math.PI) / 180;
+  const c = Math.cos(a);
+  const n = Math.sin(a);
+  return [
+    0.213 + c * 0.787 - n * 0.213, 0.715 - c * 0.715 - n * 0.715, 0.072 - c * 0.072 + n * 0.928, 0, 0,
+    0.213 - c * 0.213 + n * 0.143, 0.715 + c * 0.285 + n * 0.14, 0.072 - c * 0.072 - n * 0.283, 0, 0,
+    0.213 - c * 0.213 - n * 0.787, 0.715 - c * 0.715 + n * 0.715, 0.072 + c * 0.928 + n * 0.072, 0, 0,
+    0, 0, 0, 1, 0,
+  ];
+}
 
 const BG_W = 640;
 const BG_H = 180;
@@ -207,25 +222,12 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
 
   for (const k of s.pickups) {
     if (k.kind === "coin") sprite(c, t, atlas, SPR.coin, k.x, k.y + Math.sin(s.t * 5 + k.x * 0.06) * 1.5, Math.max(0.25, Math.abs(Math.cos(s.t * 5 + k.t * 3))), 1);
+    else if (k.kind === "shield") sprite(c, t, atlas, SPR.bub_l, k.x, k.y + Math.sin(s.t * 4) * 2, 2.2 + Math.sin(s.t * 6) * 0.3, 2.2 + Math.sin(s.t * 6) * 0.3);
     else sprite(c, t, atlas, SPR.heart, k.x, k.y + Math.sin(s.t * 4) * 2);
   }
 
   const creature = (e: Sim["enemies"][number]) => {
     const lit = e.flash > 0 || (e.kind === "boss" && e.mode === 2 && (s.t * 14) % 2 < 1);
-    if (e.kind === "calf") {
-      const w = 34;
-      const h = (w * JAW.h) / JAW.w;
-      c.save();
-      c.translate(e.x, e.y);
-      c.rotate(Math.sin(e.t * 9 + e.seed * 6) * 6, 0, 0);
-      smooth(c, t, painted.jaw, 0, 0, JAW.w, JAW.h, -w / 2, -h / 2, w, h);
-      if (e.flash > 0) {
-        t.flash.setAlphaf(0.8);
-        smooth(c, t, painted.jaw, 0, 0, JAW.w, JAW.h, -w / 2, -h / 2, w, h, t.flash);
-      }
-      c.restore();
-      return;
-    }
     if (e.kind === "boss" && s.level.world === 3) {
       // The old whale, swaying as it swims.
       const w = RECTS[SPR.boss3 * 4 + 2] * WHALE;
@@ -287,7 +289,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     }
     const squish = e.kind === "jelly" ? 1 + Math.sin(e.t * 3.4 + e.seed * 6) * 0.08 : 1;
     const frame = e.alt !== undefined && Math.floor(e.t * 5) % 2 === 1 ? e.alt : e.spr;
-    sprite(c, t, atlas, lit ? e.flashSpr : frame, e.x, e.y, 2 - squish, squish);
+    const size = e.size ?? 1;
+    sprite(c, t, atlas, lit ? e.flashSpr : frame, e.x, e.y, (2 - squish) * size, squish * size, e.tint && !lit ? t.tints[e.tint] : t.paint);
   };
   const grounded = (k: string) => k === "crab" || k === "mantis" || k === "hermit" || WALKERS.has(k) || (k === "boss" && s.level.world === 4);
   for (const e of s.enemies) if (!grounded(e.kind)) creature(e);
@@ -298,8 +301,8 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
       const [sx, sy, w, h] = own.frames[0];
       c.save();
       c.translate(p.x, p.y);
-      // Darts, blades and lightning point where they fly (drawn heading left).
-      if (p.art === "harpoon" || p.art === "blade" || p.art === "redbolt") c.rotate((Math.atan2(-p.vy, -p.vx) * 180) / Math.PI + (p.art === "harpoon" ? 28 : p.art === "blade" ? -48 : p.art === "redbolt" ? 45 : 0), 0, 0);
+      // Darts and blades point where they fly (drawn heading left).
+      if (p.art === "harpoon" || p.art === "blade") c.rotate((Math.atan2(-p.vy, -p.vx) * 180) / Math.PI + (p.art === "harpoon" ? 28 : -48), 0, 0);
       smooth(c, t, painted.reef, sx, sy, w, h, -own.dw / 2, -own.dh / 2, own.dw, own.dh);
       c.restore();
     } else if (p.bolt) flying(c, t, foes, FOES.bolt.frames[Math.floor(s.t * 16) % 4], p.x, p.y, p.vx, p.vy);
@@ -344,13 +347,17 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     if (s.loadout.hero === "clown") sprite(c, t, atlas, SPR.fish, 0, 0);
     else {
       const [sx, sy, w, h] = HERO[s.loadout.hero];
-      const [, , gw, gh] = GEAR[`hero_${s.loadout.hero}`];
-      smooth(c, t, painted.heroes, sx, sy, w, h, -gw / HD / 2, -gh / HD / 2, gw / HD, gh / HD);
+      const [, , , gh] = GEAR[`hero_${s.loadout.hero}`];
+      // Each fish keeps the shape of its own picture.
+      const dh = gh / HD;
+      const dw = (dh * w) / h;
+      smooth(c, t, painted.heroes, sx, sy, w, h, -dw / 2, -dh / 2, dw, dh);
     }
     c.restore();
-    if (s.boost?.id === "shield" && (s.boost.t > 2 || (s.t * 8) % 2 < 1)) {
-      t.dst.setXYWH(s.px - 19, s.py - 15, 38, 30);
-      c.drawOval(t.dst, t.ring);
+    // The bubble shield: the clam's lasts ten seconds, a found one until it takes a blow.
+    if (s.shield || (s.boost?.id === "shield" && (s.boost.t > 2 || (s.t * 8) % 2 < 1))) {
+      const k = 5 + Math.sin(s.t * 5) * 0.25;
+      sprite(c, t, atlas, SPR.bub_l, s.px, s.py + Math.sin(s.t * 3) * 1.2, k, k, t.soft);
     }
   }
   if (s.dizzy > 0) bag(s.stuck, s.px + 3, s.py - 3, 0);
@@ -416,6 +423,18 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
     enemyShots();
   }
 
+  // The letters still to be picked up.
+  for (const l of s.letters) {
+    const x = Math.round(l.x) - 5;
+    const y = Math.round(l.y + Math.sin(s.t * 4 + l.i) * 1.5) - 7;
+    t.dst.setXYWH(x - 3, y - 3, 16, 20);
+    c.drawRect(t.dst, t.tile);
+    for (const [cx, cy] of GLYPHS[s.word[l.i]] ?? []) {
+      t.dst.setXYWH(x + cx * 2, y + cy * 2, 2, 2);
+      c.drawRect(t.dst, t.gold);
+    }
+  }
+
   // The octopus's ink hides what is under it, though not completely.
   for (const k of s.inks) {
     const go = Math.min(1, k.t / 0.6);
@@ -435,7 +454,7 @@ function paintScene(c: SkCanvas, t: Tools, s: Sim, atlas: SkImage, bg: SkImage, 
 }
 
 /** The living scene: the simulation runs once per frame and is painted on the pixel grid. */
-function Scene({ level, difficulty, loadout, width, height, paused, input, onHud, onFx }: Props) {
+function Scene({ level, difficulty, loadout, upgrades, width, height, paused, input, onHud, onFx }: Props) {
   const atlas = useImage(ART.atlas2);
   const world = getLevel(level).world;
   // Only this world's pictures are decoded: loading all five made every dive slow to start and heavy to run.
@@ -483,9 +502,17 @@ function Scene({ level, difficulty, loadout, width, height, paused, input, onHud
     shade.setColorFilter(Skia.ColorFilter.MakeBlend(Skia.Color("black"), BlendMode.SrcIn));
     const shadow = Skia.Paint();
     shadow.setColor(Skia.Color("rgba(0, 0, 0, 0.45)"));
-    const ring = Skia.Paint();
-    ring.setColor(Skia.Color("rgba(150, 230, 255, 0.45)"));
-    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow, flash, shade, shadow, ring };
+    const tile = Skia.Paint();
+    tile.setColor(Skia.Color("rgba(2, 16, 15, 0.82)"));
+    const gold = Skia.Paint();
+    gold.setColor(Skia.Color("rgb(255, 210, 63)"));
+    const tinted = (matrix: number[]) => {
+      const p = Skia.Paint();
+      p.setColorFilter(Skia.ColorFilter.MakeMatrix(matrix));
+      return p;
+    };
+    const tints = { blue: tinted(turn(240)), green: tinted(turn(80)), teal: tinted(turn(180)), red: tinted([1.7, 0, 0, 0, 0, 0, 0.6, 0, 0, 0, 0, 0, 0.6, 0, 0, 0, 0, 0, 1, 0]) };
+    return { src: Skia.XYWHRect(0, 0, 1, 1), dst: Skia.XYWHRect(0, 0, 1, 1), paint, soft, faint, wash, ink, glow, flash, shade, shadow, tile, gold, tints };
   }, []);
   const blank = useMemo<SkPicture>(() => {
     const rec = Skia.PictureRecorder();
@@ -496,7 +523,7 @@ function Scene({ level, difficulty, loadout, width, height, paused, input, onHud
 
   const sim = useRef<Sim | null>(null);
   if (sim.current === null) {
-    sim.current = createSim(level, difficulty, viewW, viewH, loadout);
+    sim.current = createSim(level, difficulty, viewW, viewH, loadout, upgrades);
     // No two endless dives run the same.
     if (isEndless(level)) sim.current.rng = Math.floor(Math.random() * 4294967296);
   }

@@ -1,5 +1,6 @@
 import { Pressable, View } from "react-native";
 
+import { sfx } from "@/lib/game/audio";
 import { tick } from "@/lib/haptics";
 import { useT } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,7 @@ export function PixelButton({ label, onPress, tone = "primary", size = 12, class
       disabled={disabled}
       onPress={() => {
         tick();
+        sfx("tap");
         onPress();
       }}
       className={cn("min-h-[48px] rounded-control bg-ink pb-[5px] active:pb-[1px] active:pt-[4px]", disabled && "opacity-50", className)}
