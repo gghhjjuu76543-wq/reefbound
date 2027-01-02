@@ -1,0 +1,400 @@
+01-02 14:52:44.574  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.574  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.574  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.574  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.575  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.576  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.622   523   523 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_154483270 (userId=0)
+01-02 14:52:44.622  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:52:44.622  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:52:44.625  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:52:44.625  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:52:44.625  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.628  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.628  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.628  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.628  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.629  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.629  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.629  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.629  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.629  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.632  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:44.633  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=304563, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:52:44.634  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:52:44.634  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:52:44.634  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=304564, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:52:44.634  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:52:44.634  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=304564, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:52:44.634  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:52:44.634  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:52:44.635  8343  8343 E rwan.reeffrenzy: [SurfaceTexture-0-8343-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:52:45.395   523   523 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_257422032 (userId=0)
+01-02 14:52:45.396  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:52:45.396  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:52:45.396  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:52:45.396  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:52:45.396  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.399  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.400  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.401  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.407  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.830   523   898 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_154483270 (userId=0)
+01-02 14:52:45.832  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=STOPPED(1), position=1099, buffered position=1090, speed=0.0, updated=305764, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:52:45.832  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:52:45.832  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:52:45.833  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:52:45.833  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:52:45.833  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:52:45.833  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:52:45.833  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=STOPPED(1), position=1099, buffered position=1090, speed=0.0, updated=305764, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:52:45.833  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:52:45.833  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:52:45.833  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.834  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.835  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.845  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.845  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.845  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.845  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.845  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.846  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.846  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.846  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.846  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.847  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.847  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.848  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.848  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.848  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.848  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.848  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:45.848  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:48.219  8343  8343 E rwan.reeffrenzy: [SurfaceTexture-0-8343-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:52:49.885  8343  8343 E rwan.reeffrenzy: [SurfaceTexture-0-8343-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:52:55.165   523   537 W ProcessStats: Tracking association SourceState{e347d03 com.marwan.reeffrenzy/10192 BTop #12453} whose proc state 2 is better than process ProcessState{99337cc com.google.android.gms/10128 pkg=com.google.android.gms} proc state 14 (14 skipped)
+01-02 14:52:55.504   523   537 I ActivityManager: Force stopping com.marwan.reeffrenzy appid=10192 user=0: from pid 8659
+01-02 14:52:55.511   523   537 I ActivityManager: Killing 8343:com.marwan.reeffrenzy/u0a192 (adj 0): stop com.marwan.reeffrenzy due to from pid 8659
+01-02 14:52:55.525   523   537 W ActivityTaskManager: Force removing ActivityRecord{ea3c836 u0 com.marwan.reeffrenzy/.MainActivity t14 f}}: app died, no saved state
+01-02 14:52:55.534   835   868 V WindowManagerShell: Transition requested: android.os.BinderProxy@bbc408a TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... flg=0x10000000 pkg=com.marwan.reeffrenzy cmp=com.marwan.reeffrenzy/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity} numActivities=0 lastActiveTime=285201 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@f8db6fb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-02 14:52:55.578   523  2325 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_88831473 (userId=0)
+01-02 14:52:55.579   523   596 I ImeTracker: com.marwan.reeffrenzy:e0b7e511: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 14:52:55.579   523   596 I ImeTracker: com.marwan.reeffrenzy:e0b7e511: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 14:52:55.579   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=230, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:52:55.581   523  2329 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_55749467 (userId=0)
+01-02 14:52:55.581   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=225, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:52:55.581   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=223, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:52:55.583   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=228, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:52:55.583   523  2333 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_9567325 (userId=0)
+01-02 14:52:55.583   523  2197 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_257422032 (userId=0)
+01-02 14:52:55.584   523  1781 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_35131581 (userId=0)
+01-02 14:52:55.585   523  2324 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_167996851 (userId=0)
+01-02 14:52:55.585   523  2328 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_154483270 (userId=0)
+01-02 14:52:55.586   523  1350 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_229397876 (userId=0)
+01-02 14:52:55.587  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.588   523  1398 I MediaSessionStack: removeSession | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_218773762 (userId=0)
+01-02 14:52:55.593  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.593  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.593  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.593  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.593  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.594  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.594  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.606  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.606  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.606  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.606  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.606  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.607  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.607  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.607  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.607  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.608  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.608  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.613   523  2054 I WindowManager: WIN DEATH: Window{12d9b91 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity}
+01-02 14:52:55.615   523  2054 W InputManager-JNI: Input channel object '12d9b91 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 14:52:55.616  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.616  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.616  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.616  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.616  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.616  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.617  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:52:55.619  1013  1013 W AudioMediaPlayerWrapper: The session was destroyed com.marwan.reeffrenzy
+01-02 14:52:55.619  1013  1013 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.marwan.reeffrenzy
+01-02 14:52:55.619  1013  1013 W AudioMediaPlayerWrapper: The session was destroyed com.marwan.reeffrenzy
+01-02 14:52:55.619  1013  1013 D MediaPlayerList: sessionUpdatedCallback(): packageName: com.marwan.reeffrenzy
+01-02 14:52:55.632  1039  1039 D CarrierSvcBindHelper: onHandleForceStop: [com.marwan.reeffrenzy]
+01-02 14:52:55.634   523  2614 V ActivityManager: Got obituary of 8343:com.marwan.reeffrenzy
+01-02 14:52:55.639   523   544 W WindowManager: Failed to deliver inset control state change to w=Window{12d9b91 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:52:55.670   523  2309 I ActivityTaskManager: Add Task{280e337 #14 type=standard A=10192:com.marwan.reeffrenzy} to hidden list because adding Task{c7d5605 #15 type=standard A=10192:com.marwan.reeffrenzy}
+01-02 14:52:55.676   523  2309 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=reeffrenzy:///... flg=0x10000000 pkg=com.marwan.reeffrenzy cmp=com.marwan.reeffrenzy/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 14:52:55.687   523   898 D CoreBackPreview: Window{90f5603 u0 Splash Screen com.marwan.reeffrenzy}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8ca2bb9, mPriority=0, mIsAnimationCallback=false}
+01-02 14:52:55.704   523   544 W WindowManager: Failed to deliver inset control state change to w=Window{12d9b91 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:52:55.714  8674  8674 I rwan.reeffrenzy: Using CollectorTypeCC GC.
+01-02 14:52:55.715   523   553 I ActivityManager: Start proc 8674:com.marwan.reeffrenzy/u0a192 for next-top-activity {com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity}
+01-02 14:52:55.717  8674  8674 W rwan.reeffrenzy: Unexpected CPU variant for x86: x86_64.
+01-02 14:52:55.717  8674  8674 W rwan.reeffrenzy: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 14:52:55.722  8674  8674 E rwan.reeffrenzy: Not starting debugger since process cannot load the jdwp agent.
+01-02 14:52:55.741   523   540 V WindowManager: Sent Transition #20 createdAt=01-02 14:52:55.525 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=14 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... flg=0x10000000 pkg=com.marwan.reeffrenzy cmp=com.marwan.reeffrenzy/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity} numActivities=0 lastActiveTime=285201 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5b31758 Task{280e337 #14 type=standard A=10192:com.marwan.reeffrenzy}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-02 14:52:55.741   523   540 V WindowManager:     info={id=20 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1707529 Task{c7d5605 #15 type=standard A=10192:com.marwan.reeffrenzy}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=15)/@0x201c5f3 sb=Rect(0, 0 - 640, 320) eb=Rect(0, 0 - 640, 320) d=0},{WCT{RemoteToken{5b31758 Task{280e337 #14 type=standard A=10192:com.marwan.reeffrenzy}}} m=CLOSE f=NONE leash=Surface(name=Task=14)/@0xa942635 sb=Rect(0, 0 - 640, 320) eb=Rect(0, 0 - 640, 320) d=0}]}
+01-02 14:52:55.756   523   898 W WindowManager: Exception thrown during dispatchAppVisibility Window{12d9b91 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:52:55.757   523   898 W WindowManager: Failed to deliver inset control state change to w=Window{12d9b91 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:52:55.762  8674  8674 D nativeloader: Configuring clns-6 for other apk /data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/lib/x86_64:/data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.marwan.reeffrenzy
+01-02 14:52:55.780  8674  8674 V GraphicsEnvironment: ANGLE GameManagerService for com.marwan.reeffrenzy: false
+01-02 14:52:55.780  8674  8674 V GraphicsEnvironment: com.marwan.reeffrenzy is not listed in per-application setting
+01-02 14:52:55.793  8674  8674 W SoLoader: Recording new base apk path: /data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk
+01-02 14:52:55.793  8674  8674 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk!/lib/x86_64]]
+01-02 14:52:55.798  8674  8674 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/lib/x86_64 flags = 0]]
+01-02 14:52:55.870   523   898 D CoreBackPreview: Window{47327c2 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@75bbc09, mPriority=0, mIsAnimationCallback=false}
+01-02 14:52:56.007  8674  8702 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class io.invertase.googlemobileads.ReactNativeGoogleMobileAdsNativeAdViewManager
+01-02 14:52:56.009  8674  8702 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class io.invertase.googlemobileads.ReactNativeGoogleMobileAdsMediaViewManager
+01-02 14:52:56.009  8674  8702 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class io.invertase.googlemobileads.ReactNativeGoogleMobileAdsBannerAdViewManager
+01-02 14:52:56.078  8674  8702 I ReactNativeJS: Running "main"
+01-02 14:52:56.080  8674  8702 W ReactNativeJS: ImageBackground is deprecated and will be removed in a future release. Use a View with an absolutely positioned Image instead. See https://reactnative.dev/docs/imagebackground
+01-02 14:52:56.171  8674  8720 W rwan.reeffrenzy: Entry not found
+01-02 14:52:56.215  8674  8726 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.marwan.reeffrenzy/app_webview/variations_seed_new"
+01-02 14:52:56.225   523   898 D ConnectivityService: requestNetwork for uid/pid:10192/8674 activeRequest: null callbackRequest: 231 [NetworkRequest [ REQUEST id=232, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:52:56.228   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=232, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.229   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=232, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.229   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=232, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.229   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=232, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.291   523   553 I ActivityManager: Start proc 8738:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i7 for  {com.marwan.reeffrenzy/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 14:52:56.408  8674  8674 I ReactNative: [GESTURE HANDLER] Initialize gesture handler for root view ig6{76d4911 V.E...... ......ID 0,0-640,320 #1}
+01-02 14:52:56.708   523   540 I ActivityTaskManager: Displayed com.marwan.reeffrenzy/.MainActivity for user 0: +1s47ms
+01-02 14:52:56.784   523  2309 D ConnectivityService: requestNetwork for uid/pid:10192/8674 activeRequest: null callbackRequest: 233 [NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:52:56.785   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.785   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.785   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.787   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.856   523   898 I ImeTracker: com.marwan.reeffrenzy:5dcec7db: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 14:52:56.856   523   898 I ImeTracker: com.marwan.reeffrenzy:5dcec7db: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 14:52:56.872  1532  1532 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.marwan.reeffrenzy fieldId=0 fieldName=null extras=null}, false)
+01-02 14:52:56.905   523   898 D CoreBackPreview: Window{90f5603 u0 Splash Screen com.marwan.reeffrenzy}: Setting back callback null
+01-02 14:52:56.906   523  1877 W InputManager-JNI: Input channel object '90f5603 Splash Screen com.marwan.reeffrenzy (client)' was disposed without first being removed with the input manager!
+01-02 14:52:56.968   523  1877 D ConnectivityService: requestNetwork for uid/pid:10192/8674 activeRequest: null callbackRequest: 236 [NetworkRequest [ REQUEST id=237, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:52:56.969   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=237, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.969   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=237, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.969   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=237, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:56.969   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=237, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:57.031   523  1877 D ConnectivityService: requestNetwork for uid/pid:10192/8674 activeRequest: null callbackRequest: 238 [NetworkRequest [ REQUEST id=239, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:52:57.032   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=239, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:57.032   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=239, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:57.032   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=239, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:57.032   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=239, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:52:57.055  8674  8674 W AdWorker(Defaul: type=1400 audit(0.0:70): avc:  granted  { execute } for  path="/data/data/com.marwan.reeffrenzy/app_pccache/6/DF669A035904711BBC0EA06EC919FF30289C5A3B/pcam.jar" dev="dm-40" ino=344100 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=com.marwan.reeffrenzy
+01-02 14:52:57.091  8674  8848 W GooglePlayServicesUtil: Google Play services out of date for com.marwan.reeffrenzy.  Requires 254730000 but found 231818047
+01-02 14:53:00.934  8674  8896 D ProfileInstaller: Skipping profile installation for com.marwan.reeffrenzy
+01-02 14:53:07.218  8674  8674 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::1@0@com.marwan.reeffrenzy>
+01-02 14:53:15.837   523  2195 I ActivityManager: Force stopping com.marwan.reeffrenzy appid=10192 user=0: from pid 8912
+01-02 14:53:15.842   523  2195 I ActivityManager: Killing 8674:com.marwan.reeffrenzy/u0a192 (adj 0): stop com.marwan.reeffrenzy due to from pid 8912
+01-02 14:53:15.855   523  2195 W ActivityTaskManager: Force removing ActivityRecord{77e2d7c u0 com.marwan.reeffrenzy/.MainActivity t15 f}}: app died, no saved state
+01-02 14:53:15.859   835   868 V WindowManagerShell: Transition requested: android.os.BinderProxy@3f4d96a TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... flg=0x10000000 pkg=com.marwan.reeffrenzy cmp=com.marwan.reeffrenzy/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity} numActivities=0 lastActiveTime=315665 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@b7b0e5b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-02 14:53:15.913  1039  1039 D CarrierSvcBindHelper: onHandleForceStop: [com.marwan.reeffrenzy]
+01-02 14:53:15.937   523  1270 V ActivityManager: Got obituary of 8674:com.marwan.reeffrenzy
+01-02 14:53:15.939   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=232, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:53:15.940   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=237, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:53:15.940   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=234, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:53:15.940   523   764 D ConnectivityService: releasing NetworkRequest [ REQUEST id=239, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ] (release request)
+01-02 14:53:15.946   523   537 I WindowManager: WIN DEATH: Window{47327c2 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity}
+01-02 14:53:15.946   523   537 W InputManager-JNI: Input channel object '47327c2 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity (client)' was disposed without first being removed with the input manager!
+01-02 14:53:15.951   523   537 W WindowManager: Failed to deliver inset control state change to w=Window{47327c2 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:53:15.977   523   536 I ActivityTaskManager: Add Task{c7d5605 #15 type=standard A=10192:com.marwan.reeffrenzy} to hidden list because adding Task{2fe9271 #16 type=standard A=10192:com.marwan.reeffrenzy}
+01-02 14:53:15.977   523   536 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=reeffrenzy:///... flg=0x10000000 pkg=com.marwan.reeffrenzy cmp=com.marwan.reeffrenzy/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 14:53:15.993   523  2327 I ImeTracker: com.marwan.reeffrenzy:70e07c0: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+01-02 14:53:15.993   523  2327 I ImeTracker: com.marwan.reeffrenzy:70e07c0: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 14:53:16.014   523   898 D CoreBackPreview: Window{19443e2 u0 Splash Screen com.marwan.reeffrenzy}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@236bc2e, mPriority=0, mIsAnimationCallback=false}
+01-02 14:53:16.017   523   553 I ActivityManager: Start proc 8925:com.marwan.reeffrenzy/u0a192 for next-top-activity {com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity}
+01-02 14:53:16.028  8925  8925 I rwan.reeffrenzy: Using CollectorTypeCC GC.
+01-02 14:53:16.030  8925  8925 W rwan.reeffrenzy: Unexpected CPU variant for x86: x86_64.
+01-02 14:53:16.030  8925  8925 W rwan.reeffrenzy: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+01-02 14:53:16.037  8925  8925 E rwan.reeffrenzy: Not starting debugger since process cannot load the jdwp agent.
+01-02 14:53:16.070   523   537 W WindowManager: Failed to deliver inset control state change to w=Window{47327c2 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:53:16.072   523   537 W WindowManager: Failed to deliver inset control state change to w=Window{47327c2 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:53:16.074   523   540 V WindowManager: Sent Transition #21 createdAt=01-02 14:53:15.855 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... flg=0x10000000 pkg=com.marwan.reeffrenzy cmp=com.marwan.reeffrenzy/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity} numActivities=0 lastActiveTime=315665 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1707529 Task{c7d5605 #15 type=standard A=10192:com.marwan.reeffrenzy}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+01-02 14:53:16.074   523   540 V WindowManager:     info={id=21 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{bbcebf Task{2fe9271 #16 type=standard A=10192:com.marwan.reeffrenzy}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=16)/@0x169531d sb=Rect(0, 0 - 640, 320) eb=Rect(0, 0 - 640, 320) d=0},{WCT{RemoteToken{1707529 Task{c7d5605 #15 type=standard A=10192:com.marwan.reeffrenzy}}} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0x201c5f3 sb=Rect(0, 0 - 640, 320) eb=Rect(0, 0 - 640, 320) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=Surface(name=WallpaperWindowToken{5403554 token=android.os.Binder@dc445c1})/@0xe1cba19 - rotation-leash)/@0x460ff4 sb=Rect(0, 0 - 640, 320) eb=Rect(0, 0 - 320, 640) d=0 r=1->0:-1}]}
+01-02 14:53:16.100   523  2195 W WindowManager: Exception thrown during dispatchAppVisibility Window{47327c2 u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity EXITING}
+01-02 14:53:16.113  8925  8925 D nativeloader: Configuring clns-6 for other apk /data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/lib/x86_64:/data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.marwan.reeffrenzy
+01-02 14:53:16.140  8925  8925 V GraphicsEnvironment: ANGLE GameManagerService for com.marwan.reeffrenzy: false
+01-02 14:53:16.140  8925  8925 V GraphicsEnvironment: com.marwan.reeffrenzy is not listed in per-application setting
+01-02 14:53:16.180  8925  8925 W SoLoader: Recording new base apk path: /data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk
+01-02 14:53:16.180  8925  8925 I SoLoader: Preparing SO source: DirectApkSoSource[root = [/data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/base.apk!/lib/x86_64]]
+01-02 14:53:16.192  8925  8925 I SoLoader: Preparing SO source: ApplicationSoSource[DirectorySoSource[root = /data/app/~~JVHVgX4lYgaFL70o_K2XWA==/com.marwan.reeffrenzy-CAR-KbPL637_Tf0RRzGR5g==/lib/x86_64 flags = 0]]
+01-02 14:53:16.307   523  2195 D CoreBackPreview: Window{af69dec u0 com.marwan.reeffrenzy/com.marwan.reeffrenzy.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f971fbb, mPriority=0, mIsAnimationCallback=false}
+01-02 14:53:16.454  8925  8954 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class io.invertase.googlemobileads.ReactNativeGoogleMobileAdsNativeAdViewManager
+01-02 14:53:16.456  8925  8954 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class io.invertase.googlemobileads.ReactNativeGoogleMobileAdsMediaViewManager
+01-02 14:53:16.456  8925  8954 W unknown:ViewManagerPropertyUpdater: Could not find generated setter for class io.invertase.googlemobileads.ReactNativeGoogleMobileAdsBannerAdViewManager
+01-02 14:53:16.519  8925  8954 I ReactNativeJS: Running "main"
+01-02 14:53:16.521  8925  8954 W ReactNativeJS: ImageBackground is deprecated and will be removed in a future release. Use a View with an absolutely positioned Image instead. See https://reactnative.dev/docs/imagebackground
+01-02 14:53:16.609  8925  8972 W rwan.reeffrenzy: Entry not found
+01-02 14:53:16.658   523  2195 I MediaSessionStack: addSession to bottom of stack | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_155480151 (userId=0)
+01-02 14:53:16.658   523  2195 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_155480151 (userId=0)
+01-02 14:53:16.660  1013  1013 I MediaPlayerList: Adding wrapped media player: com.marwan.reeffrenzy at key: 2
+01-02 14:53:16.661  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:53:16.661  1013  1013 D MediaPlayerList: setActivePlayer(): setting player to com.marwan.reeffrenzy
+01-02 14:53:16.663  8925  8980 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.marwan.reeffrenzy/app_webview/variations_seed_new"
+01-02 14:53:16.665  1013  1013 I MediaPlayerList: Adding wrapped media player: com.marwan.reeffrenzy at key: 2
+01-02 14:53:16.665  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:53:16.665  1013  1013 D MediaPlayerList: setActivePlayer(): setting player to com.marwan.reeffrenzy
+01-02 14:53:16.665   523   537 I MediaSessionService: tempAllowlistTargetPkgIfPossible callingPackage:com.google.android.bluetooth targetPackage:com.marwan.reeffrenzy reason:MediaSessionRecord:android.support.v4.media.session.command.GET_EXTRA_BINDER [WIU] [FGS]
+01-02 14:53:16.671  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.671  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.672  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336605, actions=7339653, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.672  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336605, actions=7339653, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.673  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336606, actions=7339653, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.673  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336606, actions=7339653, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.674  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.674  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.675  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:53:16.675  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:53:16.683  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336612, actions=7339669, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.684  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.684  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336612, actions=7339669, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.684  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.684  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336614, actions=7339669, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.684  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.684  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=336614, actions=7339669, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.684  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.684  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=0.0, updated=336615, actions=7339669, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.684  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:16.690  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=0.0, updated=336615, actions=7339669, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.694  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:16.771   523   553 I ActivityManager: Start proc 8992:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.marwan.reeffrenzy/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 14:53:16.839  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.839  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.844   523   536 D ConnectivityService: requestNetwork for uid/pid:10192/8925 activeRequest: null callbackRequest: 241 [NetworkRequest [ REQUEST id=242, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:53:16.846   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=242, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:16.846   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=242, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:16.846   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=242, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:16.846   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=242, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:16.848  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.848  1013  1013 V AudioMediaPlayerWrapper: onQueueChanged(): com.marwan.reeffrenzy tried to update with no queue
+01-02 14:53:16.849  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:16.850  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:16.850  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:16.850  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:16.851  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=0.0, updated=336782, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.852  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.852  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PAUSED(2), position=0, buffered position=0, speed=0.0, updated=336782, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.852  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.853   523   536 I MediaFocusControl: requestAudioFocus() from uid/pid 10192/8925 AA=USAGE_UNKNOWN/CONTENT_TYPE_MUSIC clientId=android.media.AudioManager@2a3cbc2cx@1df0dd3 callingPack=com.marwan.reeffrenzy req=2 flags=0x1 sdk=36
+01-02 14:53:16.853   523   536 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_155480151 (userId=0)
+01-02 14:53:16.853  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PAUSED(2), position=0, buffered position=45714, speed=0.0, updated=336784, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.854  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.854  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PAUSED(2), position=0, buffered position=45714, speed=0.0, updated=336784, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.854  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.854  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=45714, speed=1.0, updated=336787, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.854  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:16.854  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:16.854  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=45714, speed=1.0, updated=336787, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.854  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:16.855  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:16.858  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=45714, speed=1.0, updated=336787, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.858  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.858  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=45714, speed=1.0, updated=336787, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:16.858  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:53:16.910  8925  8925 I ReactNative: [GESTURE HANDLER] Initialize gesture handler for root view ig6{66c0a82 V.E...... ......ID 0,0-640,320 #1}
+01-02 14:53:17.176   523   540 I ActivityTaskManager: Displayed com.marwan.reeffrenzy/.MainActivity for user 0: +1s216ms
+01-02 14:53:17.218   523  2309 I ImeTracker: com.marwan.reeffrenzy:cc43eb44: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+01-02 14:53:17.218   523  2309 I ImeTracker: com.marwan.reeffrenzy:cc43eb44: onCancelled at PHASE_SERVER_SHOULD_HIDE
+01-02 14:53:17.225  1532  1532 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.marwan.reeffrenzy fieldId=0 fieldName=null extras=null}, false)
+01-02 14:53:17.304   523  2195 W InputManager-JNI: Input channel object '19443e2 Splash Screen com.marwan.reeffrenzy (client)' was disposed without first being removed with the input manager!
+01-02 14:53:17.486   523   537 D ConnectivityService: requestNetwork for uid/pid:10192/8925 activeRequest: null callbackRequest: 243 [NetworkRequest [ REQUEST id=244, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:53:17.487   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=244, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.487   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=244, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.487   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=244, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.487   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=244, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.496   523   537 D ConnectivityService: requestNetwork for uid/pid:10192/8925 activeRequest: null callbackRequest: 246 [NetworkRequest [ REQUEST id=247, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:53:17.497   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=247, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.497   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=247, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.497   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=247, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.497   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=247, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.613   523   536 D ConnectivityService: requestNetwork for uid/pid:10192/8925 activeRequest: null callbackRequest: 248 [NetworkRequest [ REQUEST id=249, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+01-02 14:53:17.614   523   757 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=249, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.614   523   757 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=249, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.614   523   757 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=249, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.614   523   757 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=249, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.marwan.reeffrenzy UnderlyingNetworks: Null] ]
+01-02 14:53:17.627  8925  8925 W AdWorker(Defaul: type=1400 audit(0.0:71): avc:  granted  { execute } for  path="/data/data/com.marwan.reeffrenzy/app_pccache/6/DF669A035904711BBC0EA06EC919FF30289C5A3B/pcam.jar" dev="dm-40" ino=344100 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=com.marwan.reeffrenzy
+01-02 14:53:17.661  8925  9109 W GooglePlayServicesUtil: Google Play services out of date for com.marwan.reeffrenzy.  Requires 254730000 but found 231818047
+01-02 14:53:20.213  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=3326, buffered position=45714, speed=1.0, updated=340146, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:20.214  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:20.214  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:20.214  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=3326, buffered position=45714, speed=1.0, updated=340146, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:20.214  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:20.214  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:21.486  8925  9126 D ProfileInstaller: Skipping profile installation for com.marwan.reeffrenzy
+01-02 14:53:23.214  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=6323, buffered position=45714, speed=1.0, updated=343147, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:23.215  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:23.215  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:23.215  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=6323, buffered position=45714, speed=1.0, updated=343147, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:23.215  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:23.216  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:24.015  2968  9127 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+01-02 14:53:24.015  2968  9127 W libc    : Access denied finding property "service.adb.tls.port"
+01-02 14:53:26.215  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=9327, buffered position=45714, speed=1.0, updated=346148, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:26.216  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:26.216  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:26.216  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=9327, buffered position=45714, speed=1.0, updated=346148, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:26.216  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:26.216  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:29.217  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=12323, buffered position=45714, speed=1.0, updated=349150, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:29.217  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:29.217  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:29.218  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=12323, buffered position=45714, speed=1.0, updated=349150, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:29.218  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:29.218  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:32.217  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=15332, buffered position=45714, speed=1.0, updated=352150, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:32.218  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:32.218  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:32.218  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=15332, buffered position=45714, speed=1.0, updated=352150, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:32.218  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:32.218  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:35.219  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=18333, buffered position=45714, speed=1.0, updated=355152, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:35.219  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:35.219  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:53:35.220  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=18333, buffered position=45714, speed=1.0, updated=355152, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:53:35.220  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:53:35.220  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy

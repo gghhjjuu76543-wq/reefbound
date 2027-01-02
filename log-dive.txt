@@ -1,0 +1,1500 @@
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.877  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.878  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.879  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.880   523   618 I RescueParty: Starting to observe: [android], updated namespace: companion
+01-02 14:49:36.880   523   549 I PackageWatchdog: Syncing state, reason: observing new packages
+01-02 14:49:36.880   523   549 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+01-02 14:49:36.880   523   549 I PackageWatchdog: Syncing state, reason: updated observers
+01-02 14:49:36.880   523   549 I PackageWatchdog: Saving observer state to file
+01-02 14:49:36.881   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.881   523   523 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+01-02 14:49:36.881  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.881  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.881  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.881  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.881  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.881   523   523 I ExplicitHealthCheckController: Explicit health check service is bound
+01-02 14:49:36.881  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.882  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.883  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.883  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.883  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.883  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.883  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.883   523   523 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+01-02 14:49:36.883   523   523 I ExplicitHealthCheckController: Service initialized, syncing requests
+01-02 14:49:36.883   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.883   523   523 D ExplicitHealthCheckController: Getting health check supported packages
+01-02 14:49:36.883   523  2332 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+01-02 14:49:36.883   523  2332 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+01-02 14:49:36.883   523  2332 D ExplicitHealthCheckController: Getting health check requested packages
+01-02 14:49:36.883   523  2332 I ExplicitHealthCheckController: Explicit health check requested packages []
+01-02 14:49:36.883   523  2332 I ExplicitHealthCheckController: No more health check requests, unbinding...
+01-02 14:49:36.884   523  2332 I ExplicitHealthCheckController: Explicit health check service is unbound
+01-02 14:49:36.884  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.889  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.890  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.890  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.890  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.890  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.890  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.891  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.892  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.894  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.895  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.896  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.896  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.896  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.896  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.896  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.896  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.897  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.897  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.898  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.899  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.900  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.905  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.907  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.908  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.909  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.910  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.911  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.912  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.913  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.914  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.918  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.918  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.918  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.918  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.919  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.919  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.920  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.924  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.927  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.927  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.927  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.927  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.927  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.928  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.928  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.928  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.929  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.929  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.930  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.932  5558  6117 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.933  5558  6117 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.934   523   618 I RescueParty: Starting to observe: [android], updated namespace: backup_and_restore
+01-02 14:49:36.934   523   549 I PackageWatchdog: Syncing state, reason: observing new packages
+01-02 14:49:36.934   523   549 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+01-02 14:49:36.934   523   549 I PackageWatchdog: Syncing state, reason: updated observers
+01-02 14:49:36.934   523   549 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+01-02 14:49:36.934   523   549 I PackageWatchdog: Saving observer state to file
+01-02 14:49:36.940   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.940   523   523 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.940  5558  6141 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.941  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.942   523   523 I ExplicitHealthCheckController: Explicit health check service is bound
+01-02 14:49:36.942   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.942   523   523 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+01-02 14:49:36.942   523   523 I ExplicitHealthCheckController: Not binding to service, service already connecting
+01-02 14:49:36.943  5558  6141 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.943  5558  6141 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.944   523   523 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+01-02 14:49:36.944  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.944   523   523 I ExplicitHealthCheckController: Service initialized, syncing requests
+01-02 14:49:36.944  5558  6141 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.944   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.944  5558  6141 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.944   523   523 D ExplicitHealthCheckController: Getting health check supported packages
+01-02 14:49:36.944  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.944   523  2047 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+01-02 14:49:36.944   523  2047 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+01-02 14:49:36.944   523  2047 D ExplicitHealthCheckController: Getting health check requested packages
+01-02 14:49:36.944  5558  6141 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.944   523  2047 I ExplicitHealthCheckController: Explicit health check requested packages []
+01-02 14:49:36.945   523  2047 I ExplicitHealthCheckController: No more health check requests, unbinding...
+01-02 14:49:36.945   523  2047 I ExplicitHealthCheckController: Explicit health check service is unbound
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.945  5558  6141 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.946  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.948  5558  6141 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.949  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.950  5558  6141 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.950  5558  6141 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.951  5558  6141 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.955  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.955  5558  6141 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.955  5558  6141 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.956  5558  6141 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.956  5558  6141 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.956  5558  6141 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.956  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.957  5558  6126 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.957  5558  6126 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.957  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.957  5558  6126 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.958  5558  6126 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.959  5558  6126 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.959  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.960  5558  6141 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.libraries.consentverifier#com.google.android.gms [CONTEXT service_id=204 ]
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.libraries.consentverifier#com.google.android.gms
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:49:36.961  5558  6141 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 14:49:36.961  5558  6110 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.961  5558  6110 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.963  5558  6110 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.964  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.968   523   618 I RescueParty: Starting to observe: [com.google.android.as, com.google.android.as.oss], updated namespace: device_personalization_services
+01-02 14:49:36.968   523   549 I PackageWatchdog: Syncing state, reason: observing new packages
+01-02 14:49:36.968   523   549 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.as, com.google.android.as.oss]
+01-02 14:49:36.968   523   549 I PackageWatchdog: Syncing state, reason: updated observers
+01-02 14:49:36.968   523   549 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+01-02 14:49:36.968   523   549 I PackageWatchdog: Saving observer state to file
+01-02 14:49:36.971   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.971   523   523 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+01-02 14:49:36.972   523   523 I ExplicitHealthCheckController: Explicit health check service is bound
+01-02 14:49:36.975   523   523 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+01-02 14:49:36.975   523   523 I ExplicitHealthCheckController: Service initialized, syncing requests
+01-02 14:49:36.975   523   523 I PackageWatchdog: Syncing health check requests for packages: {}
+01-02 14:49:36.976   523   523 D ExplicitHealthCheckController: Getting health check supported packages
+01-02 14:49:36.977   523  2332 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+01-02 14:49:36.977   523  2332 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+01-02 14:49:36.977   523  2332 D ExplicitHealthCheckController: Getting health check requested packages
+01-02 14:49:36.978   523  1270 I ExplicitHealthCheckController: Explicit health check requested packages []
+01-02 14:49:36.978   523  1270 I ExplicitHealthCheckController: No more health check requests, unbinding...
+01-02 14:49:36.978   523  1270 I ExplicitHealthCheckController: Explicit health check service is unbound
+01-02 14:49:36.982  5558  6110 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.982  5558  6110 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.982  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.982  5558  6110 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.983  5558  6110 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.984  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.987  5558  6110 I bwir    : updateFromConfigurations using legacy put method [CONTEXT service_id=204 ]
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:36.991  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.icing.mdd#com.google.android.gms [CONTEXT service_id=204 ]
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.icing.mdd#com.google.android.gms
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:49:36.992  5558  6110 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 14:49:36.995   523   550 D OomAdjuster: Not killing cached processes
+01-02 14:49:36.997  5613  6135 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:36.997  5558  6118 I PTCommittedOperation: Receive new configuration for com.google.android.gms.platformconfigurator
+01-02 14:49:36.998  5613  6135 V Backup  : [PhenotypeConfigIO] Phenotype broadcast received for different package
+01-02 14:49:36.998  5613  6135 I SyncIntentOperation: Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }. [CONTEXT service_id=80 ]
+01-02 14:49:36.998  5613  6136 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:36.998  5558  6126 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:36.998  5613  6152 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:36.998  5613  6136 I MdiSyncModule: flag handling is skipping irrelevant intent.
+01-02 14:49:36.999  5613  6152 I MlBenchmarkInstaller: Intent: com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=340 ]
+01-02 14:49:36.999  5613  6152 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.platformconfigurator [CONTEXT service_id=340 ]
+01-02 14:49:36.999  5613  6136 I LocationHistory: [IntentOperation] Handling action com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=314 ]
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:37.000  5613  6152 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+01-02 14:49:37.000  5558  6126 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:37.001  5613  6152 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+01-02 14:49:37.001  5613  6152 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+01-02 14:49:37.001  5558  6126 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:37.001  5558  6126 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:37.001  5558  6126 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:37.001  5558  6126 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:37.001  5558  6126 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:37.001  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:37.007  5558  6126 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:37.007  5558  6126 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:37.007  5558  6126 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:37.007  5558  6126 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:37.007  5558  6126 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:37.007  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.platformconfigurator [CONTEXT service_id=204 ]
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.platformconfigurator
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:49:37.007  5558  6126 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 14:49:37.008  5558  6118 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:37.008  5558  6118 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:37.009  5558  6118 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:37.022  3148  3209 D EGL_emulation: app_time_stats: avg=29.53ms min=6.68ms max=40.60ms count=34
+01-02 14:49:37.085  3148  3148 E rwan.reeffrenzy: [SurfaceTexture-0-3148-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:49:37.085  3148  3148 I RNSkia  : updateAndRelease() failed. The exception above can safely be ignored
+01-02 14:49:37.090   523  2047 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_259901702 (userId=0)
+01-02 14:49:37.090   523  2047 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_259901702 (userId=0)
+01-02 14:49:37.094  3148  6184 D MediaCodec: keep callback message for reclaim
+01-02 14:49:37.095  3148  3148 I ExoPlayerImpl: Init 55713a0 [AndroidXMedia3/1.9.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:37.096  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.096  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.096  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 11
+01-02 14:49:37.096  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.096  3148  6189 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 14:49:37.097  3148  6189 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 14:49:37.097  3148  6189 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 14:49:37.098  3148  3148 I MediaSessionImpl: Init bce4b59 [AndroidXMedia3/1.9.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:37.100  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.100  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.100  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=0
+01-02 14:49:37.100  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.100  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.101  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 11
+01-02 14:49:37.101  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.103  3148  3148 I MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+01-02 14:49:37.103   523  1781 I MediaSessionStack: addSession to bottom of stack | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_89592736 (userId=0)
+01-02 14:49:37.106  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.106  1013  1013 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+01-02 14:49:37.106  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.106  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.107  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.107  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.115  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.115  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.115  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 12
+01-02 14:49:37.115  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.116  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.116  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.116  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 12
+01-02 14:49:37.116  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.117  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.117  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.117  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.117  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.125   396   414 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-02 14:49:37.125   396   414 D AudioFlinger: Client defaulted notificationFrames to 4024 for frameCount 8048
+01-02 14:49:37.125   396   414 D AF::TrackHandle: OpPlayAudio: track:71 usage:1 not muted
+01-02 14:49:37.129  3148  3148 I ExoPlayerImpl: Init 68a5c85 [AndroidXMedia3/1.9.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:37.130  3148  3148 I MediaSessionImpl: Init 46e0b0b [AndroidXMedia3/1.9.1] [emu64xa, sdk_gphone64_x86_64, Google, 34]
+01-02 14:49:37.131   396   414 D audioserver: FGS Logger Transaction failed
+01-02 14:49:37.131   396   414 D audioserver: -129
+01-02 14:49:37.132  3148  3148 I MediaSessionCompat: Couldn't find a unique registered media button receiver in the given context.
+01-02 14:49:37.132   523   898 I MediaSessionStack: addSession to bottom of stack | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_109730949 (userId=0)
+01-02 14:49:37.133  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 12
+01-02 14:49:37.133  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.133  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.133  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.133  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.133  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.133  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.134  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.134  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.134  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.135  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.136  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.136  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.136  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.137  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.137  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.137  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.137  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 12
+01-02 14:49:37.137   396   396 D audioserver: FGS Logger Transaction failed
+01-02 14:49:37.138   396   396 D audioserver: -129
+01-02 14:49:37.138  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.139  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.139  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.140  3148  6278 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+01-02 14:49:37.140  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.141  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.142  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.142  3148  6284 D CCodec  : allocate(c2.android.vorbis.decoder)
+01-02 14:49:37.142  3148  6284 I CCodec  : setting up 'default' as default (vendor) store
+01-02 14:49:37.145  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.145  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.145  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.145  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.145  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.146  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.146  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.143  3148  6284 I CCodec  : Created component [c2.android.vorbis.decoder]
+01-02 14:49:37.147  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.147  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.147  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.147  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117023, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.148  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.148  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.148  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.150  3148  6284 D CCodecConfig: read media type: audio/vorbis
+01-02 14:49:37.151  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=340, speed=1.0, updated=117084, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.152  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:49:37.152   523   898 I MediaSessionStack: onPlaybackStateChanged - Pushing session to top | record: com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_109730949 (userId=0)
+01-02 14:49:37.152   523   898 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_109730949 (userId=0)
+01-02 14:49:37.154  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:49:37.154  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=2, buffered position=340, speed=1.0, updated=117086, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.154  1013  1013 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 14:49:37.154  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.154  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.154  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.154  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 14:49:37.156  1013  1013 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 14:49:37.162  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 14:49:37.162  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.163  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 14:49:37.163  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.163  1013  1013 D MediaControlGattService: updateMediaStateChar
+01-02 14:49:37.163  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.163  1013  1013 D MediaControlGattService: updateMediaStateChar setting to state= 1
+01-02 14:49:37.164  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.164  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.164  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.164  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.164  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=340, speed=1.0, updated=117084, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.164  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:49:37.166  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 14:49:37.167  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 14:49:37.167  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:49:37.167  3148  6284 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 14:49:37.168  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=14, buffered position=340, speed=1.0, updated=117098, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.168  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.168  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=1
+01-02 14:49:37.168  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=340, speed=1.0, updated=117084, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.170  3148  6284 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 14:49:37.170  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:49:37.170  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=340, speed=1.0, updated=117084, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.170  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:49:37.170  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.170  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.170  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.170  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.170  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.170  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.170  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117100, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.170  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.170  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=1 :  play_state=1 :  queue=1
+01-02 14:49:37.170  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.170  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.171  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.171  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.171  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.171  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.175  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.175  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.175  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.175  3148  6284 D CCodecConfig: c2 config diff is Dict {
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 14:49:37.175  3148  6284 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-02 14:49:37.175  3148  6284 D CCodecConfig: }
+01-02 14:49:37.176  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.176  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.176  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.176  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.176  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.176  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117100, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.177  1013  1013 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+01-02 14:49:37.177  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.177  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.177  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.177  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 14:49:37.178  1013  1013 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 14:49:37.178  1013  1013 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 14:49:37.178  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.178  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature TRACK_TITLE(BIT 5) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature TRACK_DURATION(BIT 6) support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature TRACK_DURATION_NOTIFY support: true
+01-02 14:49:37.179  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.180  3148  6283 I DMCodecAdapterFactory: Creating an asynchronous MediaCodec adapter for track type audio
+01-02 14:49:37.180  1013  1013 D MediaControlGattService: updateMediaStateChar
+01-02 14:49:37.180  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.180  1013  1013 D MediaControlGattService: updateMediaStateChar setting to state= 2
+01-02 14:49:37.180  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.180  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.180  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.180  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.180  1013  1013 W MediaControlGattService: Feature TRACK_CHANGED(BIT 4) support: true
+01-02 14:49:37.180  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.180  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.180  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.180  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.181  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.182  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.184  3148  6288 D CCodec  : allocate(c2.android.vorbis.decoder)
+01-02 14:49:37.191  3148  6184 D AudioTrack: stop(31): called with 7552 frames delivered
+01-02 14:49:37.192  3148  6284 I MediaCodec: MediaCodec will operate in async mode
+01-02 14:49:37.192  3148  6284 D MediaCodec: flushMediametrics
+01-02 14:49:37.192  3148  6284 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+01-02 14:49:37.192  3148  6284 D CCodecConfig: no c2 equivalents for csd-1
+01-02 14:49:37.192  3148  6284 D CCodecConfig: no c2 equivalents for log-session-id
+01-02 14:49:37.192  3148  6284 D CCodecConfig: no c2 equivalents for flags
+01-02 14:49:37.193  3148  6288 I CCodec  : setting up 'default' as default (vendor) store
+01-02 14:49:37.193  3148  6288 I CCodec  : Created component [c2.android.vorbis.decoder]
+01-02 14:49:37.193  3148  6288 D CCodecConfig: read media type: audio/vorbis
+01-02 14:49:37.195   523   523 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_43971294 (userId=0)
+01-02 14:49:37.195  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+01-02 14:49:37.196  3148  6284 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 22050
+01-02 14:49:37.196  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.196  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.196  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.196  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.197  3148  6284 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 14:49:37.197  3148  6284 D CCodec  : encoding statistics level = 0
+01-02 14:49:37.197  3148  6284 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t bitrate = 64000
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t channel-count = 1
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t max-input-size = 32768
+01-02 14:49:37.197  3148  6284 D CCodec  :   string mime = "audio/vorbis"
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t sample-rate = 22050
+01-02 14:49:37.197  3148  6284 D CCodec  : }
+01-02 14:49:37.197  3148  6284 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t channel-count = 1
+01-02 14:49:37.197  3148  6284 D CCodec  :   string mime = "audio/raw"
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t sample-rate = 22050
+01-02 14:49:37.197  3148  6284 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 14:49:37.197  3148  6284 D CCodec  : }
+01-02 14:49:37.197  3148  6284 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 14:49:37.197  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+01-02 14:49:37.197  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117100, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.197  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+01-02 14:49:37.199  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.199  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.199  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.199  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.199  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.199  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.199  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+01-02 14:49:37.199  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+01-02 14:49:37.199  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+01-02 14:49:37.199  3148  6288 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  3148  6288 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 14:49:37.200  3148  6288 D CCodecConfig: c2 config diff is Dict {
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   c2::u32 input.delay.value = 0
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   string output.media-type.value = "audio/raw"
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+01-02 14:49:37.200  3148  6288 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+01-02 14:49:37.200  3148  6288 D CCodecConfig: }
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.200  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.200  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.202  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117100, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.205  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.207  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.207  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.217  3148  6278 D MediaCodec: keep callback message for reclaim
+01-02 14:49:37.218  3148  6284 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 14:49:37.218  3148  6284 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 14:49:37.218  3148  6284 D BufferPoolAccessor2.0: bufferpool2 0x73f203284f48 : 0(0 size) total buffers - 0(0 size) used buffers - 2133/2147 (recycle/alloc) - 22/4286 (fetch/transfer)
+01-02 14:49:37.218  3148  6284 D BufferPoolAccessor2.0: bufferpool2 0x73f20325fcf8 : 5(163840 size) total buffers - 3(98304 size) used buffers - 39/46 (recycle/alloc) - 10/72 (fetch/transfer)
+01-02 14:49:37.218  3148  6284 D CCodecBufferChannel: [c2.android.vorbis.decoder#760] Created input block pool with allocatorID 16 => poolID 27 - OK (0)
+01-02 14:49:37.219   474  6191 D BufferPoolAccessor2.0: bufferpool2 0x7a48f610b4f8 : 3(49152 size) total buffers - 0(0 size) used buffers - 28/34 (recycle/alloc) - 6/32 (fetch/transfer)
+01-02 14:49:37.219  3148  6284 I CCodecBufferChannel: [c2.android.vorbis.decoder#760] Created output block pool with allocatorID 16 => poolID 36 - OK
+01-02 14:49:37.219  3148  6284 D CCodecBufferChannel: [c2.android.vorbis.decoder#760] Configured output block pool ids 36 => OK
+01-02 14:49:37.219   474  6285 D SimpleC2Component: Using output block pool with poolID 36 => got 36 - 0
+01-02 14:49:37.220  3148  3148 E rwan.reeffrenzy: [SurfaceTexture-0-3148-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:49:37.220  3148  3148 I RNSkia  : updateAndRelease() failed. The exception above can safely be ignored
+01-02 14:49:37.228  3148  6288 I MediaCodec: MediaCodec will operate in async mode
+01-02 14:49:37.229  3148  6288 D MediaCodec: flushMediametrics
+01-02 14:49:37.229  3148  6288 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+01-02 14:49:37.229  3148  6288 D CCodecConfig: no c2 equivalents for csd-1
+01-02 14:49:37.229  3148  6288 D CCodecConfig: no c2 equivalents for log-session-id
+01-02 14:49:37.229  3148  6288 D CCodecConfig: no c2 equivalents for flags
+01-02 14:49:37.229  3148  6288 D CCodecConfig: c2 config diff is   c2::u32 raw.sample-rate.value = 22050
+01-02 14:49:37.229  3148  6288 W Codec2Client: query -- param skipped: index = 1107298332.
+01-02 14:49:37.229  3148  6288 D CCodec  : encoding statistics level = 0
+01-02 14:49:37.229  3148  6288 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t bitrate = 64000
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t channel-count = 1
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t max-input-size = 32768
+01-02 14:49:37.229  3148  6288 D CCodec  :   string mime = "audio/vorbis"
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t sample-rate = 22050
+01-02 14:49:37.229  3148  6288 D CCodec  : }
+01-02 14:49:37.229  3148  6288 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t channel-count = 1
+01-02 14:49:37.229  3148  6288 D CCodec  :   string mime = "audio/raw"
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t sample-rate = 22050
+01-02 14:49:37.229  3148  6288 D CCodec  :   int32_t android._config-pcm-encoding = 2
+01-02 14:49:37.229  3148  6288 D CCodec  : }
+01-02 14:49:37.230  3148  6288 I CCodecConfig: query failed after returning 7 values (BAD_INDEX)
+01-02 14:49:37.230  3148  6283 D MediaCodec: keep callback message for reclaim
+01-02 14:49:37.230  3148  6288 W Codec2Client: query -- param skipped: index = 1342179345.
+01-02 14:49:37.230  3148  6288 W Codec2Client: query -- param skipped: index = 2415921170.
+01-02 14:49:37.230  3148  6288 D CCodecBufferChannel: [c2.android.vorbis.decoder#496] Created input block pool with allocatorID 16 => poolID 28 - OK (0)
+01-02 14:49:37.230  3148  6288 I CCodecBufferChannel: [c2.android.vorbis.decoder#496] Created output block pool with allocatorID 16 => poolID 37 - OK
+01-02 14:49:37.230  3148  6288 D CCodecBufferChannel: [c2.android.vorbis.decoder#496] Configured output block pool ids 37 => OK
+01-02 14:49:37.231   474  6291 D SimpleC2Component: Using output block pool with poolID 37 => got 37 - 0
+01-02 14:49:37.245   396   396 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-02 14:49:37.245   396   396 D AudioFlinger: Client defaulted notificationFrames to 4024 for frameCount 8048
+01-02 14:49:37.245   396   396 D AF::TrackHandle: OpPlayAudio: track:72 usage:1 not muted
+01-02 14:49:37.248   396   396 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000008) and output flags (00000002)
+01-02 14:49:37.248   396   396 D AudioFlinger: Client defaulted notificationFrames to 4024 for frameCount 8048
+01-02 14:49:37.248   396   396 D AF::TrackHandle: OpPlayAudio: track:73 usage:1 not muted
+01-02 14:49:37.252   523   523 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_109730949 (userId=0)
+01-02 14:49:37.253  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.254  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.254  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117100, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.254  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.254  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.254  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.255  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:37.255  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:37.255  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:37.255  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=BUFFERING(6), position=0, buffered position=0, speed=0.0, updated=117100, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.256  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.256  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:37.256   396   396 D audioserver: FGS Logger Transaction failed
+01-02 14:49:37.257   396   396 D audioserver: -129
+01-02 14:49:37.260  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=117193, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.260  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:49:37.260  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:49:37.260  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=1, buffered position=1090, speed=1.0, updated=117194, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.261  1013  1013 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.261  1013  1013 D MediaControlGattService: updateMediaStateChar
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.261  1013  1013 D MediaControlGattService: updateMediaStateChar setting to state= 1
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.261  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:37.261  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=117193, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.261  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:49:37.262  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:49:37.262  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=2, buffered position=1090, speed=1.0, updated=117195, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.262  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:37.262  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=1
+01-02 14:49:37.265  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=117197, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.265  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:49:37.265  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=PLAYING(3), position=0, buffered position=1090, speed=1.0, updated=117197, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:37.265  1013  1013 W AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy tried to update with no new data
+01-02 14:49:37.279   523   612 D ActivityManager: freezing 5804 com.google.android.gms.ui
+01-02 14:49:37.299   396   496 D audioserver: FGS Logger Transaction failed
+01-02 14:49:37.299   396   496 D audioserver: -129
+01-02 14:49:37.552  3148  3148 E rwan.reeffrenzy: [SurfaceTexture-0-3148-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:49:37.552  3148  3148 I RNSkia  : updateAndRelease() failed. The exception above can safely be ignored
+01-02 14:49:37.684   396   496 D audioserver: FGS Logger Transaction failed
+01-02 14:49:37.684   396   496 D audioserver: -129
+01-02 14:49:37.774  3148  3148 D EGL_emulation: app_time_stats: avg=27.79ms min=13.79ms max=91.14ms count=36
+01-02 14:49:38.010  3148  6283 D AudioTrack: stop(33): called with 24192 frames delivered
+01-02 14:49:38.011   523   523 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_259901702 (userId=0)
+01-02 14:49:38.011  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:38.012  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.013  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=749, buffered position=1090, speed=1.0, updated=117946, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.013  1013  1013 D MediaControlGattService: updatePlayerState: playbackState= PLAYING
+01-02 14:49:38.013  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:38.013  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:38.014  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:38.014  1013  1013 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 14:49:38.014  1013  1013 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 14:49:38.014  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.014  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:38.015  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:38.015  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.015  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:38.016  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:38.016  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:38.016  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:38.016  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.017  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=PLAYING(3), position=754, buffered position=1090, speed=1.0, updated=117951, actions=7339995, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.018  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:38.018  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=1
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.018  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.023  3148  3209 D EGL_emulation: app_time_stats: avg=25.62ms min=3.94ms max=91.01ms count=37
+01-02 14:49:38.024  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.024  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:38.024  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.024  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.123   835   910 D EGL_emulation: app_time_stats: avg=8191.97ms min=8191.97ms max=8191.97ms count=1
+01-02 14:49:38.123   835   835 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+01-02 14:49:38.285  3148  3148 E rwan.reeffrenzy: [SurfaceTexture-0-3148-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:49:38.285  3148  3148 I RNSkia  : updateAndRelease() failed. The exception above can safely be ignored
+01-02 14:49:38.464   523  2047 D MediaSessionService: Media button session is changed to com.marwan.reeffrenzy/androidx.media3.session.id.ExpoAudioBasicMediaSession_109730949 (userId=0)
+01-02 14:49:38.465  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:38.465  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:38.466  1013  1013 I MediaPlayerList: onMediaKeyEventSessionChanged: token=com.marwan.reeffrenzy
+01-02 14:49:38.466  1013  1013 W MediaPlayerList: com.marwan.reeffrenzy is already the active player
+01-02 14:49:38.466  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118398, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.466  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:49:38.467   523  2047 I MediaFocusControl: abandonAudioFocus() from uid/pid 10192/3148 clientId=android.media.AudioManager@733111acx@410644b
+01-02 14:49:38.467  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:49:38.467  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118399, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.467  1013  1013 D MediaControlGattService: updatePlayerState: playbackState= PAUSED
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED(BIT 8) support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature PLAYBACK_SPEED_NOTIFY support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature TRACK_POSITION(BIT 7) support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature TRACK_POSITION_NOTIFY support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.467  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature MEDIA_CONTROL_POINT_OPCODES_SUPPORTED(BIT 19) support: true
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.468  1013  1013 D MediaControlGattService: updateMediaStateChar
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.468  1013  1013 D MediaControlGattService: updateMediaStateChar setting to state= 2
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:38.468  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:38.470  1013  1013 W MediaControlGattService: Feature SEEKING_SPEED(BIT 9) support: true
+01-02 14:49:38.470  1013  1013 V AudioMediaPlayerWrapper: onPlaybackStateChanged(): com.marwan.reeffrenzy : PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118398, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.470  1013  1013 D AudioMediaPlayerWrapper: com.marwan.reeffrenzy Only Title and Artist info sync for metadata
+01-02 14:49:38.470  1013  1013 V AudioMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.marwan.reeffrenzy
+01-02 14:49:38.470  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118399, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.470  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:38.470  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=1 :  queue=1
+01-02 14:49:38.470  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:38.470  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.471  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118399, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.471  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.471  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.471  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.471  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.471  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.472  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118399, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.472  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.472  1013  1013 W MediaControlGattService: Feature PLAYER_NAME(BIT 1) support: true
+01-02 14:49:38.473  1013  1013 W MediaControlGattService: Feature MEDIA_STATE(BIT 17) support: true
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.473  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118399, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.473  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:38.473  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=1
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 V MediaPlayerList: onActiveSessionsChanged: number of controllers: 13
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: sendMediaUpdate state=PlaybackState {state=STOPPED(1), position=1106, buffered position=1090, speed=0.0, updated=118399, actions=7339997, custom actions=[], active item id=0, error=null}
+01-02 14:49:38.474  1013  1013 D AvrcpTargetJni: sendMediaUpdateNative
+01-02 14:49:38.474  1013  1013 I bt_stack: [INFO:avrcp_service.cc(515)] virtual void bluetooth::avrcp::AvrcpService::SendMediaUpdate(bool, bool, bool) track_changed=0 :  play_state=0 :  queue=0
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.474  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.google.android.googlequicksearchbox
+01-02 14:49:38.475  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.475  1013  1013 D MediaPlayerList: onActiveSessionsChanged: controller: com.marwan.reeffrenzy
+01-02 14:49:38.500   396   496 D audioserver: FGS Logger Transaction failed
+01-02 14:49:38.500   396   496 D audioserver: -129
+01-02 14:49:38.790  3148  3148 D EGL_emulation: app_time_stats: avg=22.07ms min=12.74ms max=36.41ms count=46
+01-02 14:49:38.873  3148  3490 D BufferPoolAccessor2.0: bufferpool2 0x73f2032cdcc8 : 3(98304 size) total buffers - 3(98304 size) used buffers - 21/26 (recycle/alloc) - 5/42 (fetch/transfer)
+01-02 14:49:38.873  3148  3490 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 14:49:38.912   474   831 D BufferPoolAccessor2.0: bufferpool2 0x7a48f6109938 : 0(0 size) total buffers - 0(0 size) used buffers - 16/19 (recycle/alloc) - 3/18 (fetch/transfer)
+01-02 14:49:38.912   474   831 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+01-02 14:49:39.028  3148  3209 D EGL_emulation: app_time_stats: avg=13.46ms min=3.24ms max=38.21ms count=52
+01-02 14:49:39.333  5558  6126 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:39.334  5558  6126 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:39.335  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:39.335  5558  6126 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:39.335  5558  6126 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:39.337  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:39.337  5558  6126 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:39.337  5558  6126 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:39.337  5558  6126 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:39.338  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:39.339  5558  6126 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:39.339  5558  6126 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:39.339  5558  6126 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:39.339  5558  6126 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:39.339  5558  6126 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:39.340  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.backup [CONTEXT service_id=204 ]
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.backup
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:49:39.340  5558  6126 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 14:49:39.346   523  2054 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10192; state: DISABLED
+01-02 14:49:39.347   523  2054 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10192; state: DISABLED
+01-02 14:49:39.348  5613  6135 V Backup  : [CustomDownloadSchedulingIO] Received Action: com.google.android.gms.phenotype.com.google.android.gms.backup.COMMITTED
+01-02 14:49:39.348  5613  6135 V Backup  : [CustomDownloadSchedulingIO] listenToSetupWizardFinishedBroadcast or customBackupDownloadEnableSuwTriggerWithGmsUpdateCheck flag on
+01-02 14:49:39.348  5613  6136 V Backup  : [ShowPhotosNotifIO] Flag not enabled; returning.
+01-02 14:49:39.348  5613  6152 V Backup  : [G1ModuleInitIntentOperation] Flags updated
+01-02 14:49:39.349  5613  6152 V Backup  : [G1ModuleInitIntentOperation] Running restore operation is disabled by flag
+01-02 14:49:39.349  5613  6152 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+01-02 14:49:39.350   523  2054 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10192; state: DISABLED
+01-02 14:49:39.350   523  2054 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10192; state: DISABLED
+01-02 14:49:39.361  5558  6126 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:39.361  5558  6126 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:39.361  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:39.362  5558  6126 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.gms.auth_account [CONTEXT service_id=204 ]
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.gms.auth_account
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:49:39.363  5558  6126 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 14:49:39.363  5613  6152 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+01-02 14:49:39.365  5613  6152 W ChimeraUtils: Module com.google.android.gms.backup_g1 missing resource null(0)
+01-02 14:49:39.368  3148  3148 E rwan.reeffrenzy: [SurfaceTexture-0-3148-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:49:39.369  3148  3148 I RNSkia  : updateAndRelease() failed. The exception above can safely be ignored
+01-02 14:49:39.375  5613  6129 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.376  5613  6135 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.380  5613  6135 V Backup  : [PhenotypeConfigIO] Phenotype broadcast received for different package
+01-02 14:49:39.382  5613  5944 I SyncIntentOperation: Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }. [CONTEXT service_id=80 ]
+01-02 14:49:39.382  5613  5944 I MdiSyncModule: flag handling is skipping irrelevant intent.
+01-02 14:49:39.382  5613  5944 I MlBenchmarkInstaller: Intent: com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=340 ]
+01-02 14:49:39.382  5613  5944 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.gms.auth_account [CONTEXT service_id=340 ]
+01-02 14:49:39.383  5613  5944 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.384  5613  5942 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.384  5613  5942 I LocationHistory: [IntentOperation] Handling action com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=314 ]
+01-02 14:49:39.387  5613  5944 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.
+01-02 14:49:39.385  5558  6049 I PTCommittedOperation: Receive new configuration for com.google.android.gms.auth_account
+01-02 14:49:39.398  5613  5944 I GmsSyncPolicyEngine: Periodic sync 2 disabled by policy, cancelled.
+01-02 14:49:39.563     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6302 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+01-02 14:49:39.413  5613  5944 I GmsSyncPolicyEngine: Periodic sync 3 disabled by policy, cancelled.
+01-02 14:49:39.416  5558  6110 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+01-02 14:49:39.424  5558  6110 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+01-02 14:49:39.426  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:39.427  5558  6110 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+01-02 14:49:39.427  5558  5649 E NanoAppLogging: Failed to begin contexthub communication
+01-02 14:49:39.428  5558  6110 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+01-02 14:49:39.428  5558  6110 I NamespaceManager: Package com.android.media name not found! Using module version.
+01-02 14:49:39.428  5558  6110 I NamespaceManager: Package 1 name not found! Using module version.
+01-02 14:49:39.428  5558  6110 I NamespaceManager: Package rkpd name not found! Using module version.
+01-02 14:49:39.428  5558  6110 I NamespaceManager: Package android.companion name not found! Using module version.
+01-02 14:49:39.428  5558  6110 I NamespaceManager: Package com.google.android.aicore name not found! Using module version.
+01-02 14:49:39.429  5558  6110 I NamespaceManager: Package com.google.android.apps.agentunderstander name not found! Using module version.
+01-02 14:49:39.429  5558  6110 I NamespaceManager: Package com.google.android.audioproxy name not found! Using module version.
+01-02 14:49:39.429  5558  6110 I NamespaceManager: Package com.google.android.apps.pixel.psi name not found! Using module version.
+01-02 14:49:39.429  5558  6110 I NamespaceManager: Package com.google.android.apps.safetycore name not found! Using module version.
+01-02 14:49:39.429  5558  6110 I NamespaceManager: Package com.google.android.crashrecovery name not found! Using module version.
+01-02 14:49:39.429  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:39.430  5558  6110 I NamespaceManager: Package com.google.android.bt name not found! Using module version.
+01-02 14:49:39.430  5558  6110 I NamespaceManager: Package com.google.android.nfcservices name not found! Using module version.
+01-02 14:49:39.430  5558  6110 I NamespaceManager: Package com.google.android.webapp name not found! Using module version.
+01-02 14:49:39.430  5558  6110 I NamespaceManager: Package com.google.android.telephonycore name not found! Using module version.
+01-02 14:49:39.430  5558  6110 I NamespaceManager: Package com.google.android.uprobestats name not found! Using module version.
+01-02 14:49:39.430  5558  6110 I NamespaceManager: Package com.google.android.profiling name not found! Using module version.
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: Update for unknown DeviceConfig package com.google.android.location [CONTEXT service_id=204 ]
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: bwix: No package exists for config package: com.google.android.location
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.gms.platformconfigurator.PhenotypeConfigurationUpdateListener.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+01-02 14:49:39.430  5558  6110 W PhenotypeConfigurationU: 	at java.lang.Thread.run(Thread.java:1012)
+01-02 14:49:39.443  5558  6110 I PTCommittedOperation: Receive new configuration for com.google.android.location
+01-02 14:49:39.444  5613  5944 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.447  5613  6135 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.447  5613  5712 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.449  5613  6133 I MdiSyncModule: flag handling is skipping irrelevant intent.
+01-02 14:49:39.449  5613  6135 I SyncIntentOperation: Handling the intent: Intent { act=com.google.android.gms.phenotype.COMMITTED flg=0x10 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }. [CONTEXT service_id=80 ]
+01-02 14:49:39.453  5613  6133 I MlBenchmarkInstaller: Intent: com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=340 ]
+01-02 14:49:39.454  5613  6133 I MlBenchmarkInstaller: COMMITTED Extra package name: com.google.android.location [CONTEXT service_id=340 ]
+01-02 14:49:39.456  5613  6135 W ModuleInitIntentOp: Dropping unexpected action com.google.android.gms.phenotype.COMMITTED
+01-02 14:49:39.459  3148  3148 E rwan.reeffrenzy: [SurfaceTexture-0-3148-0] updateAndRelease: EGLConsumer is not attached to an OpenGL ES context
+01-02 14:49:39.459  5613  6133 I LocationHistory: [IntentOperation] Handling action com.google.android.gms.phenotype.COMMITTED [CONTEXT service_id=314 ]
+01-02 14:49:39.460  3148  3148 I RNSkia  : updateAndRelease() failed. The exception above can safely be ignored
+01-02 14:49:39.468  5613  5944 V Backup  : [PhenotypeConfigIO] Phenotype broadcast received for different package
+01-02 14:49:39.469  5613  6135 I GmsSyncPolicyEngine: Periodic sync 1 disabled by policy, cancelled.

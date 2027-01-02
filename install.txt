@@ -1,0 +1,25 @@
+Performing Streamed Install
+Success
+  bash arg: -p
+  bash arg: com.marwan.reeffrenzy
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.marwan.reeffrenzy, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.marwan.reeffrenzy"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.marwan.reeffrenzy"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=637ms (0ms mobile, 0ms wifi, 637ms not connected)
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
+Starting: Intent { act=android.intent.action.VIEW dat=reeffrenzy:///... pkg=com.marwan.reeffrenzy }
