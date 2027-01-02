@@ -14,7 +14,11 @@ adb shell pidof $PKG > "$OUT/pid.txt" 2>&1 || echo "NOT RUNNING" > "$OUT/pid.txt
 adb exec-out screencap -p > "$OUT/screen.png"
 adb shell input tap 600 56; sleep 5
 adb exec-out screencap -p > "$OUT/arabic.png"
-adb shell input tap 135 251; sleep 20
+adb logcat -c
+adb shell input tap 135 165; sleep 20
+adb shell pidof $PKG > "$OUT/pid-dive.txt" 2>&1 || echo "NOT RUNNING" > "$OUT/pid-dive.txt"
+adb shell dumpsys activity activities | grep -E "ResumedActivity|topActivity" > "$OUT/top-dive.txt" 2>&1
+adb logcat -d | tail -1500 > "$OUT/log-dive.txt"
 adb exec-out screencap -p > "$OUT/play.png"
 adb shell input swipe 560 260 560 260 4000; sleep 8
 adb exec-out screencap -p > "$OUT/play2.png"
